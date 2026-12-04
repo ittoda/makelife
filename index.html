@@ -213,6 +213,18 @@ button:active:not(:disabled){transform:scale(.96)}
 
 #logoutB,#reset{box-shadow:none!important;border-radius:16px!important}
 #crB,#tokB{white-space:nowrap;font-size:12px!important}
+
+/* 버튼 색 구분: 돈 = 초록, 💎 토큰 = 보라, 대출 = 파랑 */
+.buy{background:linear-gradient(180deg,#34D9A5,#12B886);box-shadow:0 4px 0 #0C9A6E,0 6px 14px rgba(18,184,134,.25)}
+.buy:active:not(:disabled){box-shadow:0 1px 0 #0C9A6E}
+.buy em{color:#FFF6C2}
+.buy[style*="#6C4FD8"]{background:linear-gradient(180deg,#B197FF,#7C4DFF)!important;box-shadow:0 4px 0 #5A32D6,0 6px 14px rgba(124,77,255,.3)}
+.buy[style*="#6C4FD8"]:active:not(:disabled){box-shadow:0 1px 0 #5A32D6}
+.buy[style*="background:#2F5D9C"]{background:linear-gradient(180deg,#5AA9FF,#2F7BE5)!important;box-shadow:0 4px 0 #1F5FB8,0 6px 14px rgba(47,123,229,.25)}
+.buy[style*="#E58FB0"]{background:linear-gradient(180deg,#FF9EC2,#F0679B)!important;box-shadow:0 4px 0 #C94A7C}
+.buy[style*="background:#C0392B"]{background:linear-gradient(180deg,#FF7A8A,#F0435C)!important;box-shadow:0 4px 0 #C42A40}
+.buy:disabled,.buy[style]:disabled{background:#F5F2F8!important;color:#B9B2C6!important;box-shadow:none!important;border:0!important}
+#modal .bt button.p{background:linear-gradient(180deg,#34D9A5,#12B886);box-shadow:0 4px 0 #0C9A6E}
 </style>
 </head>
 <body>
@@ -229,7 +241,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.2.1 (12/04 헤어)';
+const GAME_VER='0.2.2 (12/04 버튼색)';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
