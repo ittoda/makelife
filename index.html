@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>MAKE LIFE 인생 만들기</title>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
 :root{--bg:#EEF0EA;--card:#FAFBF7;--ink:#1B2233;--mute:#6B7280;--navy:#1E2A44;--gold:#E8C14E;--goldd:#B8902A;--red:#C0392B;--green:#2E8B57;--line:#D9DDD3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -119,6 +120,99 @@ button{font-family:inherit;cursor:pointer}
 .snk{animation:snk 1.1s ease-in-out infinite}@keyframes snk{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-30px)}}
 #toast{pointer-events:none}#coach{pointer-events:none}#coach button{pointer-events:auto}
 .vlbl{position:absolute;right:12px;top:-26px;font-size:14px;opacity:.85}.honk{position:absolute;left:50%;top:-58px;transform:translateX(-50%);background:#fff;color:#1B2233;border-radius:12px;padding:5px 12px;font-weight:800;font-size:16px;opacity:0;animation:honk 1.6s .8s forwards;white-space:nowrap}@keyframes honk{0%{opacity:0;transform:translateX(-50%) scale(.5)}20%{opacity:1;transform:translateX(-50%) scale(1.15)}35%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
+
+/* ================= 🎀 THEME v2 : 귀엽고 세련되게 ================= */
+:root{--bg:#FFF7F0;--card:#FFFFFF;--ink:#2B2340;--mute:#8A8299;--navy:#6C5CE7;--gold:#FFD45E;--goldd:#F2A93B;--red:#FF5E7E;--green:#18B47B;--line:#F0E6EE;
+ --pri:#7B61FF;--pri2:#A98BFF;--pink:#FF8FB1;--mint:#5FD3B5;--sh:0 6px 18px rgba(108,92,231,.10),0 1px 3px rgba(43,35,64,.06)}
+html,body{background:linear-gradient(160deg,#FFE9DD 0%,#F3E8FF 55%,#E3F1FF 100%);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em}
+.h{font-family:"Jua","Black Han Sans","Pretendard",sans-serif;font-weight:400;letter-spacing:0}
+#app{background:radial-gradient(120% 60% at 50% -10%,#FFE6F0 0%,rgba(255,230,240,0) 60%),var(--bg);padding:14px 14px 104px;box-shadow:0 0 40px rgba(108,92,231,.08)}
+button{transition:transform .12s ease,box-shadow .12s ease,filter .12s}
+button:active:not(:disabled){transform:scale(.96)}
+
+/* 상단 */
+.top{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:var(--sh);align-items:center}
+.top h1{font-size:22px;background:linear-gradient(90deg,#7B61FF,#FF7EB3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top h1 span{opacity:1!important;color:#B39DFF;-webkit-text-fill-color:#B39DFF}
+.bal b{font-size:26px;color:var(--ink)}
+#help{border:0!important;background:#F4F0FF!important;color:#7B61FF;font-weight:700}
+#crB{background:linear-gradient(90deg,#2B2340,#4A3B78)!important;box-shadow:0 3px 8px rgba(43,35,64,.25)}
+#tokB{background:linear-gradient(90deg,#7B61FF,#B07CFF)!important;box-shadow:0 3px 10px rgba(123,97,255,.35)}
+.row2{background:#fff;border-radius:16px;padding:8px 12px;margin-top:8px;box-shadow:var(--sh)}
+.row2 .rent{color:var(--red)}
+.bar{height:8px;background:#F1E9F5;border-radius:99px;margin:8px 4px 12px}.bar i{background:linear-gradient(90deg,#FF8FB1,#7B61FF);border-radius:99px}
+
+/* 방 화면 */
+.scene{border-radius:26px;border:4px solid #fff;box-shadow:0 10px 28px rgba(108,92,231,.18)}
+.tag{background:#fff;color:#7B61FF;border-radius:99px;padding:4px 12px;transform:none;box-shadow:0 3px 10px rgba(0,0,0,.12);font-size:14px}
+.boost{background:rgba(43,35,64,.72);backdrop-filter:blur(4px);font-weight:700}
+.cap{text-shadow:0 1px 4px rgba(0,0,0,.7);font-weight:600}
+#combo{background:linear-gradient(90deg,#FF5E7E,#FF9F43);box-shadow:0 3px 10px rgba(255,94,126,.4)}
+#bub{border-radius:16px;box-shadow:0 4px 14px rgba(43,35,64,.18)}
+
+/* 노란 버튼 */
+.tap{background:linear-gradient(180deg,#FFE27A 0%,#FFC93C 100%);border-radius:24px;padding:14px;margin:14px 0 14px;box-shadow:0 6px 0 #F2A93B,0 12px 24px rgba(242,169,59,.35);position:relative;overflow:hidden}
+.tap::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.tap:active{transform:translateY(4px) scale(.99);box-shadow:0 2px 0 #F2A93B,0 6px 14px rgba(242,169,59,.3)}
+.tap b{font-size:25px;color:#4A3200}.tap span{color:#7A5600;font-weight:600}
+
+/* 하단 탭 바 */
+.tabs{position:fixed;top:auto;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:20;border:0;border-radius:24px 24px 0 0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(108,92,231,.14);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px}
+.tabs button{border:0!important;background:transparent;border-radius:16px;padding:6px 0 5px!important;font-size:11px!important;color:#9A92AB;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;min-width:0;overflow:hidden}
+.tabs button i{font-style:normal;font-size:19px;line-height:1.2;filter:grayscale(.35);transition:transform .2s}
+.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 1px}
+.tabs button.on{background:linear-gradient(180deg,#F3EEFF,#EAE3FF);color:#7B61FF}
+.tabs button.on i{filter:none;transform:translateY(-2px) scale(1.12)}
+.tabs button.dot::after{top:5px;right:calc(50% - 16px);width:8px;height:8px;background:#FF5E7E;box-shadow:0 0 0 2px #fff}
+
+/* 카드 */
+.card{background:#fff;border:0;border-radius:20px;padding:13px;box-shadow:var(--sh);margin-bottom:12px}
+.card.lock{opacity:.5;filter:grayscale(.3)}
+.ic{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#FFF0F6,#EFE9FF);font-size:25px;box-shadow:inset 0 0 0 1px rgba(123,97,255,.08)}
+.info b{font-size:16px;color:var(--ink)}.info .lv{color:#7B61FF;background:#F1ECFF;border-radius:99px;padding:1px 7px;font-size:12px}
+.info p{color:var(--mute)}.info .g{color:var(--green);font-weight:600}
+.buy{background:linear-gradient(180deg,#8E77FF,#6C5CE7);border-radius:14px;padding:9px 8px;font-weight:700;box-shadow:0 4px 0 #5443C9,0 6px 14px rgba(108,92,231,.25)}
+.buy:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #5443C9}
+.buy small{font-weight:500}.buy em{color:#C9FFE6}
+.buy:disabled{background:#F5F2F8;color:#B9B2C6;border:0;box-shadow:none}
+.note{color:var(--mute);background:#FFFFFFAA;border-radius:14px;padding:8px 12px}
+.qty button{border:0;background:#fff;border-radius:99px;box-shadow:var(--sh);font-weight:700}.qty button.on{background:#7B61FF;color:#fff}
+.ach div{border:0;border-radius:16px;box-shadow:var(--sh)}.ach div.ok{background:linear-gradient(145deg,#FFFDF2,#FFF2D6)}
+.att div{border:0;border-radius:12px;box-shadow:var(--sh)}.att div.ok{background:#E5F8F0}.att div.now{box-shadow:0 0 0 2px #FFC93C}
+.pg{background:#F1E9F5;border-radius:99px}.pg i{background:linear-gradient(90deg,#5FD3B5,#18B47B);border-radius:99px}
+.rk{border:0;border-radius:16px;box-shadow:var(--sh)}.rk.me{background:#FFF8E0;box-shadow:0 0 0 2px #FFC93C}
+
+/* 팝업 */
+#modal{background:rgba(43,35,64,.45);backdrop-filter:blur(3px)}
+#modal .box{border:0;border-radius:28px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(43,35,64,.3);animation:popIn .28s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#modal h3{color:#2B2340;font-size:23px}
+#modal .bt button{border:0;background:#F4F1F8;border-radius:16px;padding:11px 18px;font-weight:700;color:#5B5470}
+#modal .bt button.p{background:linear-gradient(180deg,#8E77FF,#6C5CE7);color:#fff;box-shadow:0 4px 0 #5443C9}
+#toast{background:rgba(43,35,64,.92);border-radius:99px;padding:10px 18px;font-weight:600;box-shadow:0 8px 20px rgba(43,35,64,.25);backdrop-filter:blur(6px)}
+#shop>div{background:var(--bg)!important;border-radius:28px 28px 0 0!important}
+#coach{background:linear-gradient(160deg,#2B2340,#4A3B78);border-radius:20px}#coach button{border-radius:12px;background:#FFD45E}
+.langSel{border:0!important;box-shadow:var(--sh);font-weight:700;color:#7B61FF!important}
+
+/* 첫 화면 */
+#pick{background:radial-gradient(100% 50% at 50% 0%,#FFE1EC 0%,rgba(255,225,236,0) 70%),linear-gradient(170deg,#FFF5EE,#F2ECFF 60%,#E8F4FF);padding:16px 14px 28px}
+#pick h1.h{font-size:42px!important;line-height:1.05;background:linear-gradient(90deg,#7B61FF,#FF6FA5,#FFB347);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(123,97,255,.15))}
+#pick h1.h span{display:inline-block;margin-top:4px;font-size:21px!important;-webkit-text-fill-color:#9B87F5;letter-spacing:.06em}
+#pick .sub{background:#fff;border-radius:99px;padding:7px 14px;display:table;margin:6px auto 16px!important;box-shadow:var(--sh);color:#6E6683;font-size:12.5px}
+#pick .grid{gap:10px}
+#pick .ch{border:0;border-radius:22px;padding:6px 4px 10px;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s;overflow:hidden}
+#pick .ch svg{border-radius:16px;background:linear-gradient(180deg,#FFF3F8,#F1ECFF)}
+#pick .ch.on{box-shadow:0 0 0 3px #7B61FF,0 10px 24px rgba(123,97,255,.3);transform:translateY(-3px)}
+#pick .ch b{font-size:14.5px;margin-top:2px}
+#pick .go{background:linear-gradient(90deg,#7B61FF,#FF6FA5);color:#fff;border-radius:22px;padding:16px;font-size:21px;box-shadow:0 6px 0 #5443C9,0 14px 28px rgba(123,97,255,.35);position:sticky;bottom:12px;z-index:2}
+#pick .go:active{transform:translateY(4px);box-shadow:0 2px 0 #5443C9}
+#pickBk{color:#7B61FF!important}
+#cine{background:radial-gradient(circle at 50% 35%,#8E77FF,#3B2C7A 70%,#21183F)}
+#cine button{background:linear-gradient(180deg,#FFE27A,#FFC93C);border-radius:18px;box-shadow:0 5px 0 #F2A93B}
+
+#logoutB,#reset{box-shadow:none!important;border-radius:16px!important}
+#crB,#tokB{white-space:nowrap;font-size:12px!important}
 </style>
 </head>
 <body>
@@ -135,7 +229,7 @@ button{font-family:inherit;cursor:pointer}
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.1.2 (12/04 12:00)';
+const GAME_VER='0.2.0 (12/04 디자인)';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -336,7 +430,8 @@ function drawRoom(){const H=HOUSES[S.house],c=chOf(),hr=new Date().getHours(),ni
 // ===================== 화면 =====================
 let TAB='job',QTY=1;
 const TABS=[['job',T_("부업")],['self',T_("배우기")],['move',T_("이사")],['mart',T_("마트")],['decor',T_("꾸미기")],['fam',T_("가족")],['day',T_("미션")],['rec',T_("기록")]];
-function renderTabs(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="${k===TAB?'on':''}${dotFor(k)?' dot':''}" data-t="${k}">${n}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;render()})}
+const TABIC={job:'💼',self:'📚',move:'🚚',mart:'🛒',decor:'🛋️',fam:'👨‍👩‍👧',day:'🎯',rec:'📊'};
+function renderTabs(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="${k===TAB?'on':''}${dotFor(k)?' dot':''}" data-t="${k}"><i>${TABIC[k]}</i><span>${n}</span></button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ch=TAB!==b.dataset.t;TAB=b.dataset.t;render();if(ch){const l=$('list'),y=l.getBoundingClientRect().top;if(y>innerHeight*.55||y<0)window.scrollTo({top:Math.max(0,scrollY+y-12),behavior:'smooth'})}})}
 function dotFor(k){if(!S)return false;if(k==='day')return canClaim();if(k==='fam'){const F=famOf();return (F.st===1&&F.dateT<=0)||(F.st===1&&F.love>=100&&S.house>=2)}if(k==='self')return SELF.some(x=>(S.self[x.id]||0)<x.max&&S.money>=selfCost(x));if(k==='decor')return DECOR.some((d,i)=>!S.decor[i]&&d[0]<=S.house&&S.money>=d[3]);if(k==='move'){const n=HOUSES[S.house+1];return n&&S.money>=(n.buy||n.dep)}return false}
 const selfCost=x=>Math.floor(x.cost*Math.pow(2.2,S.self[x.id]||0));
 function buyN(j){const lv=S.jobs[j.id]||0;if(QTY==='max'){let n=0,c=0;while(n<1e4){const k=jobCost(j,lv+n);if(c+k>S.money)break;c+=k;n++}return n?[n,c]:[1,jobCost(j,lv)]}let c=0;for(let i=0;i<QTY;i++)c+=jobCost(j,lv+i);return[QTY,c]}
