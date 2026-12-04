@@ -229,7 +229,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.2.0 (12/04 디자인)';
+const GAME_VER='0.2.1 (12/04 헤어)';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -268,17 +268,17 @@ const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
 // ===================== 데이터 =====================
 const CH=[
- {id:'hyuk',n:T_("앙투안"),cls:T_("전사"),f:0,skin:'#E8C3A0',hair:'#3A2618',hs:'short',c1:'#5A5F6B',job:'guard',tap:[T_("행사장 경호 한 타임"),1]},
- {id:'seoyun',n:T_("사쿠라"),cls:T_("직장인"),f:1,skin:'#F3D6BE',hair:'#1B1B1B',hs:'long',c1:'#2F5D9C',job:'excel',tap:[T_("보고서 한 장 대신 쓰기"),1]},
- {id:'taejun',n:T_("드미트리"),cls:T_("군인"),f:0,skin:'#F2D5C0',hair:'#C9A06B',hs:'short',c1:'#556340',job:'pt',tap:[T_("PT 한 세션"),1]},
- {id:'haeun',n:T_("송은"),cls:T_("연예인"),f:1,skin:'#F6D2B5',hair:'#B5483A',hs:'long',c1:'#8E6BFF',job:'shorts',tap:[T_("숏폼 한 편 올리기"),1]},
- {id:'minjae',n:T_("윌리엄"),cls:T_("정치인"),f:0,skin:'#F1CDB0',hair:'#4A2E1A',hs:'short',c1:'#1F2A44',job:'talk',tap:[T_("모임에서 연설하기"),1]},
- {id:'jia',n:T_("클라라"),cls:T_("의사"),f:1,skin:'#F6DCCB',hair:'#C9A06B',hs:'bun',c1:'#4FA3A5',job:'health',tap:[T_("온라인 건강 상담 1건"),1]},
- {id:'dohyun',n:T_("마이클"),cls:T_("사업가"),f:0,skin:'#A8714F',hair:'#1B1B1B',hs:'short',c1:'#A9744F',job:'resell',tap:[T_("중고 물건 하나 팔기"),1]},
+ {id:'hyuk',n:T_("앙투안"),cls:T_("전사"),f:0,skin:'#E8C3A0',hair:'#3A2618',hs:'curly',c1:'#5A5F6B',job:'guard',tap:[T_("행사장 경호 한 타임"),1]},
+ {id:'seoyun',n:T_("사쿠라"),cls:T_("직장인"),f:1,skin:'#F3D6BE',hair:'#1B1B1B',hs:'bob',c1:'#2F5D9C',job:'excel',tap:[T_("보고서 한 장 대신 쓰기"),1]},
+ {id:'taejun',n:T_("드미트리"),cls:T_("군인"),f:0,skin:'#F2D5C0',hair:'#C9A06B',hs:'buzz',c1:'#556340',job:'pt',tap:[T_("PT 한 세션"),1]},
+ {id:'haeun',n:T_("송은"),cls:T_("연예인"),f:1,skin:'#F6D2B5',hair:'#B5483A',hs:'anne',c1:'#8E6BFF',job:'shorts',tap:[T_("숏폼 한 편 올리기"),1]},
+ {id:'minjae',n:T_("윌리엄"),cls:T_("정치인"),f:0,skin:'#F1CDB0',hair:'#4A2E1A',hs:'slick',c1:'#1F2A44',job:'talk',tap:[T_("모임에서 연설하기"),1]},
+ {id:'jia',n:T_("클라라"),cls:T_("의사"),f:1,skin:'#F6DCCB',hair:'#C9A06B',hs:'pony',c1:'#4FA3A5',job:'health',tap:[T_("온라인 건강 상담 1건"),1]},
+ {id:'dohyun',n:T_("마이클"),cls:T_("사업가"),f:0,skin:'#A8714F',hair:'#1B1B1B',hs:'bald',c1:'#A9744F',job:'resell',tap:[T_("중고 물건 하나 팔기"),1]},
  {id:'yuri',n:T_("메이린"),cls:T_("셰프"),f:1,skin:'#F1CDB0',hair:'#1B1B1B',hs:'bun',c1:'#E9E6E1',job:'mealkit',tap:[T_("도시락 하나 팔기"),1]},
- {id:'siwoo',n:T_("이또"),cls:T_("해커"),f:0,skin:'#E3B892',hair:'#2A1C14',hs:'short',c1:'#1C1C22',job:'bounty',tap:[T_("버그 하나 신고하기"),1]},
- {id:'narae',n:T_("주리"),cls:T_("우주 파일럿"),f:1,skin:'#C99A72',hair:'#1A1A1A',hs:'bun',c1:'#5B6F96',job:'drone',tap:[T_("드론 영상 한 컷"),1]},
- {id:'haeon',n:T_("소영"),cls:T_("해양 탐험가"),f:1,skin:'#EBC4A3',hair:'#2A1C14',hs:'long',c1:'#14B8C4',job:'dive',tap:[T_("체험 다이빙 1회"),1]},
+ {id:'siwoo',n:T_("이또"),cls:T_("해커"),f:0,skin:'#E3B892',hair:'#2A1C14',hs:'jesus',c1:'#1C1C22',job:'bounty',tap:[T_("버그 하나 신고하기"),1]},
+ {id:'narae',n:T_("주리"),cls:T_("우주 파일럿"),f:1,skin:'#C99A72',hair:'#1A1A1A',hs:'twin',c1:'#5B6F96',job:'drone',tap:[T_("드론 영상 한 컷"),1]},
+ {id:'haeon',n:T_("소영"),cls:T_("해양 탐험가"),f:1,skin:'#EBC4A3',hair:'#2A1C14',hs:'kkaenip',c1:'#14B8C4',job:'dive',tap:[T_("체험 다이빙 1회"),1]},
  {id:'me',n:T_("우송"),cls:T_("개발자"),f:0,skin:'#EBC4A3',hair:'#1B1B1B',hs:'short',c1:'#2D6BA8',job:'outsrc',tap:[T_("버그 하나 고치기"),1]}];
 // 캐릭터 전용 시작 부업
 const SIG={guard:['🛡️',T_("행사장 경호 알바"),T_("콘서트·박람회 안전 요원"),T_("경호 팀원 한 명 더 데려오기")],excel:['📊',T_("엑셀 대행"),T_("회사 보고서·표 정리 대신 해 주기"),T_("고객사 하나 더 잡기")],pt:['💪',T_("퍼스널 트레이닝"),T_("공원에서 1:1 운동 지도"),T_("회원 한 명 더 받기")],shorts:['🎬',T_("숏폼 크리에이터"),T_("춤·브이로그 짧은 영상"),T_("편집 장비 업그레이드")],talk:['🎤',T_("강연·사회 알바"),T_("동네 행사 사회와 강연"),T_("섭외처 하나 더 늘리기")],health:['🩺',T_("온라인 건강 상담"),T_("비대면 건강 상담 플랫폼"),T_("상담 시간 한 칸 더 열기")],resell:['📦',T_("중고 리셀"),T_("안 쓰는 물건 사서 고쳐 팔기"),T_("창고 한 칸 더 빌리기")],mealkit:['🍱',T_("도시락·밀키트 판매"),T_("새벽에 만들어 아침에 배달"),T_("메뉴 하나 더 추가")],bounty:['🐞',T_("버그 바운티"),T_("기업 보안 구멍 찾아 신고"),T_("분석 도구 하나 더 사기")],drone:['🚁',T_("드론 촬영"),T_("부동산·행사 항공 촬영"),T_("배터리 하나 더 사기")],dive:['🤿',T_("스쿠버 강습"),T_("주말 체험 다이빙 강사"),T_("장비 세트 하나 더")],outsrc:['💻',T_("앱 외주 개발"),T_("작은 가게 앱·홈페이지 만들기"),T_("외주 하나 더 받기")]};
@@ -389,8 +389,32 @@ function face(c,x,y){const F=FACE[c.id]||c.face||{ec:'#3A2618'},ey=y+1,eh=F.al?2
  if(F.frk)s+=[[-1,4],[1,5.5],[2.5,4.2],[11,5],[12.5,6.2]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r=".45" fill="#A0603A"/>`).join('');
  if(F.gl)s+=`<circle cx="${x+2}" cy="${ey}" r="4" fill="rgba(200,230,255,.18)" stroke="#2B2B2B" stroke-width="1.1"/><circle cx="${x+10}" cy="${ey}" r="4" fill="rgba(200,230,255,.18)" stroke="#2B2B2B" stroke-width="1.1"/><path d="M${x+6} ${ey} h0" stroke="#2B2B2B" stroke-width="1.1"/><path d="M${x-2} ${ey} L${x-11} ${ey+1}" stroke="#2B2B2B" stroke-width="1"/>`;
  return s}
-function person(c,x,y){const f=c.f,hair=c.hair,hl=c.hs==='long'?`<rect x="${x-17}" y="${y-20}" width="34" height="34" rx="10" fill="${hair}"/>`:c.hs==='bun'?`<circle cx="${x}" cy="${y-24}" r="7" fill="${hair}"/>`:'';
- return `<g>${hl}<g class="legs"><rect x="${x-10}" y="${y+42}" width="8" height="15" rx="3.5" fill="#2B2B3A"/><rect x="${x+2}" y="${y+42}" width="8" height="15" rx="3.5" fill="#2B2B3A"/><ellipse cx="${x-6}" cy="${y+57}" rx="5.5" ry="2.6" fill="#1B1B22"/><ellipse cx="${x+6}" cy="${y+57}" rx="5.5" ry="2.6" fill="#1B1B22"/></g><rect x="${x-17}" y="${y+12}" width="34" height="34" rx="9" fill="${c.c1}"/><g class="armL"><rect x="${x-21}" y="${y+16}" width="8" height="24" rx="4" fill="${c.c1}"/><circle cx="${x-17}" cy="${y+40}" r="3.6" fill="${c.skin}"/></g><g class="armR"><rect x="${x+13}" y="${y+16}" width="8" height="24" rx="4" fill="${c.c1}"/><circle cx="${x+17}" cy="${y+40}" r="3.6" fill="${c.skin}"/></g><circle cx="${x-12}" cy="${y+3}" r="3.6" fill="${c.skin}" stroke="rgba(0,0,0,.12)" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="15" fill="${c.skin}"/><path d="M${x-15} ${y-2} Q${x-15} ${y-17} ${x} ${y-17} Q${x+15} ${y-17} ${x+15} ${y-2} Q${x+5} ${y-10} ${x-15} ${y-2}Z" fill="${hair}"/>${face(c,x,y)}</g>`}
+// ===================== 머리 모양 (캐릭터마다 다르게) =====================
+function hairParts(c,x,y){const h=c.hair,s=c.hs||'short';let b='',m='',f='';
+ const cap=`<path d="M${x-15} ${y-2} Q${x-15} ${y-17} ${x} ${y-17} Q${x+15} ${y-17} ${x+15} ${y-2} Q${x+5} ${y-10} ${x-15} ${y-2}Z" fill="${h}"/>`;
+ const bangs=`<path d="M${x-15} ${y-1} Q${x-15} ${y-17} ${x} ${y-17} Q${x+15} ${y-17} ${x+15} ${y-3} Q${x+13} ${y-7} ${x+9} ${y-6.5} Q${x+5} ${y-8} ${x+1} ${y-6.5} Q${x-4} ${y-8} ${x-9} ${y-5} Q${x-12} ${y-3} ${x-15} ${y-1}Z" fill="${h}"/>`;
+ if(s==='short')f=cap;
+ else if(s==='buzz')f=`<path d="M${x-14.6} ${y-3} Q${x-14} ${y-15.6} ${x} ${y-15.6} Q${x+14} ${y-15.6} ${x+14.6} ${y-5} Q${x+5} ${y-11} ${x-14.6} ${y-3}Z" fill="${h}" opacity=".78"/>`;
+ else if(s==='bald')f=`<path d="M${x-15} ${y+1} Q${x-16} ${y-5} ${x-13} ${y-6} L${x-12} ${y}Z" fill="${h}" opacity=".85"/><ellipse cx="${x-3}" cy="${y-10}" rx="5" ry="2.6" fill="#fff" opacity=".45" transform="rotate(-20 ${x-3} ${y-10})"/>`;
+ else if(s==='slick')f=`<path d="M${x-15} ${y-1} Q${x-16} ${y-19} ${x+2} ${y-19} Q${x+17} ${y-18} ${x+15.5} ${y-4} Q${x+12} ${y-12} ${x+3} ${y-11.5} Q${x-6} ${y-11} ${x-15} ${y-1}Z" fill="${h}"/><path d="M${x-6} ${y-17} Q${x-2} ${y-14} ${x-1} ${y-11.5}" stroke="rgba(255,255,255,.35)" stroke-width="1" fill="none"/>`;
+ else if(s==='curly')f=cap+[[-13,-7,5],[-9,-13,5.5],[-2,-16,5.5],[5,-15.5,5.5],[11,-11,5],[14,-5,3.8],[-15,-1,3.8]].map(([a,bb,r])=>`<circle cx="${x+a}" cy="${y+bb}" r="${r}" fill="${h}"/>`).join('');
+ else if(s==='jesus'){b=`<path d="M${x-16} ${y-8} Q${x-20} ${y+14} ${x-15} ${y+24} L${x+15} ${y+24} Q${x+20} ${y+12} ${x+16} ${y-6}Z" fill="${h}"/>`;
+  f=`<path d="M${x} ${y-17} Q${x-16} ${y-17} ${x-16.5} ${y+4} Q${x-15} ${y+14} ${x-12} ${y+18} L${x-11} ${y+3} Q${x-12} ${y-9} ${x} ${y-12.5}Z" fill="${h}"/><path d="M${x} ${y-17} Q${x+16} ${y-17} ${x+16.5} ${y+4} Q${x+17} ${y+12} ${x+15.5} ${y+17} L${x+14.2} ${y+4} Q${x+13} ${y-9} ${x} ${y-12.5}Z" fill="${h}"/>`;
+  m=`<path d="M${x-7} ${y+7} Q${x-4} ${y+18} ${x+5} ${y+18.5} Q${x+13} ${y+17} ${x+15} ${y+5} Q${x+13} ${y+12.5} ${x+8} ${y+13} Q${x+4} ${y+13.5} ${x+1} ${y+12.5} Q${x-4} ${y+11} ${x-7} ${y+7}Z" fill="${h}" opacity=".92"/>`}
+ else if(s==='long'){b=`<rect x="${x-17}" y="${y-20}" width="34" height="34" rx="10" fill="${h}"/>`;f=cap}
+ else if(s==='bob'){b=`<path d="M${x-17} ${y-8} Q${x-18} ${y+10} ${x-13} ${y+13} L${x+14} ${y+13} Q${x+18} ${y+10} ${x+17} ${y-8}Z" fill="${h}"/>`;f=bangs}
+ else if(s==='bun'){b=`<circle cx="${x}" cy="${y-24}" r="7" fill="${h}"/>`;f=cap}
+ else if(s==='pony'){b=`<circle cx="${x-13}" cy="${y-12}" r="5" fill="${h}"/><path d="M${x-15} ${y-14} Q${x-28} ${y-8} ${x-23} ${y+14} Q${x-19} ${y+3} ${x-12} ${y-8}Z" fill="${h}"/>`;f=cap+`<circle cx="${x-14}" cy="${y-12}" r="2.2" fill="#FF7EB3"/>`}
+ else if(s==='twin'){b=`<path d="M${x-12} ${y-12} Q${x-27} ${y-6} ${x-24} ${y+16} Q${x-18} ${y+4} ${x-11} ${y-6}Z" fill="${h}"/><path d="M${x+12} ${y-12} Q${x+27} ${y-6} ${x+24} ${y+16} Q${x+18} ${y+4} ${x+11} ${y-6}Z" fill="${h}"/>`;f=bangs+`<circle cx="${x-13}" cy="${y-11}" r="2.4" fill="#FFD45E"/><circle cx="${x+13}" cy="${y-11}" r="2.4" fill="#FFD45E"/>`}
+ else if(s==='kkaenip'){b=`<path d="M${x-17} ${y-10} Q${x-19} ${y+12} ${x-14} ${y+17} L${x+14} ${y+17} Q${x+19} ${y+10} ${x+17} ${y-8}Z" fill="${h}"/>`;
+  f=`<path d="M${x-15} ${y} Q${x-16} ${y-18} ${x+1} ${y-17.5} Q${x+16} ${y-16.5} ${x+15.5} ${y+3} Q${x+14} ${y-3.5} ${x+9} ${y-5.5} Q${x+3} ${y-7.5} ${x-3} ${y-3.5} Q${x-8} ${y-0.5} ${x-15} ${y}Z" fill="${h}"/><path d="M${x-9} ${y-12} Q${x+2} ${y-12} ${x+10} ${y-7}" stroke="rgba(255,255,255,.25)" stroke-width="1" fill="none"/>`}
+ else if(s==='anne'){f=`<path d="M${x-15} ${y-1} Q${x-15} ${y-17} ${x} ${y-17} Q${x+15} ${y-17} ${x+15} ${y-1} Q${x+12} ${y-9} ${x+1} ${y-10} Q${x-10} ${y-9} ${x-15} ${y-1}Z" fill="${h}"/><path d="M${x} ${y-17} L${x+1} ${y-10}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
+  const br=(sx,dx)=>{let t='';for(let i=0;i<6;i++)t+=`<ellipse cx="${sx+dx*i*.25}" cy="${y+2+i*3.8}" rx="3.4" ry="2.4" fill="${h}" stroke="rgba(0,0,0,.15)" stroke-width=".6"/>`;return t+`<path d="M${sx+dx*1.5-3} ${y+24} l3 2 l3 -2 l-3 4z" fill="#5FAF6B"/>`};
+  m=br(x-15,-1)+br(x+15,1);f+=[[1,5],[3,6.3],[9,5],[11,6.2],[6,6.8]].map(([a,bb])=>`<circle cx="${x+a}" cy="${y+bb}" r=".55" fill="#B0603A" opacity=".8"/>`).join('')}
+ else f=cap;
+ return {b,m,f}}
+function person(c,x,y){const H=hairParts(c,x,y);
+ return `<g>${H.b}<g class="legs"><rect x="${x-10}" y="${y+42}" width="8" height="15" rx="3.5" fill="#2B2B3A"/><rect x="${x+2}" y="${y+42}" width="8" height="15" rx="3.5" fill="#2B2B3A"/><ellipse cx="${x-6}" cy="${y+57}" rx="5.5" ry="2.6" fill="#1B1B22"/><ellipse cx="${x+6}" cy="${y+57}" rx="5.5" ry="2.6" fill="#1B1B22"/></g><rect x="${x-17}" y="${y+12}" width="34" height="34" rx="9" fill="${c.c1}"/><g class="armL"><rect x="${x-21}" y="${y+16}" width="8" height="24" rx="4" fill="${c.c1}"/><circle cx="${x-17}" cy="${y+40}" r="3.6" fill="${c.skin}"/></g><g class="armR"><rect x="${x+13}" y="${y+16}" width="8" height="24" rx="4" fill="${c.c1}"/><circle cx="${x+17}" cy="${y+40}" r="3.6" fill="${c.skin}"/></g><circle cx="${x-12}" cy="${y+3}" r="3.6" fill="${c.skin}" stroke="rgba(0,0,0,.12)" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="15" fill="${c.skin}"/>${H.f}${face(c,x,y)}${H.m}</g>`}
 function view(v,night){const sky=night?'#14204A':'#9ED2FF',sk2=night?'#0B1430':'#CFE9FF';let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk2}"/><stop offset="1" stop-color="${sky}"/></linearGradient></defs><rect x="0" y="0" width="120" height="80" fill="url(#sk)"/>`;
  const bl=(xs,c)=>xs.map(([x,w,h])=>`<rect x="${x}" y="${80-h}" width="${w}" height="${h}" fill="${c}"/>`+(night?Array.from({length:Math.floor(h/10)},(_,i)=>`<rect x="${x+3}" y="${80-h+4+i*10}" width="${w-6}" height="3" fill="#FFE9A0" opacity=".6"/>`).join(''):'')).join('');
  if(night)s+='<circle cx="98" cy="16" r="6" fill="#F4F1DC"/>'+[[20,10],[50,22],[75,8],[110,30]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="1" fill="#fff"/>`).join('');else s+='<circle cx="98" cy="16" r="7" fill="#FFE27A"/>';
@@ -683,7 +707,7 @@ function famMult(){const F=famOf();let m=1;if(F.st===2)m*=1.2;F.kids.forEach(k=>
 function famCost(){const F=famOf();return F.kids.reduce((a,k)=>{const st=kidStage(kidAge(k));return a+(st===3?0:[1e6,1.2e6,1.5e6][st]*NK.L)},0)}
 const PNAMES=[[T_("지민"),T_("간호사")],[T_("서연"),T_("바리스타")],[T_("하준"),T_("개발자")],[T_("유나"),T_("선생님")],[T_("도윤"),T_("디자이너")],[T_("수아"),T_("소방관")],[T_("준호"),T_("요리사")],[T_("민지"),T_("사진작가")],[T_("태오"),T_("수의사")],[T_("하린"),T_("작가")]];
 const KNAMES=[T_("하늘"),T_("봄"),T_("라온"),T_("시우"),T_("다온"),T_("이안"),T_("소율"),T_("지호"),T_("온유"),T_("새봄"),T_("도담"),T_("아린")];
-const LOOK=()=>({skin:['#F2D3B5','#E8B89A','#C98E6B','#F5DCC5'][Math.floor(Math.random()*4)],hair:['#2B1B12','#5A3A1E','#1A1A1A','#8A5A2B','#C9A227'][Math.floor(Math.random()*5)],hs:['short','long','bun'][Math.floor(Math.random()*3)],c1:['#E58FB0','#4C9BFF','#2E8B57','#E8C14E','#6C4FD8','#F08C00','#16A085'][Math.floor(Math.random()*7)]});
+const LOOK=()=>({skin:['#F2D3B5','#E8B89A','#C98E6B','#F5DCC5'][Math.floor(Math.random()*4)],hair:['#2B1B12','#5A3A1E','#1A1A1A','#8A5A2B','#C9A227'][Math.floor(Math.random()*5)],hs:['short','long','bun','bob','pony','curly','buzz'][Math.floor(Math.random()*7)],c1:['#E58FB0','#4C9BFF','#2E8B57','#E8C14E','#6C4FD8','#F08C00','#16A085'][Math.floor(Math.random()*7)]});
 function famRoom(){const R=roomsOf(S.house);return R.includes('living')?'living':R.includes('bed')?'bed':'main'}
 function kidSVG(k,x){const a=kidAge(k),st=kidStage(a),L={...k.look,f:'',c1:k.look.c1};if(st===0&&babyHas(0)&&roomsOf(S.house).includes('baby'))return '';
  if(st===0)return `<g><rect x="${x-18}" y="122" width="36" height="24" rx="3" fill="#F2E6C8" stroke="#C8A878" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<rect x="${x-15+i*6}" y="122" width="1.6" height="24" fill="#C8A878"/>`).join('')}<circle cx="${x}" cy="124" r="7" fill="${L.skin}"/><circle cx="${x+3}" cy="124" r="1.2" fill="#222"/><rect x="${x-10}" y="128" width="20" height="10" rx="4" fill="${L.c1}"/><rect x="${x-3}" y="146" width="3" height="6" fill="#C8A878"/></g>`;
@@ -853,7 +877,7 @@ const DJOB=[T_("간호사"),T_("바리스타"),T_("개발자"),T_("선생님"),T
 const DLIKE=[T_("여행"),T_("요리"),T_("등산"),T_("고양이"),T_("강아지"),T_("영화"),T_("게임"),T_("독서"),T_("축구"),T_("요가"),T_("캠핑"),T_("커피"),T_("춤"),T_("사진"),T_("음악"),T_("미술관")];
 const rp=a=>a[Math.floor(Math.random()*a.length)];
 function dateCand(want){let D,names;do{D=rp(DPOOL);names=D.slice(2,D.length-3).filter(Array.isArray).filter(x=>want==null||x[1]===want)}while(!names.length);const [n,f]=rp(names),tones=D[D.length-3].split('').flatMap(k=>TONE[k]),hp=D[D.length-2],hair=hp==='light'?rp(['#C9A06B','#D9B46A','#8A5A2B','#5A3A1E']):hp==='mix'?rp(['#1B1B1B','#3A2618','#5A3A1E','#8A5A2B','#C9A06B','#B5483A']):rp(['#1B1B1B','#2B1B12','#3A2618']);
- const look={skin:rp(tones),hair,hs:f?rp(['long','bun','long']):'short',c1:rp(['#E58FB0','#4C9BFF','#2E8B57','#E8C14E','#6C4FD8','#F08C00','#16A085','#C0392B','#1F2A44']),f,face:{ec:hp==='light'?rp(['#3E7CB1','#5E7A3E','#6B8FB5','#3A2618']):rp(['#3A2618','#2B1B12','#4A2E1A']),al:D[D.length-1]}};
+ const look={skin:rp(tones),hair,hs:f?rp(['long','bun','bob','pony','twin','kkaenip','anne','long']):rp(['short','buzz','slick','curly','bald','short','jesus']),c1:rp(['#E58FB0','#4C9BFF','#2E8B57','#E8C14E','#6C4FD8','#F08C00','#16A085','#C0392B','#1F2A44']),f,face:{ec:hp==='light'?rp(['#3E7CB1','#5E7A3E','#6B8FB5','#3A2618']):rp(['#3A2618','#2B1B12','#4A2E1A']),al:D[D.length-1]}};
  return{n,flag:D[0],nat:D[1],job:rp(DJOB),age:24+Math.floor(Math.random()*12),like:[rp(DLIKE),rp(DLIKE)].filter((v,i,a)=>a.indexOf(v)===i).join('·'),look}}
 function sogOpen(){const F=famOf(),want=chOf().f?0:1,pick=[];while(pick.length<3){const c=dateCand(want);if(!pick.some(q=>q.n===c.n))pick.push(c)}
  $('shopIn').innerHTML=`<h2 class="h" style="margin:0 0 4px">${T_("💘 소개팅 자리")}</h2><p class="note">${T_("전 세계에서 세 사람이 나왔어요. 마음에 드는 사람이 없으면 다음 기회에!")}</p>`+pick.map((p,i)=>`<div class="card"><div class="ic" style="width:72px;height:72px;padding:0;overflow:hidden;background:#EEF0EA"><svg viewBox="196 80 44 42" width="72" height="72">${person(p.look,218,104)}</svg></div><div class="info"><b>${Tf_("{0} {1} · {2}세",[p.flag,p.n,p.age])}</b><p>${p.nat} · ${p.job}<br>${Tf_("좋아하는 것: {0}",[p.like])}</p></div><button class="buy" data-dc="${i}" style="background:#E58FB0">${T_("💗 만나기")}</button></div>`).join('')+`<button class="buy" id="dcPass" style="width:100%;margin-top:6px;background:#fff;color:#1B2233;border:1.5px solid #D9DDD3">${T_("🙅 이번엔 패스 (다음 소개팅 때 새로운 사람)")}</button>`;
