@@ -291,7 +291,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.10.9';
+const GAME_VER='0.10.10';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -833,10 +833,11 @@ combo=now-lastTap<700?combo+1:1;lastTap=now;const cm=1+Math.min(combo,50)/100,cr
  hop();const cb=$('combo');if(combo>=3){cb.style.display='block';cb.textContent='🔥 '+combo+(" "+T_("콤보 ×"))+cm.toFixed(1)}clearTimeout(cb.t);cb.t=setTimeout(()=>cb.style.display='none',900);if(combo===10){bigPop(T_("🔥 10 콤보!"),1);SFX.fan();say(T_("손 풀렸다!"))}if(combo===30){bigPop(T_("⚡ 30 콤보!!"),1);SFX.fan();buzz([30,30,30]);say(T_("손이 안 보여!"))}if(combo===50){bigPop(T_("👑 50 콤보 MAX!!!"),1);SFX.fan();coins(15);buzz([40,40,40,40]);say(T_("전설의 손가락!!"))}};
 const camUser=d=>{CAM.user=Date.now();camGo(CAM.i+d,.35)};$('rL').onclick=e=>{e.stopPropagation();camUser(-1)};$('rR').onclick=e=>{e.stopPropagation();camUser(1)};$('dressB').onclick=e=>{e.stopPropagation();dressOpen()};$('muteB').onclick=e=>{e.stopPropagation();S.mute=!S.mute;$('muteB').textContent=S.mute?'🔇':'🔊';save()};
 $('scene').addEventListener('click',e=>{if(e.target.closest('button'))return;hop();say()});
-const AD_MAX=20,AD_CAP=300;function adLeft(){if(!S.ad||S.ad.d!==today())S.ad={d:today(),n:0};return AD_MAX-S.ad.n}
+const AD_MAX=20,AD_CAP=300;function adLeft(){let g=null;try{g=JSON.parse(localStorage.getItem('ml_ad')||'null')}catch(e){}if(g&&g.d===today()&&(!S.ad||S.ad.d!==today()||S.ad.n<g.n))S.ad={d:g.d,n:g.n};if(!S.ad||S.ad.d!==today())S.ad={d:today(),n:0};return AD_MAX-S.ad.n}
+function adUsed(){S.ad.n++;try{localStorage.setItem('ml_ad',JSON.stringify(S.ad))}catch(e){}try{save()}catch(e){}}
 $('boost').onclick=()=>{const left=adLeft();if(left<=0)return modal(T_("⚡ 오늘 무료 부스트는 끝!"),Tf_("무료 부스트는 하루 {0}번까지예요. 내일 다시 채워져요.\n지금 바로 더 필요하면 💎 토큰 상점의 「30분 2배 부스트」를 써 보세요.",[AD_MAX]),[[T_("알겠어요")],[T_("💎 토큰 상점"),()=>shopOpen(),1]]);
  if(S.boost>=AD_CAP-60)return toast((T_("⚡ 부스트는 최대")+" ")+AD_CAP/60+T_("분까지 쌓여요"));
- modal(T_("⚡ 무료 2배 부스트"),Tf_("누르면 1분 동안 모든 수입이 2배가 돼요.\n또 누르면 1분씩 늘어나요 (최대 {0}분).\n오늘 남은 횟수 {1}/{2}",[AD_CAP/60,left,AD_MAX]),[[T_("다음에")],[T_("▶ +1분 받기"),()=>{S.ad.n++;S.boost=Math.min(AD_CAP,Math.max(S.boost,0)+60);S.flags.boost=1;SFX.fan();toast((T_("⚡ 2배 부스트 +1분! (오늘")+" ")+S.ad.n+'/'+AD_MAX+')');hud();save()},1]])};
+ modal(T_("⚡ 무료 2배 부스트"),Tf_("누르면 1분 동안 모든 수입이 2배가 돼요.\n또 누르면 1분씩 늘어나요 (최대 {0}분).\n오늘 남은 횟수 {1}/{2}",[AD_CAP/60,left,AD_MAX]),[[T_("다음에")],[T_("▶ +1분 받기"),()=>{adUsed();S.boost=Math.min(AD_CAP,Math.max(S.boost,0)+60);S.flags.boost=1;SFX.fan();toast((T_("⚡ 2배 부스트 +1분! (오늘")+" ")+S.ad.n+'/'+AD_MAX+')');hud();save()},1]])};
 // ===================== 캐릭터 선택 =====================
 let PSEL='me';
 // ===================== 첫 화면 · 메인/세컨 캐릭터 (최대 2개) =====================
@@ -1435,7 +1436,7 @@ if(S&&!S.v2){S.v2=1;if(S.missed){S.missed=0;S.debt=0;setTimeout(()=>toast(T_("�
 if(S&&S.fam&&S.fam.preg>0&&S.fam.due==null){S.fam.due=S.month+1;S.fam.preg=null}
 applyNation();
 if(S){LAUNCH_AWAY=Math.min(28800,(Date.now()-S.last)/1000);PSEL=S.ch;drawRoom();render()}showPick();
-function offline(away){if(away<=60||!S)return;if(!hasHelp()){modal(T_("😴 푹 쉬었어요"),T_("자리를 비운 동안은 일을 안 해서 번 돈이 없어요.\n🧑‍💼 매니저를 고용하면 내가 없을 때도 대신 일해 줘요."),[[T_("알겠어요"),null,1]]);return}const g=mgrVal()*away*.3,hm=away>=3600?Math.floor(away/3600)+(T_("시간")+" ")+Math.floor(away%3600/60)+T_("분"):Math.floor(away/60)+T_("분");const take=k=>{S.money+=g*k;S.total+=g*k;coins(k>1?14:6);if(k>1)SFX.fan();save();hud()};modal(T_("💰 다시 왔군요!"),`${Tf_("자리를 비운 {0} 동안\n{1} {2}을(를) 벌어 놨어요.\n(쉬는 동안은 평소의 30%만 벌고, 최대 8시간까지 쌓여요)",[hm,hasHelp()?T_("일과 매니저가"):T_("일이"),won(g)])}`,[[T_("받기"),()=>take(1)],...(adLeft()>0?[[T_("🎁 보너스 2배"),()=>{S.ad.n++;take(2)}]]:[]),[T_("💎 20 토큰으로 3배"),()=>{if((S.tok||0)<20){toast(T_("💎 토큰이 모자라서 기본만 받았어요"));return take(1)}S.tok-=20;take(3)},1]])}
+function offline(away){if(away<=60||!S)return;if(!hasHelp()){modal(T_("😴 푹 쉬었어요"),T_("자리를 비운 동안은 일을 안 해서 번 돈이 없어요.\n🧑‍💼 매니저를 고용하면 내가 없을 때도 대신 일해 줘요."),[[T_("알겠어요"),null,1]]);return}const g=mgrVal()*away*.3,hm=away>=3600?Math.floor(away/3600)+(T_("시간")+" ")+Math.floor(away%3600/60)+T_("분"):Math.floor(away/60)+T_("분");const take=k=>{S.money+=g*k;S.total+=g*k;coins(k>1?14:6);if(k>1)SFX.fan();save();hud()};modal(T_("💰 다시 왔군요!"),`${Tf_("자리를 비운 {0} 동안\n{1} {2}을(를) 벌어 놨어요.\n(쉬는 동안은 평소의 30%만 벌고, 최대 8시간까지 쌓여요)",[hm,hasHelp()?T_("일과 매니저가"):T_("일이"),won(g)])}`,[[T_("받기"),()=>take(1)],...(adLeft()>0?[[T_("🎁 보너스 2배"),()=>{adUsed();take(2)}]]:[]),[T_("💎 20 토큰으로 3배"),()=>{if((S.tok||0)<20){toast(T_("💎 토큰이 모자라서 기본만 받았어요"));return take(1)}S.tok-=20;take(3)},1]])}
 document.addEventListener('visibilitychange',()=>{if(!S||$('pick').style.display!=='none')return;if(document.hidden){save()}else{const away=Math.min(28800,(Date.now()-S.last)/1000);last=performance.now();if(away>60){if($('modal').style.display==='flex')$('modal').style.display='none';offline(away)}}});
 
 setInterval(()=>{if(S)drawRoom()},60000);
