@@ -291,7 +291,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.10.8';
+const GAME_VER='0.10.9';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -550,6 +550,7 @@ function hairParts(c,x,y){const h=c.hair,s=c.hs||'short';let b='',m='',f='';
   const br=(sx,dx)=>{let t='';for(let i=0;i<6;i++)t+=`<ellipse cx="${sx+dx*i*.25}" cy="${y+2+i*3.8}" rx="3.4" ry="2.4" fill="${h}" stroke="rgba(0,0,0,.15)" stroke-width=".6"/>`;return t+`<path d="M${sx+dx*1.5-3} ${y+24} l3 2 l3 -2 l-3 4z" fill="#5FAF6B"/>`};
   m=br(x-15,-1)+br(x+15,1);f+=[[1,5],[3,6.3],[9,5],[11,6.2],[6,6.8]].map(([a,bb])=>`<circle cx="${x+a}" cy="${y+bb}" r=".55" fill="#B0603A" opacity=".8"/>`).join('')}
  else f=cap;
+ if(c.id==='somchai')f+=`<path d="M${x-13} ${y-6} q-8 -1 -10 6 q4 -2 7 -2 M${x-13} ${y-5} q-6 3 -5 10 q2 -4 5 -6" fill="#C62828" stroke="#fff" stroke-width=".7"/><path d="M${x-15} ${y-5} Q${x} ${y-12} ${x+15} ${y-5}" stroke="#C62828" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M${x-15} ${y-5} Q${x} ${y-12} ${x+15} ${y-5}" stroke="#fff" stroke-width="1" stroke-dasharray="2.2 2.6" fill="none"/>`;
  return {b,m,f}}
 function person(c,x,y){const H=hairParts(c,x,y);
  return `<g>${H.b}<g class="legs"><rect x="${x-10}" y="${y+42}" width="8" height="15" rx="3.5" fill="#2B2B3A"/><rect x="${x+2}" y="${y+42}" width="8" height="15" rx="3.5" fill="#2B2B3A"/><ellipse cx="${x-6}" cy="${y+57}" rx="5.5" ry="2.6" fill="#1B1B22"/><ellipse cx="${x+6}" cy="${y+57}" rx="5.5" ry="2.6" fill="#1B1B22"/></g><rect x="${x-17}" y="${y+12}" width="34" height="34" rx="9" fill="${c.c1}"/><g class="armL"><rect x="${x-21}" y="${y+16}" width="8" height="24" rx="4" fill="${c.c1}"/><circle cx="${x-17}" cy="${y+40}" r="3.6" fill="${c.skin}"/></g><g class="armR"><rect x="${x+13}" y="${y+16}" width="8" height="24" rx="4" fill="${c.c1}"/><circle cx="${x+17}" cy="${y+40}" r="3.6" fill="${c.skin}"/></g><circle cx="${x-12}" cy="${y+3}" r="3.6" fill="${c.skin}" stroke="rgba(0,0,0,.12)" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="15" fill="${c.skin}"/>${H.f}${face(c,x,y)}${H.m}</g>`}
