@@ -237,6 +237,12 @@ button:active:not(:disabled){transform:scale(.96)}
 #crB,#tokB{margin:0!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #help{margin:0 0 2px!important}
 .row2{flex-wrap:wrap;gap:2px 10px}
+/* 화면 고정: 숫자가 바뀌어도 줄 수·높이가 변하지 않게 */
+.row2{min-height:58px;align-content:center;line-height:20px}
+#money,#ips,#rent,#due,#tapS,#tok{font-variant-numeric:tabular-nums}
+.tap{min-height:86px}
+.top{min-height:150px}
+html{overflow-anchor:auto}
 .breathe{transform-box:fill-box;transform-origin:center bottom;animation:brth 2.4s ease-in-out infinite}@keyframes brth{50%{transform:scaleY(1.12)}}
 .kick{transform-box:fill-box;transform-origin:left center;animation:kik .7s ease-in-out infinite alternate}@keyframes kik{to{transform:rotate(-28deg)}}
 .wob{transform-box:fill-box;transform-origin:center bottom;animation:wob 2.6s ease-in-out infinite}@keyframes wob{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
@@ -276,7 +282,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.9.3';
+const GAME_VER='0.9.4';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
