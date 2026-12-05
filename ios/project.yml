@@ -1,0 +1,26 @@
+name: MakeLife
+options:
+  bundleIdPrefix: com.makelife
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  MakeLife:
+    type: application
+    platform: iOS
+    sources:
+      - path: MakeLife
+      - path: www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.makelife.game
+        PRODUCT_NAME: MakeLife
+        INFOPLIST_FILE: MakeLife/Info.plist
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        ENABLE_BITCODE: NO
+    scheme: {}

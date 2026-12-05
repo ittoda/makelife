@@ -1,0 +1,36 @@
+workflows:
+  ios-release:
+    name: MAKE LIFE iOS (TestFlight)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: MAKE LIFE
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.makelife.game
+      xcode: latest
+    scripts:
+      - name: 게임 파일을 앱 안에 넣기
+        script: |
+          mkdir -p ios/www
+          cp index.html ios/www/index.html
+      - name: Xcode 프로젝트 만들기
+        script: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: 서명 설정
+        script: xcode-project use-profiles
+      - name: 빌드 번호 올리기
+        script: |
+          cd ios && agvtool new-version -all $((BUILD_NUMBER + 1))
+      - name: IPA 빌드
+        script: |
+          xcode-project build-ipa --project "ios/MakeLife.xcodeproj" --scheme "MakeLife"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
