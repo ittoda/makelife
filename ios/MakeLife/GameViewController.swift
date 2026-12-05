@@ -34,9 +34,54 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
 
-        if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "www") {
-            webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        prepareAndLoad()
+    }
+
+    // MARK: - 최신 게임 받기
+    // 인터넷이 되면 서버의 최신 index.html을 받아 앱 안 폴더에 저장하고, 안 되면 저장된(또는 앱에 넣어 둔) 게임을 실행해요.
+    // 항상 같은 위치(Application Support/www/index.html)에서 열어서 저장 데이터가 갈라지지 않아요.
+    private static let remoteURL = URL(string: "https://makelife.onrender.com/index.html")!
+    private var loaded = false
+
+    private var cacheFile: URL {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("www", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appendingPathComponent("index.html")
+    }
+
+    private func prepareAndLoad() {
+        let fm = FileManager.default
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "0"
+        let key = "bundledCopiedForBuild"
+        // 처음 실행했거나 앱이 스토어에서 업데이트됐으면 앱에 넣어 둔 게임으로 덮어써요.
+        if !fm.fileExists(atPath: cacheFile.path) || UserDefaults.standard.string(forKey: key) != build,
+           let bundled = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "www") {
+            try? fm.removeItem(at: cacheFile)
+            try? fm.copyItem(at: bundled, to: cacheFile)
+            UserDefaults.standard.set(build, forKey: key)
         }
+
+        var req = URLRequest(url: Self.remoteURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
+        req.setValue("MakeLife-iOS", forHTTPHeaderField: "User-Agent")
+        URLSession.shared.dataTask(with: req) { [weak self] data, resp, _ in
+            guard let self = self else { return }
+            if let data = data, (resp as? HTTPURLResponse)?.statusCode == 200, data.count > 50_000,
+               let html = String(data: data, encoding: .utf8), html.contains("MAKE LIFE"), html.contains("</html>") {
+                try? data.write(to: self.cacheFile, options: .atomic)
+            }
+            DispatchQueue.main.async { self.loadGame() }   // 받았으면 최신으로, 못 받았으면 저장본으로
+        }.resume()
+
+        // 인터넷이 느리면 3초만 기다리고 저장본으로 먼저 시작해요 (새 버전은 다음 실행 때 적용).
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in self?.loadGame() }
+    }
+
+    private func loadGame() {
+        guard !loaded else { return }
+        loaded = true
+        let f = cacheFile
+        webView.loadFileURL(f, allowingReadAccessTo: f.deletingLastPathComponent())
     }
 
     // 바깥 링크(개인정보처리방침 등)는 사파리로 열어요.
