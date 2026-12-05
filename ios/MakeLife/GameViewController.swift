@@ -2,7 +2,8 @@ import UIKit
 import WebKit
 
 /// 게임(index.html)을 앱 안에 넣어 두고 WKWebView로 실행해요. 인터넷 없이도 돌아가요.
-final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, UIScrollViewDelegate {
+    func viewForZooming(in scrollView: UIScrollView) -> UIView? { nil }
     private var webView: WKWebView!
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
@@ -22,6 +23,10 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         webView.isOpaque = false
         webView.backgroundColor = .clear
         webView.scrollView.bounces = false
+        webView.scrollView.minimumZoomScale = 1   // 연타해도 확대·화면 이동 없게
+        webView.scrollView.maximumZoomScale = 1
+        webView.scrollView.pinchGestureRecognizer?.isEnabled = false
+        webView.scrollView.delegate = self
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(webView)

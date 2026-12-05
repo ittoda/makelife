@@ -243,6 +243,10 @@ button:active:not(:disabled){transform:scale(.96)}
 .tap{min-height:86px}
 .top{min-height:150px}
 html{overflow-anchor:auto}
+/* 아이폰: 빠르게 연타할 때 '두 번 탭 확대·화면 이동'이 일어나지 않게 */
+html,body,button,a,input,select,.scene,#scene,svg{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
 .breathe{transform-box:fill-box;transform-origin:center bottom;animation:brth 2.4s ease-in-out infinite}@keyframes brth{50%{transform:scaleY(1.12)}}
 .kick{transform-box:fill-box;transform-origin:left center;animation:kik .7s ease-in-out infinite alternate}@keyframes kik{to{transform:rotate(-28deg)}}
 .wob{transform-box:fill-box;transform-origin:center bottom;animation:wob 2.6s ease-in-out infinite}@keyframes wob{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
@@ -283,7 +287,7 @@ html{overflow-anchor:auto}
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.9.6';
+const GAME_VER='0.9.7';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -759,7 +763,7 @@ $('tap').onclick=()=>{const now=performance.now();if(now-lastTap<110)return; // 
 combo=now-lastTap<700?combo+1:1;lastTap=now;const cm=1+Math.min(combo,50)/100,crit=Math.random()<.08;let v=tapVal()*cm*(crit?5:1);S.money+=v;S.total+=v;S.taps++;if(S.taps===30&&S.flags&&!S.flags.hold){S.flags.hold=1;toast(T_("👆 노란 버튼을 꾹 누르고 있으면 계속 눌러져요"))}dayFix();S.day.tap++;S.day.earn+=v;
  if(crit){bigPop(T_("대박! +")+won(v),1);SFX.crit();buzz([20,30,40]);coins(8);$('scene').classList.remove('shake');void $('scene').offsetWidth;$('scene').classList.add('shake')}else{bigPop('+'+won(v));SFX.coin();buzz(8);coins(2)}
  hop();const cb=$('combo');if(combo>=3){cb.style.display='block';cb.textContent='🔥 '+combo+(" "+T_("콤보 ×"))+cm.toFixed(1)}clearTimeout(cb.t);cb.t=setTimeout(()=>cb.style.display='none',900);if(combo===10){bigPop(T_("🔥 10 콤보!"),1);SFX.fan();say(T_("손 풀렸다!"))}if(combo===30){bigPop(T_("⚡ 30 콤보!!"),1);SFX.fan();buzz([30,30,30]);say(T_("손이 안 보여!"))}if(combo===50){bigPop(T_("👑 50 콤보 MAX!!!"),1);SFX.fan();coins(15);buzz([40,40,40,40]);say(T_("전설의 손가락!!"))}};
-$('rL').onclick=e=>{e.stopPropagation();camGo(CAM.i-1)};$('rR').onclick=e=>{e.stopPropagation();camGo(CAM.i+1)};$('dressB').onclick=e=>{e.stopPropagation();dressOpen()};$('muteB').onclick=e=>{e.stopPropagation();S.mute=!S.mute;$('muteB').textContent=S.mute?'🔇':'🔊';save()};
+const camUser=d=>{CAM.user=Date.now();camGo(CAM.i+d,.35)};$('rL').onclick=e=>{e.stopPropagation();camUser(-1)};$('rR').onclick=e=>{e.stopPropagation();camUser(1)};$('dressB').onclick=e=>{e.stopPropagation();dressOpen()};$('muteB').onclick=e=>{e.stopPropagation();S.mute=!S.mute;$('muteB').textContent=S.mute?'🔇':'🔊';save()};
 $('scene').addEventListener('click',e=>{if(e.target.closest('button'))return;hop();say()});
 const AD_MAX=20,AD_CAP=300;function adLeft(){if(!S.ad||S.ad.d!==today())S.ad={d:today(),n:0};return AD_MAX-S.ad.n}
 $('boost').onclick=()=>{const left=adLeft();if(left<=0)return modal(T_("⚡ 오늘 무료 부스트는 끝!"),Tf_("무료 부스트는 하루 {0}번까지예요. 내일 다시 채워져요.\n지금 바로 더 필요하면 💎 토큰 상점의 「30분 2배 부스트」를 써 보세요.",[AD_MAX]),[[T_("알겠어요")],[T_("💎 토큰 상점"),()=>shopOpen(),1]]);
@@ -896,7 +900,7 @@ const ROOMS_BY=[['main'],['main'],['main','bed'],['main','bed','job'],['main','b
 const roomsOf=h=>{const R=ROOMS_BY[Math.min(h,6)],F=S&&S.fam;return F&&(F.due!=null||(F.kids||[]).length)&&h>=3?R.concat(['baby']):R};
 const RNAME={baby:T_("🍼 아기방"),main:T_("🏠 내 방"),bed:T_("🛏️ 침실"),job:T_("🧰 작업실"),study:T_("📚 공부방"),dress:T_("👗 옷방"),living:T_("🛋️ 거실")};
 const CAM={x:0,t:0,i:0};
-function camGo(i,t){if(!S)return;const n=roomsOf(S.house).length;i=Math.max(0,Math.min(n-1,i));CAM.i=i;CAM.x=i*320;CAM.t=t==null?.6:t;const g=$('cam');if(g){g.style.transition=`transform ${CAM.t}s ease-in-out`;g.style.transform=`translateX(${-CAM.x}px)`}roomUI()}
+function camGo(i,t){if(!S)return;if(t!=null&&t!==.35&&Date.now()-(CAM.user||0)<15000)return;const n=roomsOf(S.house).length;i=Math.max(0,Math.min(n-1,i));CAM.i=i;CAM.x=i*320;CAM.t=t==null?.6:t;const g=$('cam');if(g){g.style.transition=`transform ${CAM.t}s ease-in-out`;g.style.transform=`translateX(${-CAM.x}px)`}roomUI()}
 function roomUI(){const rm=$('room');if(rm&&!rm._kv){rm._kv=1;rm.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-k]');if(g&&+g.dataset.k>=0){e.stopPropagation();kidView(+g.dataset.k)}})}const R=roomsOf(S.house),n=R.length;$('rL').style.display=$('rR').style.display=n>1?'block':'none';$('rL').disabled=CAM.i<=0;$('rR').disabled=CAM.i>=n-1;const k=$('rName');k.style.display=n>1?'block':'none';k.textContent=(R[CAM.i]==='job'?SIG[chOf().job][0]+' '+SIG[chOf().job][1]+(" "+T_("작업실")):RNAME[R[CAM.i]])+` (${CAM.i+1}/${n})`}
 function door(){return `<rect x="0" y="40" width="10" height="112" fill="rgba(0,0,0,.12)"/><rect x="0" y="62" width="10" height="88" fill="rgba(0,0,0,.25)"/>`}
 function winBox(x,y,w,h,night){return `<rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="#F2F2EC"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${night?'#14204A':'#9ED2FF'}"/><rect x="${x+w/2-1.5}" y="${y}" width="3" height="${h}" fill="#F2F2EC"/>`}
@@ -1224,7 +1228,7 @@ function walkTo(x,then){if(!S)return;const d=Math.abs(x-WK.x),t=Math.max(.6,Math
 function lieSVG(hx,hy,w){const c=chOf(),L={...c,hair:agedHair(c.hair,ageOf())};return `<g id="lie"><rect x="${hx-9}" y="${hy-6}" width="20" height="11" rx="4" fill="#fff" stroke="#DDD"/><circle cx="${hx}" cy="${hy}" r="9" fill="${L.skin}"/><path d="M${hx-9} ${hy-1} q2 -11 11 -10 q8 1 7 8 q-6 -5 -18 2z" fill="${L.hair}"/><path d="M${hx-1} ${hy+1} q2 1.5 4 0" stroke="#222" stroke-width="1.1" fill="none"/><g class="breathe"><rect x="${hx+7}" y="${hy-5}" width="${w}" height="16" rx="7" fill="#E8EEF8" stroke="#B8C6DC"/>${[1,2,3].map(j=>`<path d="M${hx+7+j*w/4} ${hy-5} v16" stroke="#B8C6DC" stroke-width="1.5"/>`).join('')}<path d="M${hx+7} ${hy-3} q-2 6 0 12" stroke="${S.outfit||c.c1}" stroke-width="4" fill="none"/></g><text class="zz" x="${hx+2}" y="${hy-12}" font-size="11" fill="#6C4FD8" font-weight="700">Z</text><text class="zz" style="animation-delay:1s" x="${hx+8}" y="${hy-16}" font-size="8" fill="#6C4FD8" font-weight="700">z</text></g>`}
 function lieDown(hx,hy,w,ms,then){const wk=$('walker');if(!wk){then&&then();return}wkSet({o:0});setTimeout(()=>{const o=$('lie');o&&o.remove();wk.insertAdjacentHTML('beforebegin',lieSVG(hx,hy,w));snd(220,.12,'sine',.03)},350);setTimeout(()=>{const o=$('lie');o&&o.remove();wkSet({o:1});then&&then()},ms)}
 function trip(){if(WK.busy||!S)return;if(Math.random()<.3){snack();return}WK.busy=1;const r=Math.random(),H=S.house,RS=roomsOf(H);
- if(RS.length>1&&Math.random()<.45){const k=1+Math.floor(Math.random()*(RS.length-1)),tx=k*320+150-218,tt=Math.max(.6,Math.min(4.5,Math.abs(tx-WK.x)/90));const L=ROOMLINE[RS[k]];say(L[0]);camGo(k,tt);walkTo(tx,()=>{if(RS[k]==='bed'){const wide=S.house>=5;lieDown(k*320+183,104,wide?104:74,4000)}setTimeout(()=>say(L[1+Math.floor(Math.random()*2)]),300);setTimeout(()=>{const bt=Math.max(.6,Math.min(4.5,Math.abs(WK.x)/90));camGo(0,bt);walkTo(0,()=>WK.busy=0)},4200)});return}
+ if(RS.length>1&&Math.random()<.45&&Date.now()-(CAM.user||0)>15000){const k=1+Math.floor(Math.random()*(RS.length-1)),tx=k*320+150-218,tt=Math.max(.6,Math.min(4.5,Math.abs(tx-WK.x)/90));const L=ROOMLINE[RS[k]];say(L[0]);camGo(k,tt);walkTo(tx,()=>{if(RS[k]==='bed'){const wide=S.house>=5;lieDown(k*320+183,104,wide?104:74,4000)}setTimeout(()=>say(L[1+Math.floor(Math.random()*2)]),300);setTimeout(()=>{const bt=Math.max(.6,Math.min(4.5,Math.abs(WK.x)/90));camGo(0,bt);walkTo(0,()=>WK.busy=0)},4200)});return}
  if(r<.45){const bx=H>0?-162:-180,R=$('room');say(H>0?BATHLINE[H]:T_("공용 화장실 줄 서야 해…"));
   setTimeout(()=>walkTo(H>0?bx+40:bx,()=>{if(H<=0){wkSet({o:0});setTimeout(()=>{wkSet({o:1});say(T_("휴, 겨우 다녀왔다"));walkTo(0,()=>WK.busy=0)},3500);return}
    walkTo(bx,()=>{wkSet({o:0});setTimeout(()=>{R.classList.add('wcShut');snd(180,.08,'square',.05);buzz(15)},450);
