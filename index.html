@@ -292,7 +292,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.15.2';
+const GAME_VER='0.15.4';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -1324,12 +1324,12 @@ function wander(svg,d,t){return `<g class="fwan" style="--d:${d}px;--t:${t}s;ani
 function phoneUp(svg,x,y){return `<g class="breathe">${svg}<rect x="${x+9}" y="${y+6}" width="7" height="11" rx="1.5" fill="#222"/><rect x="${x+10}" y="${y+7.5}" width="5" height="7" fill="#7FB8E8"/></g>`}
 const pickR=a=>a[Math.floor(Math.random()*a.length)];
 function famSVG(room){const F=famOf();if(F.st<2&&!F.kids.length)return '';let s='';const P=F.partner;
- const pos=room==='living'?{p:96,k:[200,244,288]}:room==='bed'?{p:48,k:[92,128,165]}:{p:140,k:[112,92,72]};
+ const pos=room==='living'?{p:212,k:[248,282,192]}:room==='bed'?{p:48,k:[92,128,165]}:{p:140,k:[112,92,72]};
  const seats=room==='living'?[56,100,144].sort(()=>Math.random()-.5):[];let sp=0;
- const act=(big,i,x,draw,drawSit)=>{const opts=['walk','walk','phone'];if(seats[sp]!=null)opts.push('sofa','sofa','sofa');const o=pickR(opts);
+ let stI=0;const stand=[214,262];const act=(big,i,x,draw,drawSit)=>{if(room==='living'){if(seats[sp]!=null&&(Math.random()<.75||stI>=stand.length))return drawSit(seats[sp++]);if(stI>=stand.length)return '';const sx=stand[stI++];return Math.random()<.5?draw(sx,true):wander(draw(sx,false),(sx>250?-8:8),(6+Math.random()*4).toFixed(1))}const opts=['walk','walk','phone'];if(seats[sp]!=null)opts.push('sofa','sofa','sofa');const o=pickR(opts);
   if(o==='sofa'){const sx=seats[sp++];return drawSit(sx)}
   if(o==='phone')return draw(x,true);
-  const d=(x>200?-1:1)*(30+Math.random()*40);return wander(draw(x,false),d.toFixed(0),(10+Math.random()*8).toFixed(1))};
+  const d=room==='living'?(x>240?-1:1)*(15+Math.random()*15):(x>200?-1:1)*(30+Math.random()*40);return wander(draw(x,false),d.toFixed(0),(10+Math.random()*8).toFixed(1))};
  if(F.st===2&&P){const L={...P.look,hair:agedHair(P.look.hair,ageOf())};
   s+=`<g class="me2">${act(1,-1,pos.p,(x,ph)=>ph?phoneUp(person(L,x,104),x,104):person(L,x,104),sx=>`<g class="breathe">${sitDown(person(L,sx,90),6)}</g>`)}</g>`}
  F.kids.forEach((k,i)=>{const a=kidAge(k);const raw=kidSVG(k,pos.k[i],i);if(!raw||a<3){s+=raw;return}
