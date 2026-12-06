@@ -292,7 +292,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.15.1';
+const GAME_VER='0.15.2';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -1325,15 +1325,15 @@ function phoneUp(svg,x,y){return `<g class="breathe">${svg}<rect x="${x+9}" y="$
 const pickR=a=>a[Math.floor(Math.random()*a.length)];
 function famSVG(room){const F=famOf();if(F.st<2&&!F.kids.length)return '';let s='';const P=F.partner;
  const pos=room==='living'?{p:96,k:[200,244,288]}:room==='bed'?{p:48,k:[92,128,165]}:{p:140,k:[112,92,72]};
- const seats=room==='living'?[62,100,138].sort(()=>Math.random()-.5):[];let sp=0;
+ const seats=room==='living'?[56,100,144].sort(()=>Math.random()-.5):[];let sp=0;
  const act=(big,i,x,draw,drawSit)=>{const opts=['walk','walk','phone'];if(seats[sp]!=null)opts.push('sofa','sofa','sofa');const o=pickR(opts);
   if(o==='sofa'){const sx=seats[sp++];return drawSit(sx)}
   if(o==='phone')return draw(x,true);
   const d=(x>200?-1:1)*(30+Math.random()*40);return wander(draw(x,false),d.toFixed(0),(10+Math.random()*8).toFixed(1))};
  if(F.st===2&&P){const L={...P.look,hair:agedHair(P.look.hair,ageOf())};
-  s+=`<g class="me2">${act(1,-1,pos.p,(x,ph)=>ph?phoneUp(person(L,x,104),x,104):person(L,x,104),sx=>`<g class="breathe">${sitDown(person(L,sx,72),8)}</g>`)}</g>`}
+  s+=`<g class="me2">${act(1,-1,pos.p,(x,ph)=>ph?phoneUp(person(L,x,104),x,104):person(L,x,104),sx=>`<g class="breathe">${sitDown(person(L,sx,90),6)}</g>`)}</g>`}
  F.kids.forEach((k,i)=>{const a=kidAge(k);const raw=kidSVG(k,pos.k[i],i);if(!raw||a<3){s+=raw;return}
-  s+=act(0,i,pos.k[i],(x,ph)=>kidSVG(k,x,i),sx=>`<g class="breathe">${sitDown(kidFigA(k,a,sx,128,i),6)}</g>`)});return s}
+  s+=act(0,i,pos.k[i],(x,ph)=>kidSVG(k,x,i),sx=>`<g class="breathe">${sitDown(kidFigA(k,a,sx,138,i),6)}</g>`)});return s}
 function cineShow(em,small,title,line,after){const el=$('cine');SFX.fan();buzz([30,40,30]);el.innerHTML=`<div class="cc" style="margin-top:0;animation-delay:.1s"><div class="em">${em}</div><small>${small}</small><h2 class="h">${title}</h2><p style="white-space:pre-line">${line}</p><button id="cineOk">${T_("좋아요 ▶")}</button></div>`+Array.from({length:28},(_,k)=>`<i class="cf" style="left:${Math.random()*100}%;animation-delay:${(.2+Math.random()*1.2).toFixed(2)}s;background:${['#E8C14E','#E5484D','#4C9BFF','#F4A6B8','#B57EDC'][k%5]}"></i>`).join('');el.style.display='flex';$('cineOk').onclick=()=>{el.style.display='none';after&&after()}}
 function famHTML(){const F=famOf(),a=ageOf(),P=F.partner;let h=`<p class="note">${T_("나이")} <b>${Tf_("{0}세",[a])}</b> ${T_("· 이사할 때마다 나이를 먹어요. 가족이 생기면 모든 수입이 늘어요.")}</p>`;
  const card=(ic,t,d,btn)=>`<div class="card"><div class="ic">${ic}</div><div class="info"><b>${t}</b><p>${d}</p></div>${btn||''}</div>`;
