@@ -292,7 +292,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.14.15';
+const GAME_VER='0.14.16';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -1279,8 +1279,8 @@ function kidsRoom(night){const F=famOf(),list=F.kids.map((k,i)=>[k,i]).filter(([
   if(si===2)s+=`<rect x="${ox+12}" y="60" width="22" height="28" fill="#fff" stroke="#ddd"/><circle cx="${ox+23}" cy="70" r="5" fill="#FFD43B"/><path d="M${ox+14} 86 l6 -8 l5 5 l4 -6 l4 9z" fill="#2ECC71"/>`;
   if(si===3||si===4)s+=`<rect x="${ox+12}" y="56" width="24" height="32" fill="#2B2340"/><path d="M${ox+24} 62 l3 7 h7 l-6 4 l2 7 l-6 -4 l-6 4 l2 -7 l-6 -4 h7z" fill="#FFD43B"/>`;
   if(si===4)s+=`<path d="M${ox+w*.9} 148 l-14 -30" stroke="#8A5A3A" stroke-width="3"/><ellipse cx="${ox+w*.9}" cy="146" rx="7" ry="5" fill="#C8955A"/>`;
-  if(si===5)s+=`<rect x="${ox+12}" y="62" width="30" height="20" fill="#fff" stroke="#ddd"/><text x="${ox+27}" y="75" font-size="6" text-anchor="middle" fill="#2F5D9C">D-30</text>`;
-  s+=`<rect x="${ox+8}" y="100" width="${Math.min(70,w*.42)}" height="13" rx="6.5" fill="#fff" opacity=".92"/><text x="${ox+8+Math.min(70,w*.42)/2}" y="109.5" font-size="8" text-anchor="middle" fill="#5B4B8A" font-weight="700">${(k.n||'').slice(0,6)}</text>`;{const bw2=Math.min(70,w*.42),o=pickR(si>=2?['desk','desk','bed','walk']:['play','bed','walk','play']);
+  if(si===5)s+=`<rect x="${ox+12}" y="66" width="30" height="20" fill="#fff" stroke="#ddd"/><text x="${ox+27}" y="79" font-size="6" text-anchor="middle" fill="#2F5D9C">D-30</text>`;
+  s+=`<rect x="${ox+8}" y="48" width="${Math.min(70,w*.42)}" height="13" rx="6.5" fill="#fff" opacity=".95" stroke="#E2DAF5"/><text x="${ox+8+Math.min(70,w*.42)/2}" y="57.5" font-size="8" text-anchor="middle" fill="#5B4B8A" font-weight="700">${(k.n||'').slice(0,6)}</text>`;{const bw2=Math.min(70,w*.42),o=pickR(si>=2?['desk','desk','bed','walk']:['play','bed','walk','play']);
    if(o==='desk')s+=`<rect x="${ox+w*.7-8}" y="134" width="16" height="4" rx="1" fill="#6B4A30"/><rect x="${ox+w*.7-6}" y="138" width="3" height="12" fill="#6B4A30"/><rect x="${ox+w*.7+3}" y="138" width="3" height="12" fill="#6B4A30"/>`+`<g class="breathe">${sitDown(kidFigA(k,a,ox+w*.7,138,i),6)}</g>`+`<rect x="${ox+w*.5}" y="112" width="${w*.42}" height="5" fill="#8A5A3A"/>`;
    else if(o==='bed')s+=`<g class="breathe">${sitDown(kidFigA(k,a,ox+8+bw2*.55,132,i),6)}</g>`;
    else if(o==='play')s+=`<g class="fhop">${kidFigA(k,a,ox+w*.4,150,i)}</g><circle class="fball" cx="${ox+w*.62}" cy="143" r="5" fill="${['#E5484D','#FFD43B','#4C9BFF'][j%3]}"/>`;
