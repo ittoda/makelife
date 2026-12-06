@@ -948,7 +948,7 @@ function bgmStart(){if(!S||!S.bgm||S.bgm==='off'||document.hidden)return bgmStop
 setInterval(()=>{if(!S||!CAM.i||(typeof WK!=='undefined'&&WK.busy))return;if(Date.now()-(CAM.user||0)>25000)camGo(0,.8)},3000);
 function bgmStop(){if(BGM.timer)clearInterval(BGM.timer);BGM.timer=null;BGM.on=null;if(BGM.out){try{const g=BGM.out;g.gain.setTargetAtTime(0,AC.currentTime,.05);setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}catch(e){}BGM.out=null}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){bgmStop();try{AC&&AC.suspend()}catch(e){}}else{bgmWake();bgmStart()}});
-function acFresh(){try{if(AC)AC.close()}catch(e){}AC=new (window.AudioContext||window.webkitAudioContext)();BGM.out=null;try{AC.resume()}catch(e){}}
+function acFresh(){try{if(AC&&AC.state!=='closed'){const q=AC.close();if(q&&q.catch)q.catch(()=>{})}}catch(e){}AC=new (window.AudioContext||window.webkitAudioContext)();BGM.out=null;try{AC.resume()}catch(e){}}
 function bgmWake(){if(document.hidden)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running'){const p=AC.resume();const a=AC;setTimeout(()=>{if(AC===a&&AC.state!=='running'){acFresh();if(S&&S.bgm&&S.bgm!=='off'){bgmStop();bgmStart()}}},250);if(p&&p.catch)p.catch(()=>{})}}catch(e){acFresh()}if(S&&S.bgm&&S.bgm!=='off'&&!BGM.timer)bgmStart()}
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,bgmWake,{passive:true,capture:true}));window.addEventListener('pageshow',bgmWake);window.addEventListener('focus',bgmWake);
 function soundIcon(){return S.bgm&&S.bgm!=='off'?'🎵':S.mute?'🔇':'🔊'}
