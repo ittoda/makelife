@@ -292,7 +292,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.16.6';
+const GAME_VER='0.16.7';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -1446,10 +1446,10 @@ const OUTS={breakfast:{go:T_("아침 먹자! 🍳"),lines:[T_("토스트에 계�
  dinnerOut:{go:T_("오늘은 외식! 🥩"),lines:[T_("고기 굽는 냄새…"),T_("여기 한 판 더요!"),T_("오늘은 플렉스 😎")],cost:45000,what:T_("고깃집 외식")}};
 function outPick(){const h=new Date().getHours();if(h>=23||h<6)return null;if(h<9)return 'breakfast';if(h<12)return Math.random()<.25?'cafe':'work';if(h<14)return Math.random()<.3?'cafe':'lunch';if(h<18)return ['work','cafe','cafe','lunch'][Math.floor(Math.random()*4)];if(h<20){const r=Math.random();return r<.4?'commute':r<.7?'mart':'dinnerOut'}return Math.random()<.45?'homework':'dinnerHome'}
 let outT=40;
-function outing(type){if(WK.busy||!S||!type)return;WK.busy=1;const O=OUTS[type],c={...chOf(),c1:S.outfit||chOf().c1,hair:agedHair(chOf().hair,ageOf())};camGo(0,.5);say(O.go);
+function outing(type){if(WK.busy||!S||!type)return;WK.busy=1;const O=OUTS[type],c={...chOf(),c1:S.outfit||chOf().c1,hair:agedHair(chOf().hair,ageOf())};camGo(0,.5);if(type!=='commute')say(O.go);
  const home=type==='breakfast'||type==='dinnerHome'||type==='homework';
  setTimeout(()=>walkTo(home?-60:-200,()=>{wkSet({o:0});const o=$('out');o.innerHTML=outSVG(type,c);o.style.opacity=1;o.style.pointerEvents='auto';$('scene').classList.add('outing');$('rName').style.display='block';$('rName').textContent={breakfast:T_("🍳 아침 식사"),cafe:T_("☕ 카페"),work:T_("🏢 회사"),lunch:T_("🍚 점심 식당"),mart:T_("🛒 마트"),dinnerHome:T_("🍲 집밥 저녁"),dinnerOut:T_("🥩 외식"),commute:T_("🚇 퇴근길"),homework:T_("💻 재택 근무")}[type];
-  let k=0;const next=()=>{if(!S){WK.busy=0;return}if(k<O.lines.length){say(O.lines[k++]);setTimeout(next,2400)}else{
+  let k=0;const next=()=>{if(!S){WK.busy=0;return}if(type==='commute'&&k===0&&!next.sw){next.sw=1;o.innerHTML=outSVG('work',c);$('rName').textContent=T_("🏢 회사");setTimeout(()=>say(O.go),500);setTimeout(()=>{if(!S)return;o.innerHTML=outSVG('commute',c);$('rName').textContent=T_("🚇 퇴근길");next()},3000);return}if(k<O.lines.length){say(O.lines[k++]);setTimeout(next,2400)}else{
    if(O.cost){const oc=Math.round(O.cost*NK.L/100)*100;if(cardCharge(oc,O.what)){toast((T_("💳 카드 결제 ·")+" ")+O.what+' '+won(oc)+(" "+T_("(다음 달 카드값)")));crAdd(1,'')}else toast('🧾 '+O.what+' '+won(oc)+(" "+T_("· 생활비에서 나가요"))+(S.fin&&S.fin.card?'':(" "+T_("(카드가 있으면 카드로 결제돼요)"))))}if(type==='commute')toast(T_("🏠 집 도착! 오늘 하루도 끝"));else if(type==='homework'){const v=tapVal()*15;S.money+=v;S.total+=v;toast(T_("💻 재택 근무 완료 +")+won(v))}else{S.full=90;toast(T_("😋 든든해요! 90초 동안 수입 +10%"))}
    o.style.opacity=0;$('scene').classList.remove('outing');o.style.pointerEvents='none';roomUI();setTimeout(()=>{wkSet({o:1});walkTo(0,()=>{WK.busy=0})},500)}};setTimeout(next,600)}),400)}
 // ===================== 🏦 신용 · 대출 · 카드 =====================
@@ -1646,8 +1646,8 @@ function trip(){if(WK.busy||!S)return;if(Math.random()<.3){snack();return}WK.bus
  else if(r<.75){walkTo(-40,()=>{say([T_("창밖 구경 중~"),T_("오늘 날씨 좋다"),T_("저 집은 얼마일까?")][Math.floor(Math.random()*3)]);setTimeout(()=>walkTo(0,()=>WK.busy=0),3000)})}
  else{walkTo(H>0?-110:-130,()=>{say(T_("5분만 눕자… 😴"));const ox=H>0?64:40;lieDown(ox+36,116,52,4200,()=>{say(T_("꿀잠 충전 중 💤"))});setTimeout(()=>walkTo(0,()=>{say(T_("다시 일하자!"));WK.busy=0}),3500)})}}
 // --- 말풍선 ---
-const LINES={any:[T_("오늘도 한 건 더!"),T_("커피 한 잔만 더…"),T_("이번 달은 꼭 모은다"),T_("언젠가 바다가 보이는 집에서…"),T_("통장 잔고 보는 맛!"),T_("일 하나 더 키워 볼까?")],debt:[T_("월세… 월세가…"),T_("집주인 문자 무서워"),T_("이번엔 꼭 갚는다!")],night:[T_("야근이다…"),T_("별 예쁘다"),T_("조금만 더 하고 자자")],rich:[T_("이 집 마음에 들어!"),T_("다음 집은 어디로 가지?"),T_("창밖 풍경 최고야")]};
-function meSpot(){const m=document.querySelector('#walker .me'),r=$('room');if(!m||!r||WK.o<.5)return null;const A=m.getBoundingClientRect(),R=r.getBoundingClientRect();if(!A.width||A.right<R.left+12||A.left>R.right-12)return null;return (A.left+A.width/2-R.left)/R.width}
+const LINES={any:[T_("오늘도 한 건 더!"),T_("커피 한 잔만 더…"),T_("이번 달은 꼭 모은다"),T_("언젠가 바다가 보이는 집에서…"),T_("통장 잔고 보는 맛!"),T_("일 하나 더 키워 볼까?")],debt:[T_("월세… 월세가…"),T_("집주인 문자 무서워"),T_("이번엔 꼭 갚는다!")],night:[T_("오늘도 수고했어, 나"),T_("별 예쁘다"),T_("조금만 더 하고 자자")],rich:[T_("이 집 마음에 들어!"),T_("다음 집은 어디로 가지?"),T_("창밖 풍경 최고야")]};
+function meSpot(){const ot=$('scene')&&$('scene').classList.contains('outing'),m=document.querySelector(ot?'#out .me':'#walker .me'),r=$('room');if(ot&&!m)return .5;if(!m||!r||(!ot&&WK.o<.5))return null;const A=m.getBoundingClientRect(),R=r.getBoundingClientRect();if(!A.width||A.right<R.left+12||A.left>R.right-12)return null;return (A.left+A.width/2-R.left)/R.width}
 function say(t){const b=$('bub');if(!b||!S)return;const sp=meSpot();if(sp==null){b.classList.remove('on');return}b.style.left=Math.max(3,Math.min(50,sp*100-8))+'%';if(!t){const n=new Date().getHours(),pool=[...LINES.any,...(S.debt>0?LINES.debt.concat(LINES.debt):[]),...(n<6||n>=19?LINES.night:[]),...(S.house>=4?LINES.rich:[])];if(!hasHelp()&&performance.now()-lastTap>20000){t=[T_("쉬는 중… 😴 (노란 버튼을 눌러 줘요)"),T_("일 안 하면 돈도 없지…"),T_("월세 내려면 일해야 해!"),T_("매니저가 있으면 좋겠다")][Math.floor(Math.random()*4)];b.textContent=t;b.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>b.classList.remove('on'),3200);return}t=pool[Math.floor(Math.random()*pool.length)]}
  b.textContent=t;b.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>b.classList.remove('on'),3200)}
 let bubT=8;
