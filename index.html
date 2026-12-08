@@ -292,7 +292,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.18.6';
+const GAME_VER='0.18.7';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -1652,7 +1652,7 @@ function snack(){if(WK.busy||!S)return;WK.busy=1;camGo(0,.4);const own=(S.bought
 // --- 🎁 친구 초대 (서버: 맞고 서버의 /api/ml) ---
 const REF_API='https://matgo-online.onrender.com/api/ml/',REF_SITE='https://makelife.onrender.com';let REF=null,REFBUSY=0;
 function refDid(){let d=null;try{d=localStorage.getItem('life_did')}catch(e){}if(!d){d=Array.from({length:20},()=>'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]).join('');try{localStorage.setItem('life_did',d)}catch(e){}}return d}
-function refSync(){if(!S||REFBUSY)return;REFBUSY=1;fetch(REF_API+'me?did='+refDid()).then(r=>r.json()).then(j=>{REFBUSY=0;if(!j||!j.ok)return;REF=j;if(j.claim>0&&S){S.tok=(S.tok||0)+j.claim;save();cineShow('🎁',T_("친구가 왔어요!"),T_("내 초대코드로 친구가 시작했어요"),Tf_("💎 {0} 토큰을 받았어요!",[j.claim]),()=>{})}if(TAB==='rec')render();hud&&hud()}).catch(()=>{REFBUSY=0})}
+function refSync(){if(!S||REFBUSY)return;REFBUSY=1;fetch(REF_API+'me?did='+refDid()+'&p='+(()=>{const u=navigator.userAgent||'';return /Android/.test(u)&&/; wv\)|Version\/[\d.]+ Chrome/.test(u)?'android':/iPhone|iPad|iPod/.test(u)&&!/Safari\//.test(u)?'ios':'web'})()).then(r=>r.json()).then(j=>{REFBUSY=0;if(!j||!j.ok)return;REF=j;if(j.claim>0&&S){S.tok=(S.tok||0)+j.claim;save();cineShow('🎁',T_("친구가 왔어요!"),T_("내 초대코드로 친구가 시작했어요"),Tf_("💎 {0} 토큰을 받았어요!",[j.claim]),()=>{})}if(TAB==='rec')render();hud&&hud()}).catch(()=>{REFBUSY=0})}
 function refHTML(){const R=REF;let h=`<div class="card" style="border-color:#F2B134;background:#FFF8E6;flex-wrap:wrap"><div class="ic">🎁</div><div class="info"><b>${T_("친구 초대")}</b><p>${T_("친구가 내 코드를 입력하면 나도 💎100, 친구도 💎100! (인원 제한 없음)")}</p></div>`;
  if(!R)h+=`<p class="note" style="width:100%;margin:6px 0 0">${T_("초대코드 불러오는 중… (처음엔 30초쯤 걸릴 수 있어요)")}</p>`;
  else{h+=`<div style="width:100%;display:flex;gap:6px;align-items:center;margin-top:8px"><span style="flex:1;font-size:22px;font-weight:800;letter-spacing:3px;text-align:center;background:#fff;border-radius:10px;padding:6px">${R.code}</span><button class="buy" id="refShare" style="flex:none">📤 ${T_("공유")}</button></div><p class="note" style="width:100%;margin:6px 0 0">${Tf_("초대한 친구 {0}명",[R.count])}</p>`;
