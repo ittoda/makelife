@@ -306,7 +306,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.20.1';
+const GAME_VER='0.20.2';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -760,7 +760,7 @@ const CORP=[{id:'bread',ic:'🍞',n:T_("동네빵집 「빵빵베이커리」"),
  {id:'union',ic:'🌐',n:T_("세계 기업 연합"),d:T_("모든 회사를 거느린 회장님. 제4인생 엔딩"),base:1.2e12,cost:4e19}];
 function corpOf(){if(!S.corp)S.corp={};return S.corp}
 function corpIps(){if(!S||!S.corp)return 0;let a=0;CORP.forEach(c=>{const lv=S.corp[c.id]||0;if(lv)a+=c.base*lv*lvMul(lv)});return a}
-function corpCost(c){const lv=corpOf()[c.id]||0;return Math.floor(c.cost*CORPK*(lv?.15:1)*Math.pow(ECO.jg,Math.max(0,lv-1)))}var CORPK=2;
+function corpCost(c){const lv=corpOf()[c.id]||0;return Math.floor(c.cost*CORPK*Math.pow(1.4,CORP.indexOf(c))*(lv?.15:1)*Math.pow(ECO.jg,Math.max(0,lv-1)))}var CORPK=2;
 function corpOpen(c){const k=CORP.indexOf(c);return k===0||(corpOf()[CORP[k-1].id]||0)>=1}
 function corpN(){return CORP.filter(c=>(S.corp||{})[c.id]).length}
 function corpHTML(){const C=corpOf();let h=`<div style="height:10px"></div><p class="note">${T_("회사를 인수하면 내가 CEO! 매달 배당이 들어와요. 인수한 회사는 「성장 투자」로 더 키울 수 있어요. (모두 웃자고 지은 가상 회사예요)")}</p>`;
