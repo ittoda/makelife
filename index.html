@@ -326,7 +326,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.21.6';
+const GAME_VER='0.21.7';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -590,7 +590,9 @@ function hairParts(c,x,y){const h=c.hair,s=c.hs||'short';let b='',m='',f='';
  else if(s==='jesus'){const hl='rgba(255,255,255,.1)',dk='rgba(0,0,0,.25)';
   b=`<path d="M${x-15.6} ${y-6} Q${x-18.4} ${y+6} ${x-17.4} ${y+16} Q${x-17.6} ${y+20} ${x-14} ${y+21} L${x+14} ${y+21} Q${x+17.6} ${y+20} ${x+17.4} ${y+16} Q${x+18.4} ${y+6} ${x+15.6} ${y-6}Z" fill="${h}"/>`;
   const half=k=>`<path d="M${x} ${y-14.2} Q${x+k*2} ${y-16.2} ${x+k*7} ${y-16.2} Q${x+k*15.4} ${y-15.8} ${x+k*15.9} ${y-3} Q${x+k*17.4} ${y+7} ${x+k*16} ${y+16} Q${x+k*15} ${y+18.5} ${x+k*13.2} ${y+17} Q${x+k*13.8} ${y+8} ${x+k*12.4} ${y+1} Q${x+k*11} ${y-9} ${x+k*1.4} ${y-12.2}Z" fill="${h}"/><path d="M${x+k*4} ${y-14.8} Q${x+k*12.4} ${y-14} ${x+k*14.2} ${y-3} Q${x+k*15.2} ${y+6} ${x+k*14.6} ${y+13}" stroke="${hl}" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M${x+k*7} ${y-13.4} Q${x+k*12.8} ${y-8.6} ${x+k*13.4} ${y+3}" stroke="${dk}" stroke-width=".7" fill="none" stroke-linecap="round"/>`;
-  f=half(-1)+(c.front?half(1):`<path d="M${x} ${y-14.2} Q${x+2} ${y-16.2} ${x+7} ${y-16.2} Q${x+15.2} ${y-15.8} ${x+15.8} ${y-2} Q${x+17} ${y+8} ${x+15.8} ${y+15} L${x+14.4} ${y+4} Q${x+13} ${y-9} ${x+1.4} ${y-12.2}Z" fill="${h}"/>`)}
+  f=half(-1)+(c.front?half(1):`<path d="M${x} ${y-14.2} Q${x+2} ${y-16.2} ${x+7} ${y-16.2} Q${x+15.2} ${y-15.8} ${x+15.8} ${y-2} Q${x+17} ${y+8} ${x+15.8} ${y+15} L${x+14.4} ${y+4} Q${x+13} ${y-9} ${x+1.4} ${y-12.2}Z" fill="${h}"/>`);
+  m=c.front?`<path d="M${x-6.4} ${y+8.8} Q${x-3.2} ${y+5.2} ${x} ${y+6.6} Q${x+3.2} ${y+5.2} ${x+6.4} ${y+8.8} Q${x+3.2} ${y+7.4} ${x} ${y+7.9} Q${x-3.2} ${y+7.4} ${x-6.4} ${y+8.8}Z" fill="${h}"/>`
+   :`<path d="M${x+5} ${y+8.6} Q${x+8} ${y+5.6} ${x+11.5} ${y+6.6} Q${x+14} ${y+6.4} ${x+15} ${y+8} Q${x+12} ${y+7.6} ${x+10} ${y+8.2} Q${x+7.5} ${y+7.8} ${x+5} ${y+8.6}Z" fill="${h}"/>`}
   else if(s==='long'){b=`<rect x="${x-17}" y="${y-20}" width="34" height="34" rx="10" fill="${h}"/>`;f=cap}
  else if(s==='bob'){b=`<path d="M${x-17} ${y-8} Q${x-18} ${y+10} ${x-13} ${y+13} L${x+14} ${y+13} Q${x+18} ${y+10} ${x+17} ${y-8}Z" fill="${h}"/>`;f=bangs}
  else if(s==='bun'){b=`<circle cx="${x}" cy="${y-24}" r="7" fill="${h}"/>`;f=cap}
