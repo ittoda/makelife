@@ -326,7 +326,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.22.0';
+const GAME_VER='0.22.1';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -391,7 +391,7 @@ const CH=[
  {id:'jia',n:T_("클라라"),cls:T_("의사"),f:1,skin:'#F6DCCB',hair:'#C9A06B',hs:'pony',c1:'#4FA3A5',job:'health',tap:[T_("온라인 건강 상담 1건"),1]},
  {id:'dohyun',n:T_("마이클"),cls:T_("사업가"),f:0,skin:'#A8714F',hair:'#1B1B1B',hs:'bald',c1:'#A9744F',job:'resell',tap:[T_("중고 물건 하나 팔기"),1]},
  {id:'yuri',n:T_("메이린"),cls:T_("셰프"),f:1,skin:'#F1CDB0',hair:'#1B1B1B',hs:'bun',c1:'#E9E6E1',job:'mealkit',tap:[T_("도시락 하나 팔기"),1]},
- {id:'siwoo',n:T_("이또"),cls:T_("해커"),f:0,skin:'#E3B892',hair:'#2A1C14',hs:'jesus',c1:'#1C1C22',job:'bounty',tap:[T_("버그 하나 신고하기"),1]},
+ {id:'siwoo',n:T_("이또"),cls:T_("해커"),f:0,skin:'#F1D2B4',hair:'#2A1C14',hs:'jesus',c1:'#1C1C22',job:'bounty',tap:[T_("버그 하나 신고하기"),1]},
  {id:'narae',n:T_("주리"),cls:T_("우주 파일럿"),f:1,skin:'#C99A72',hair:'#1A1A1A',hs:'twin',c1:'#5B6F96',job:'drone',tap:[T_("드론 영상 한 컷"),1]},
  {id:'haeon',n:T_("소영"),cls:T_("해양 탐험가"),f:1,skin:'#EBC4A3',hair:'#2A1C14',hs:'kkaenip',c1:'#14B8C4',job:'dive',tap:[T_("체험 다이빙 1회"),1]},
  {id:'me',n:T_("우송"),cls:T_("개발자"),f:0,skin:'#EBC4A3',hair:'#1B1B1B',hs:'short',c1:'#2D6BA8',job:'outsrc',tap:[T_("버그 하나 고치기"),1]},
@@ -553,7 +553,7 @@ function jobCost(j,lv){return Math.floor(j.cost*Math.pow(ECO.jg,lv))}
 // ===================== 장면 (SVG) =====================
 
 // --- 얼굴 (나라별 특징은 은은하게) ---
-const FACE={hyuk:{ec:'#5E7A3E',st:1},seoyun:{ec:'#3A2618',al:1,bang:1},taejun:{ec:'#4C7BB0'},haeun:{ec:'#3A2618',al:1,bang:1},minjae:{ec:'#6B8FB5'},jia:{ec:'#3E7CB1'},dohyun:{ec:'#3A2618',st:1},yuri:{ec:'#2B1B12',al:1},siwoo:{ec:'#4A2E1A',st:1},narae:{ec:'#2B1B12',liner:1},haeon:{ec:'#3E6E5A',frk:1},me:{ec:'#2B1B12',al:1,gl:1},maria:{ec:'#2B1B12'},budi:{ec:'#2B1B12'},linh:{ec:'#2B1B12',al:1},somchai:{ec:'#2B1B12'},lucia:{ec:'#4A2E1A',liner:1},gabriel:{ec:'#3A2618'}};
+const FACE={hyuk:{ec:'#5E7A3E',st:1},seoyun:{ec:'#3A2618',al:1,bang:1},taejun:{ec:'#4C7BB0'},haeun:{ec:'#3A2618',al:1,bang:1},minjae:{ec:'#6B8FB5'},jia:{ec:'#3E7CB1'},dohyun:{ec:'#3A2618',st:1},yuri:{ec:'#2B1B12',al:1},siwoo:{ec:'#4A2E1A'},narae:{ec:'#2B1B12',liner:1},haeon:{ec:'#3E6E5A',frk:1},me:{ec:'#2B1B12',al:1,gl:1},maria:{ec:'#2B1B12'},budi:{ec:'#2B1B12'},linh:{ec:'#2B1B12',al:1},somchai:{ec:'#2B1B12'},lucia:{ec:'#4A2E1A',liner:1},gabriel:{ec:'#3A2618'}};
 function faceF(c,x,y){const F=FACE[c.id]||c.face||{ec:'#3A2618'},ey=y+1,eh=F.al?2:2.7,lid='rgba(0,0,0,.55)';let s='';
  if(F.bang)s+=`<path d="M${x-13} ${y-5} Q${x-6} ${y-1} ${x} ${y-6} Q${x+6} ${y-1} ${x+13} ${y-5} L${x+13} ${y-10} L${x-13} ${y-10}Z" fill="${c.hair}"/>`;
  const eye=ex=>`<ellipse cx="${ex}" cy="${ey}" rx="2.7" ry="${eh}" fill="#fff"/><circle cx="${ex}" cy="${ey+.2}" r="${F.al?1.6:1.8}" fill="${F.ec}"/><circle cx="${ex}" cy="${ey+.3}" r=".9" fill="#111"/><circle cx="${ex+.6}" cy="${ey-.5}" r=".55" fill="#fff"/><path d="M${ex-2.8} ${ey-eh+.3} Q${ex} ${ey-eh-1} ${ex+2.8} ${ey-eh+.3}" stroke="${lid}" stroke-width="${c.f||F.liner?1.3:.9}" fill="none"/>`;
@@ -588,11 +588,11 @@ function hairParts(c,x,y){const h=c.hair,s=c.hs||'short';let b='',m='',f='';
  else if(s==='slick')f=`<path d="M${x-15} ${y-1} Q${x-16} ${y-19} ${x+2} ${y-19} Q${x+17} ${y-18} ${x+15.5} ${y-4} Q${x+12} ${y-12} ${x+3} ${y-11.5} Q${x-6} ${y-11} ${x-15} ${y-1}Z" fill="${h}"/><path d="M${x-6} ${y-17} Q${x-2} ${y-14} ${x-1} ${y-11.5}" stroke="rgba(255,255,255,.35)" stroke-width="1" fill="none"/>`;
  else if(s==='curly')f=cap+[[-13,-7,5],[-9,-13,5.5],[-2,-16,5.5],[5,-15.5,5.5],[11,-11,5],[14,-5,3.8],[-15,-1,3.8]].map(([a,bb,r])=>`<circle cx="${x+a}" cy="${y+bb}" r="${r}" fill="${h}"/>`).join('');
  else if(s==='jesus'){const hl='rgba(255,255,255,.1)',dk='rgba(0,0,0,.25)';
-  b=`<path d="M${x-15.6} ${y-6} Q${x-18.4} ${y+6} ${x-17.4} ${y+16} Q${x-17.6} ${y+20} ${x-14} ${y+21} L${x+14} ${y+21} Q${x+17.6} ${y+20} ${x+17.4} ${y+16} Q${x+18.4} ${y+6} ${x+15.6} ${y-6}Z" fill="${h}"/>`;
-  const half=k=>`<path d="M${x} ${y-14.2} Q${x+k*2} ${y-16.2} ${x+k*7} ${y-16.2} Q${x+k*15.4} ${y-15.8} ${x+k*15.9} ${y-3} Q${x+k*17.4} ${y+7} ${x+k*16} ${y+16} Q${x+k*15} ${y+18.5} ${x+k*13.2} ${y+17} Q${x+k*13.8} ${y+8} ${x+k*12.4} ${y+1} Q${x+k*11} ${y-9} ${x+k*1.4} ${y-12.2}Z" fill="${h}"/><path d="M${x+k*4} ${y-14.8} Q${x+k*12.4} ${y-14} ${x+k*14.2} ${y-3} Q${x+k*15.2} ${y+6} ${x+k*14.6} ${y+13}" stroke="${hl}" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M${x+k*7} ${y-13.4} Q${x+k*12.8} ${y-8.6} ${x+k*13.4} ${y+3}" stroke="${dk}" stroke-width=".7" fill="none" stroke-linecap="round"/>`;
-  f=half(-1)+(c.front?half(1):`<path d="M${x} ${y-14.2} Q${x+2} ${y-16.2} ${x+7} ${y-16.2} Q${x+15.2} ${y-15.8} ${x+15.8} ${y-2} Q${x+17} ${y+8} ${x+15.8} ${y+15} L${x+14.4} ${y+4} Q${x+13} ${y-9} ${x+1.4} ${y-12.2}Z" fill="${h}"/>`);
+  b=`<path d="M${x-16} ${y-6} Q${x-19.6} ${y+6} ${x-18.4} ${y+16} Q${x-18.4} ${y+20} ${x-14.6} ${y+21} ${c.front?`L${x+14.6} ${y+21} Q${x+18.4} ${y+20} ${x+18.4} ${y+16} Q${x+19.6} ${y+6} ${x+16} ${y-6}`:`L${x+4} ${y+21} Q${x+6} ${y+10} ${x+4} ${y-6}`}Z" fill="${h}"/>`;
+  const half=(k,w)=>`<path d="M${x} ${y-14.2} Q${x+k*2} ${y-16.2} ${x+k*7} ${y-16.2} Q${x+k*15.4} ${y-15.8} ${x+k*16.6} ${y-4} Q${x+k*19.4} ${y+4} ${x+k*18.2} ${y+16} Q${x+k*16.6} ${y+19} ${x+k*13.4} ${y+17.4} Q${x+k*w} ${y+10} ${x+k*w} ${y+2} Q${x+k*(w-.6)} ${y-8} ${x+k*1.4} ${y-12.2}Z" fill="${h}"/><path d="M${x+k*4} ${y-14.8} Q${x+k*12.6} ${y-14} ${x+k*15} ${y-3} Q${x+k*16.8} ${y+6} ${x+k*16} ${y+14}" stroke="${hl}" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M${x+k*7} ${y-13.4} Q${x+k*12.8} ${y-8.6} ${x+k*(w+.8)} ${y+3}" stroke="${dk}" stroke-width=".7" fill="none" stroke-linecap="round"/>`;
+  f=half(-1,c.front?12.8:6.6)+(c.front?half(1,12.8):`<path d="M${x} ${y-14.2} Q${x+2} ${y-16.2} ${x+7} ${y-16.2} Q${x+13.4} ${y-15.6} ${x+14.8} ${y-8} Q${x+9} ${y-12.4} ${x+1.4} ${y-12.2}Z" fill="${h}"/>`);
   m=c.front?`<path d="M${x-6.4} ${y+8.8} Q${x-3.2} ${y+5.2} ${x} ${y+6.6} Q${x+3.2} ${y+5.2} ${x+6.4} ${y+8.8} Q${x+3.2} ${y+7.4} ${x} ${y+7.9} Q${x-3.2} ${y+7.4} ${x-6.4} ${y+8.8}Z" fill="${h}"/>`
-   :`<path d="M${x+5} ${y+8.6} Q${x+8} ${y+5.6} ${x+11.5} ${y+6.6} Q${x+14} ${y+6.4} ${x+15} ${y+8} Q${x+12} ${y+7.6} ${x+10} ${y+8.2} Q${x+7.5} ${y+7.8} ${x+5} ${y+8.6}Z" fill="${h}"/>`}
+   :`<path d="M${x+3.6} ${y+9} Q${x+6} ${y+6} ${x+9} ${y+6.8} Q${x+11.6} ${y+6} ${x+13} ${y+8.2} Q${x+10.6} ${y+7.8} ${x+8.6} ${y+8.3} Q${x+6} ${y+8} ${x+3.6} ${y+9}Z" fill="${h}"/>`}
   else if(s==='long'){b=`<rect x="${x-17}" y="${y-20}" width="34" height="34" rx="10" fill="${h}"/>`;f=cap}
  else if(s==='bob'){b=`<path d="M${x-17} ${y-8} Q${x-18} ${y+10} ${x-13} ${y+13} L${x+14} ${y+13} Q${x+18} ${y+10} ${x+17} ${y-8}Z" fill="${h}"/>`;f=bangs}
  else if(s==='bun'){b=`<circle cx="${x}" cy="${y-24}" r="7" fill="${h}"/>`;f=cap}
