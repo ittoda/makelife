@@ -1,10 +1,12 @@
 import UIKit
+import GoogleMobileAds
 
 // 최신 iOS는 '장면(Scene)' 방식으로 앱을 시작해야 해요. (예전 방식이면 실행하자마자 꺼져요)
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        MobileAds.shared.start(completionHandler: nil)   // 📺 보상형 광고 준비
         return true
     }
 

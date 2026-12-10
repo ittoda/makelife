@@ -1,8 +1,10 @@
 import UIKit
 import WebKit
+import GoogleMobileAds
+import AppTrackingTransparency
 
 /// 게임(index.html)을 앱 안에 넣어 두고 WKWebView로 실행해요. 인터넷 없이도 돌아가요.
-final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, UIScrollViewDelegate {
+final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, UIScrollViewDelegate, WKScriptMessageHandler, FullScreenContentDelegate {
     func viewForZooming(in scrollView: UIScrollView) -> UIView? { nil }
     private var webView: WKWebView!
 
@@ -16,6 +18,11 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         config.websiteDataStore = .default()          // 저장 데이터(localStorage) 유지
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
+        // 📺 게임에서 window.MLAdsNative.show() 를 부르면 광고를 보여 줘요
+        config.userContentController.add(self, name: "mlad")
+        config.userContentController.addUserScript(WKUserScript(
+            source: "window.MLAdsNative={show:function(){window.webkit.messageHandlers.mlad.postMessage('show')}};",
+            injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
@@ -40,6 +47,61 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         ])
 
         prepareAndLoad()
+        loadAd()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // 광고 추적 허용 여부를 한 번 물어봐요 (거절해도 광고·게임 모두 그대로 돼요)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
+                ATTrackingManager.requestTrackingAuthorization { _ in }
+            }
+        }
+    }
+
+    // MARK: - 📺 보상형 광고 (AdMob)
+    // ⚠️ 지금은 구글 '테스트 광고' ID예요. AdMob에서 광고 단위를 만들면 진짜 ID로 바꿔요. (Info.plist의 GADApplicationIdentifier도 함께)
+    private static let adUnit = "ca-app-pub-3940256099942544/1712485313"
+    private var rewarded: RewardedAd?
+    private var adLoading = false, adPending = false, adEarned = false
+
+    private func js(_ code: String) { webView.evaluateJavaScript(code, completionHandler: nil) }
+
+    private func loadAd() {
+        if adLoading || rewarded != nil { return }
+        adLoading = true
+        RewardedAd.load(with: Self.adUnit, request: Request()) { [weak self] ad, error in
+            guard let self = self else { return }
+            self.adLoading = false
+            self.rewarded = ad
+            self.rewarded?.fullScreenContentDelegate = self
+            if self.adPending {
+                self.adPending = false
+                if ad != nil { self.showAd() } else { self.js("window.mlAdNone&&mlAdNone()") }
+            }
+        }
+    }
+
+    private func showAd() {
+        guard let ad = rewarded else { adPending = true; loadAd(); return }
+        rewarded = nil
+        adEarned = false
+        ad.present(from: self) { [weak self] in self?.adEarned = true }
+    }
+
+    func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) {
+        if message.name == "mlad" { showAd() }
+    }
+
+    func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
+        js("window.mlAdDone&&mlAdDone(\(adEarned))")
+        loadAd()
+    }
+
+    func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
+        js("window.mlAdDone&&mlAdDone(false)")
+        loadAd()
     }
 
     // MARK: - 최신 게임 받기
