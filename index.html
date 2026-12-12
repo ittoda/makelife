@@ -347,7 +347,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.24.7';
+const GAME_VER='0.24.8';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG);
@@ -1043,7 +1043,7 @@ const CORP=[{id:'bread',ic:'🍞',n:T_("동네빵집 「빵빵베이커리」"),
 function corpOf(){if(!S.corp)S.corp={};return S.corp}
 function corpIps(){if(!S||!S.corp)return 0;let a=0;CORP.forEach(c=>{const lv=S.corp[c.id]||0;if(lv)a+=c.base*lv*lvMul(lv)});return a}
 function cpLock(c){if(!S||LIFE()!==4)return 0;S.cpx=S.cpx||{};const k=CORP.indexOf(c);if(S.cpx[c.id]==null&&!(corpOf()[c.id])&&corpOpen(c))S.cpx[c.id]=Math.round(ips()*60*(20+k*8)/CORPK);return S.cpx[c.id]||0}
-function corpCost(c){const lv=corpOf()[c.id]||0;return Math.floor(Math.max(c.cost,cpLock(c))*CORPK*Math.pow(1.4,CORP.indexOf(c))*(lv?.15:1)*Math.pow(ECO.jg,Math.max(0,lv-1)))}var CORPK=2;
+function corpCost(c){const lv=corpOf()[c.id]||0,b=Math.floor(Math.max(c.cost,cpLock(c))*CORPK*Math.pow(1.4,CORP.indexOf(c))*(lv?.15:1)*Math.pow(ECO.jg,Math.max(0,lv-1)));return lv&&LIFE()===4?Math.max(b,Math.round(ips()*60*(6+CORP.indexOf(c)*1.2))):b}var CORPK=2;
 function corpOpen(c){const k=CORP.indexOf(c);return k===0||(corpOf()[CORP[k-1].id]||0)>=1}
 function corpN(){return CORP.filter(c=>(S.corp||{})[c.id]).length}
 function corpHTML(){const C=corpOf();let h=`<div style="height:10px"></div><p class="note">${T_("회사를 인수하면 내가 CEO! 매달 배당이 들어와요. 인수한 회사는 「성장 투자」로 더 키울 수 있어요. (모두 웃자고 지은 가상 회사예요)")}</p>`;
@@ -1068,8 +1068,8 @@ const FIN=[{id:'coop',ic:'🏦',n:T_("동네 신협 「으쌰신협」"),d:T_("�
  {id:'world',ic:'🌐',n:T_("세계 중앙은행"),d:T_("모든 돈의 시작과 끝. 제5인생 엔딩"),base:1.8e+12,cost:1.2e+20}];
 function finCOf(){if(!S.fcorp)S.fcorp={};return S.fcorp}
 function finIps(){if(!S||!S.fcorp)return 0;let a=0;FIN.forEach(c=>{const lv=S.fcorp[c.id]||0;if(lv)a+=c.base*lv*lvMul(lv)});return a}
-function fpLock(c){if(!S||!S.money&&S.money!==0)return 0;S.fpx=S.fpx||{};const k=FIN.indexOf(c);if(S.fpx[c.id]==null&&!(finCOf()[c.id])&&finOpenK(c))S.fpx[c.id]=Math.round(ips()*60*(20+k*8));return S.fpx[c.id]||0}
-function finCost(c){const lv=finCOf()[c.id]||0;return Math.floor(Math.max(c.cost,fpLock(c))*(lv?.15:1)*Math.pow(ECO.jg,Math.max(0,lv-1)))}
+function fpLock(c){if(!S||!S.money&&S.money!==0)return 0;S.fpx=S.fpx||{};const k=FIN.indexOf(c);if((S.fpx[c.id]==null||(c.id==='world'&&S.fpx[c.id]<ips()*60*60))&&!(finCOf()[c.id])&&finOpenK(c))S.fpx[c.id]=Math.round(ips()*60*(20+k*8));return S.fpx[c.id]||0}
+function finCost(c){const lv=finCOf()[c.id]||0,k=FIN.indexOf(c),b=Math.floor(Math.max(c.cost,fpLock(c))*(lv?.15:1)*Math.pow(ECO.jg,Math.max(0,lv-1)));return lv?Math.max(b,Math.round(ips()*60*(8+k*1.5))):b}
 function finOpenK(c){const k=FIN.indexOf(c);return k===0||(finCOf()[FIN[k-1].id]||0)>=(FIN[k-1].id==='cb'?12:1)}
 function finN(){return FIN.filter(c=>(S.fcorp||{})[c.id]).length}
 function finHTML(){const C=finCOf();let h=`<div style="height:10px"></div><p class="note">${T_("은행과 금융회사를 흡수하고, 석유와 에너지를 손에 넣고, 마지막엔 각국 중앙은행까지! (모두 웃자고 지은 가상 회사예요)")}</p>`;
