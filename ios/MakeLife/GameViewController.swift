@@ -20,6 +20,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         config.mediaTypesRequiringUserActionForPlayback = []
         // 📺 게임에서 window.MLAdsNative.show() 를 부르면 광고를 보여 줘요
         config.userContentController.add(self, name: "mlad")
+        // 📥 인생 앨범 사진을 사진첩(사진 앱)에 저장해요: window.webkit.messageHandlers.mlsave.postMessage(dataURL)
+        config.userContentController.add(self, name: "mlsave")
         config.userContentController.addUserScript(WKUserScript(
             source: "window.MLAdsNative={show:function(){window.webkit.messageHandlers.mlad.postMessage('show')}};",
             injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -92,6 +94,20 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
 
     func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) {
         if message.name == "mlad" { showAd() }
+        if message.name == "mlsave", let s = message.body as? String { savePhoto(s) }
+    }
+
+    // MARK: - 📥 사진첩에 저장
+    private func savePhoto(_ dataURL: String) {
+        let b64 = dataURL.components(separatedBy: ",").last ?? ""
+        guard let data = Data(base64Encoded: b64), let img = UIImage(data: data) else {
+            js("window.mlSaveDone&&mlSaveDone(false)"); return
+        }
+        UIImageWriteToSavedPhotosAlbum(img, self, #selector(photoSaved(_:didFinishSavingWithError:contextInfo:)), nil)
+    }
+
+    @objc private func photoSaved(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
+        js("window.mlSaveDone&&mlSaveDone(\(error == nil))")
     }
 
     func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
