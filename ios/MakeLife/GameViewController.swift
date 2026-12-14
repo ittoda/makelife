@@ -63,8 +63,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     }
 
     // MARK: - 📺 보상형 광고 (AdMob)
-    // ⚠️ 지금은 구글 '테스트 광고' ID예요. AdMob에서 광고 단위를 만들면 진짜 ID로 바꿔요. (Info.plist의 GADApplicationIdentifier도 함께)
-    private static let adUnit = "ca-app-pub-3940256099942544/1712485313"
+    // 실제 AdMob 보상형 광고 단위 (reward_token)
+    private static let adUnit = "ca-app-pub-7047092305393181/3120706403"
     private var rewarded: RewardedAd?
     private var adLoading = false, adPending = false, adEarned = false
 
