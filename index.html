@@ -348,7 +348,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.28.4';
+const GAME_VER='0.28.5';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['tw','🇹🇼','繁體中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย'],['tr','🇹🇷','Türkçe']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const nl=(navigator.language||'ko').toLowerCase();if(/^zh[-_](tw|hk|mo|hant)/.test(nl))return 'tw';const n=nl.slice(0,2);return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG==='tw'?'zh':LANG==='tr'?'en':LANG);
@@ -2156,7 +2156,7 @@ function famSVG(room){const F=famOf();let s='';const P=F.partner;if(room==='kitc
  if(F.st<2&&!F.kids.length)return '';
 
  if(room==='main'){const o=S.house>0?64:40,seats=[o+40,o+74],stand=[163];let si=0,ti=0;
-  if(F.st===2&&P){const L={...P.look,hair:agedHair(P.look.hair,ageOf())};s+=`<g class="me2"><g class="breathe">${sitDown(person(L,seats[si++],90),6)}</g></g>`}
+  if(F.st===2&&P&&P.look){const L={...P.look,hair:agedHair(P.look.hair,ageOf())};s+=`<g class="me2"><g class="breathe">${sitDown(person(L,seats[si++],90),6)}</g></g>`}
   F.kids.map((k,i)=>[k,i]).sort((a,b)=>kidAge(a[0])-kidAge(b[0])).forEach(([k,i])=>{const a=kidAge(k);if(roomsOf(S.house).includes('baby')&&(a<3||(kidsRoomOn()&&a<23)))return;
    if(a<3){if(ti<stand.length)s+=kidSVG(k,stand[ti++],i);return}
    if(si<seats.length){s+=`<g class="breathe">${sitDown(kidFigA(k,a,seats[si++],138,i),6)}</g>`;return}
@@ -2168,7 +2168,7 @@ function famSVG(room){const F=famOf();let s='';const P=F.partner;if(room==='kitc
   if(o==='sofa'){const sx=seats[sp++];return drawSit(sx)}
   if(o==='phone')return draw(x,true);
   const d=room==='living'?(x>240?-1:1)*(6+Math.random()*6):(x>200?-1:1)*(5+Math.random()*6);return wander(draw(x,false),d.toFixed(0),(10+Math.random()*8).toFixed(1))};
- if(F.st===2&&P){const L={...P.look,hair:agedHair(P.look.hair,ageOf())};
+ if(F.st===2&&P&&P.look){const L={...P.look,hair:agedHair(P.look.hair,ageOf())};
   s+=`<g class="me2">${act(1,-1,pos.p,(x,ph)=>ph?phoneUp(person(L,x,104),x,104):person(L,x,104),sx=>`<g class="breathe">${sitDown(person(L,sx,90),6)}</g>`)}</g>`}
  F.kids.forEach((k,i)=>{const a=kidAge(k);const raw=kidSVG(k,pos.k[i],i);if(!raw||a<3){s+=raw;return}
   s+=act(0,i,pos.k[i],(x,ph)=>kidSVG(k,x,i),sx=>`<g class="breathe">${sitDown(kidFigA(k,a,sx,138,i),6)}</g>`)});return s}
@@ -2717,14 +2717,16 @@ const ATT=[[0,'💰 ×10',600],[0,'💰 ×15',900],[0,'💰 ×20',1200],[0,'💰
 Object.assign(I18N,{"🎯 미션 완료!": ["🎯 Mission complete!", "🎯 ミッション達成！", "🎯 任务完成！", "🎯 Задание выполнено!", "🎯 Mission accomplie !", "🎯 Mission erfüllt!", "🎯 Missione completata!", "🎯 اكتملت المهمة!"]});Object.assign(XT,{"🎯 미션 완료!": ["🎯 ¡Misión cumplida!", "🎯 Missão cumprida!", "🎯 Misi selesai!", "🎯 Hoàn thành nhiệm vụ!", "🎯 ภารกิจสำเร็จ!"]});const MIS=[['tap',T_("노란 버튼 100번 누르기"),100,'💰',600],['lv',T_("일 레벨업 20번"),20,'💰',1200],['earn',T_("오늘 1시간 치 수입 벌기"),1,'💰',1800]];
 function dayFix(){const t=today();if(!S.day||S.day.d!==t)S.day={d:t,tap:0,lv:0,earn:0,got:{},e0:Math.max(5e5,ips()*900)};S.att=S.att||{last:'',n:0}}
 function misVal(k){dayFix();return k==='earn'?Math.min(1,S.day.earn/Math.max(1,S.day.e0||1)):S.day[k]}
-function canAtt(){dayFix();return S.att.last!==today()}
+function attG(){try{return JSON.parse(localStorage.getItem('ml_att')||'null')}catch(e){return null}}
+function attSync(){if(!S||!S.att)return;const g=attG();if(!g)return;if((g.n||0)>(S.att.n||0))S.att.n=g.n;if(g.last===today())S.att.last=g.last}
+function canAtt(){dayFix();attSync();return S.att.last!==today()}
 function canClaim(){dayFix();return canAtt()||MIS.some(m=>!S.day.got[m[0]]&&misVal(m[0])>=m[2])}
 function rank(){const me=S.total;const base=[[T_("🐻 곰돌이 사장"),2.1],[T_("🦊 여우 투자자"),1.4],[T_("🐰 토끼 유튜버"),.9],[T_("🐢 거북이 공무원"),.55],[T_("🐧 펭귄 배달왕"),.3]];const g=1+S.month*.08+(S.round-1)*2,T=[3e10,8e8,4e7,3e6,4e5];const list=base.map(([n,k],i)=>[n,T[i]*g*(.95+((n.length*7+new Date().getDate())%10)/100)]).concat([['⭐ '+S.name+(" "+T_("(나)")),me,1]]).sort((a,b)=>b[1]-a[1]);return list}
 function dailyHTML(){dayFix();const a=S.att,ok=canAtt(),day=(a.n%7);
  let h=`<p class="note">${T_("매일 들어와서 출석하고 미션을 깨면 돈을 받아요. 7일 출석하면 💎 토큰도 받아요. 날짜가 바뀌면 미션이 새로 생겨요.")}</p><h3 style="margin:6px 0">${Tf_("📅 출석 ({0}일째)",[a.n])}</h3><div class="att">${ATT.map((r,k)=>`<div class="${k<day||(k===day&&!ok)?'ok':''}${k===day&&ok?' now':''}"><small>${Tf_("{0}일",[k+1])}</small><b>${r[1]}</b></div>`).join('')}</div><button class="buy" id="attB" style="width:100%;margin:8px 0 14px" ${ok?'':'disabled'}>${ok?T_("✅ 오늘 출석하기"):T_("오늘은 출석 완료! 내일 또 와요")}</button>`;
  h+=("<h3 style=\"margin:6px 0\">"+T_("🎯 오늘의 미션")+"</h3>")+MIS.map(([k,n,goal,rw,ms,bs])=>{const v=misVal(k),done=v>=goal,got=S.day.got[k],pct=Math.min(100,v/goal*100);return `<div class="card"><div class="ic">${got?'✅':'🎯'}</div><div class="info"><b>${n}</b><div class="pg"><i style="width:${pct}%"></i></div><p>${k==='earn'?Math.floor(pct)+'%':Math.min(v,goal)+' / '+goal}</p></div><button class="buy" data-m="${k}" ${!done||got?'disabled':''}>${got?T_("받음"):rw+' ×'+(ms/60)}<small>${got?'':done?T_("보상 받기"):T_("진행 중")}</small></button></div>`}).join('');
  h+=`<h3 style="margin:14px 0 6px">${T_("🏆 동네 부자 랭킹")}</h3><p class="note" style="margin-top:0">${T_("이웃은 게임 속 가상 인물이에요.")}</p>`+rank().map((r,k)=>`<div class="rk${r[2]?' me':''}"><span>${['🥇','🥈','🥉'][k]||k+1}</span><b>${r[0]}</b><em>${won(r[1])}</em></div>`).join('');return h}
-function dailyBind(){const b=$('attB');if(b)b.onclick=()=>{if(!canAtt())return;const k=S.att.n%7,r=ATT[k];S.att.n++;S.att.last=today();if(r[0])S.tok+=r[0];const v=ips()*r[2];S.money+=v;S.total+=v;SFX.fan();coins(10);toast((T_("📅 출석 보상:")+" ")+(r[0]?"💎 "+r[0]+" + ":"")+"💰 +"+won(v));save();hud();render()};
+function dailyBind(){const b=$('attB');if(b)b.onclick=()=>{if(!canAtt())return;const k=S.att.n%7,r=ATT[k];S.att.n++;S.att.last=today();try{localStorage.setItem('ml_att',JSON.stringify({n:S.att.n,last:S.att.last}))}catch(e){}if(r[0])S.tok+=r[0];const v=ips()*r[2];S.money+=v;S.total+=v;SFX.fan();coins(10);toast((T_("📅 출석 보상:")+" ")+(r[0]?"💎 "+r[0]+" + ":"")+"💰 +"+won(v));save();hud();render()};
  $('list').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=MIS.find(x=>x[0]===b.dataset.m);if(S.day.got[m[0]]||misVal(m[0])<m[2])return;S.day.got[m[0]]=1;const v=ips()*m[4];S.money+=v;S.total+=v;const g='💰 +'+won(v);SFX.fan();coins(8);toast(T_("🎯 미션 완료!")+' · '+g);save();hud();render()})}
 
 // --- 매니저 (자동 누르기) ---

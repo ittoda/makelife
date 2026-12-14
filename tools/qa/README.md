@@ -6,3 +6,4 @@
 - `python3 tools/qa/arw.py` — 화살표 빼기 미니게임 터치 테스트
 
 모두 Playwright(Chromium)가 필요해요.
+- `python3 tools/qa/slot.py` — 메인↔세컨 캐릭터 왔다 갔다 점검 (기록이 섞이지 않는지, 토큰 공유, 출석 중복 방지)
