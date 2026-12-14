@@ -22,6 +22,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         config.userContentController.add(self, name: "mlad")
         // 📥 인생 앨범 사진을 사진첩(사진 앱)에 저장해요: window.webkit.messageHandlers.mlsave.postMessage(dataURL)
         config.userContentController.add(self, name: "mlsave")
+        // 💎 토큰 인앱 결제 (StoreKit 2): window.webkit.messageHandlers.mliap.postMessage({act, ...})
+        config.userContentController.add(self, name: "mliap")
         config.userContentController.addUserScript(WKUserScript(
             source: "window.MLAdsNative={show:function(){window.webkit.messageHandlers.mlad.postMessage('show')}};",
             injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -50,6 +52,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
 
         prepareAndLoad()
         loadAd()
+        iap.start()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -69,6 +72,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     private var adLoading = false, adPending = false, adEarned = false
 
     private func js(_ code: String) { webView.evaluateJavaScript(code, completionHandler: nil) }
+    private lazy var iap = IAPManager { [weak self] code in self?.js(code) }
 
     private func loadAd() {
         if adLoading || rewarded != nil { return }
@@ -95,6 +99,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) {
         if message.name == "mlad" { showAd() }
         if message.name == "mlsave", let s = message.body as? String { savePhoto(s) }
+        if message.name == "mliap" { iap.receive(message.body) }
     }
 
     // MARK: - 📥 사진첩에 저장
