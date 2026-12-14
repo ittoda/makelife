@@ -2,12 +2,12 @@ import json,sys
 import os;os.makedirs('/tmp/qa/deep',exist_ok=True)
 from playwright.sync_api import sync_playwright
 CASES=[
- ('ko','siwoo','L2_h0_dating',"S.round=2;S.house=0;S.money=93144041;S.tok=365;Object.assign(famOf(),{st:1,love:37,partner:{n:'올리비아',job:'제빵사',flag:'🇺🇸'},dateT:0})"),
+ ('ko','siwoo','L2_h0_dating',"S.round=2;S.house=0;S.money=93144041;S.tok=365;Object.assign(famOf(),{st:1,love:37,partner:{n:'올리비아',job:'제빵사',flag:'🇺🇸',look:LOOK()},dateT:0})"),
  ('ko','haeun','L1_h0_fresh',"S.round=1;S.house=0;S.money=3e5"),
- ('en','dohyun','L1_h4_kids',"S.round=1;S.house=4;S.money=8e8;Object.assign(famOf(),{st:2,love:100,partner:{n:'Mia',job:'Nurse',flag:'🇺🇸'},kids:[{n:'Leo',born:S.month-12*6},{n:'Ava',born:S.month-12*15}]})"),
+ ('en','dohyun','L1_h4_kids',"S.round=1;S.house=4;S.money=8e8;Object.assign(famOf(),{st:2,love:100,partner:{n:'Mia',job:'Nurse',flag:'🇺🇸',look:LOOK()},kids:[{n:'Leo',born:S.month-12*6,pa:ageF()-6,look:LOOK()},{n:'Ava',born:S.month-12*15,pa:ageF()-15,look:LOOK()}]})"),
  ('tr','ayse','L3_h2_rich',"S.round=3;S.house=2;S.money=5e10;S.tok=900"),
  ('ja','seoyun','L4_h1',"S.round=4;S.house=1;S.money=2e11"),
- ('ar','narae','L5_h3',"S.round=5;S.house=3;S.money=3e13;Object.assign(famOf(),{st:2,love:100,partner:{n:'Omar',job:'Pilot',flag:'🇦🇪'},kids:[{n:'Sara',born:S.month-12*24}]})"),
+ ('ar','narae','L5_h3',"S.round=5;S.house=3;S.money=3e13;Object.assign(famOf(),{st:2,love:100,partner:{n:'Omar',job:'Pilot',flag:'🇦🇪',look:LOOK()},kids:[{n:'Sara',born:S.month-12*24,pa:ageF()-24,look:LOOK()}]})"),
 ]
 sel=sys.argv[1:] 
 with sync_playwright() as p:

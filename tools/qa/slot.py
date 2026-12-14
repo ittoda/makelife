@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg=c.new_page();errs=[];pg.on('pageerror',lambda x:errs.append((x.stack or str(x))[:600]))
     pg.goto(URL);pg.wait_for_timeout(5200)
     pick(pg,'haeun')
-    pg.evaluate("S.money=123456789;S.house=3;S.tok=900;S.pet=1;S.jobs={...S.jobs,'x':1};Object.assign(famOf(),{st:2,love:100,partner:{n:'민준',job:'교사',flag:'🇰🇷',look:{...CH[1]}},kids:[]});save();render()")
+    pg.evaluate("S.money=123456789;S.house=3;S.tok=900;S.pet=1;S.jobs={...S.jobs,'x':1};Object.assign(famOf(),{st:2,love:100,partner:{n:'민준',job:'교사',flag:'🇰🇷',look:LOOK()},kids:[]});save();render()")
     A1=pg.evaluate(SNAP);print('A set',A1)
     print('A att before',pg.evaluate('canAtt()'));pg.evaluate("TAB='day';render();$('attB').click()");pg.wait_for_timeout(300);hide(pg);print('A att after',pg.evaluate('canAtt()'),pg.evaluate('S.att.n'))
     logout(pg)
