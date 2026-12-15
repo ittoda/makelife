@@ -17,17 +17,18 @@ with sync_playwright() as p:
         c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=1.5);c.add_init_script(f"localStorage.setItem('ml_lang','{lg}')")
         pg=c.new_page();errs=[];pg.on('pageerror',lambda x:errs.append(str(x)[:200]))
         pg.goto('file://'+__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'../../index.html')));pg.wait_for_timeout(5200)
-        pg.evaluate(f"(()=>{{const e=[...document.querySelectorAll('#pick .ch')].find(x=>x.dataset.ch==='{ch}'||x.innerHTML.includes('{ch}'));(e||document.querySelector('#pick .ch')).click()}})()")
+        ok=pg.evaluate(f"(()=>{{const x=[...document.querySelectorAll('#pick .ch')].find(x=>x.dataset.ch==='{ch}'||x.dataset.c==='{ch}'||x.outerHTML.includes('\"{ch}\"'));if(x)x.click();return !!x}})()")
         pg.locator('#go').click();pg.wait_for_timeout(3000)
         pg.evaluate("const st=document.createElement('style');st.textContent='#howto,#coach,#btqInv,#toast{display:none!important}';document.head.appendChild(st);['cine','modal'].forEach(i=>{const x=$(i);if(x)x.style.display='none'});S.tut=99")
-        pg.evaluate(setup+";applyNation();save();render()");pg.wait_for_timeout(500)
+        pg.evaluate(setup+";applyNation();drawRoom();hud();save();render()");pg.wait_for_timeout(500)
         tabs=pg.evaluate("tabsNow().map(t=>t[0])")
-        rep={'case':tag,'tabs':tabs,'issues':[]}
+        rep={'case':tag,'ch':pg.evaluate('S.ch'),'tabs':tabs,'issues':[]}
+        if rep['ch']!=ch: rep['issues'].append(['WRONG CHARACTER',ch])
         for t in tabs:
             pg.evaluate(f"TAB='{t}';render();updateBuy()");pg.wait_for_timeout(250)
             iss=pg.evaluate("""(()=>{const out=[];const L=$('list');if(!L.innerText.trim())out.push('EMPTY TAB');
              L.querySelectorAll('.buy').forEach(b=>{if(b.disabled)return;const n=+b.dataset.need;if(n&&n>S.money&&!(b.dataset.card&&CASH()>=n))out.push('ENABLED-UNAFFORDABLE: '+b.innerText.replace(/\\n/g,' ')+' need='+n)});
-             L.querySelectorAll('.buy,b,small,p,h3,span').forEach(e=>{if(e.scrollWidth>e.clientWidth+3&&getComputedStyle(e).overflow!=='visible'&&e.clientWidth>0)out.push('CLIP: '+e.tagName+' '+e.innerText.slice(0,40))});
+             document.querySelectorAll('#tabs span,#crB,#tokB').forEach(e=>{if(e.scrollWidth>e.clientWidth+1)out.push('CLIP: '+e.innerText)});L.querySelectorAll('.buy,b,small,p,h3,span').forEach(e=>{if(e.scrollWidth>e.clientWidth+3&&getComputedStyle(e).overflow!=='visible'&&e.clientWidth>0)out.push('CLIP: '+e.tagName+' '+e.innerText.slice(0,40))});
              const W=document.documentElement.clientWidth;L.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&(r.right>W+2||r.left<-2))out.push('OVERFLOW-X: '+e.tagName+'.'+e.className+' '+(e.innerText||'').slice(0,30))});
              return [...new Set(out)].slice(0,12)})()""")
             if iss: rep['issues'].append([t,iss])

@@ -7,3 +7,4 @@
 
 모두 Playwright(Chromium)가 필요해요.
 - `python3 tools/qa/slot.py` — 메인↔세컨 캐릭터 왔다 갔다 점검 (기록이 섞이지 않는지, 토큰 공유, 출석 중복 방지)
+- `python3 tools/qa/swap.py` — 나라·인생 단계가 다른 두 캐릭터를 12번 왕복하며 집·가족·탈것·부티크·대출이 섞이지 않는지 점검
