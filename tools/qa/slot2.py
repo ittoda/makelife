@@ -28,7 +28,7 @@ with sync_playwright() as p:
     out(pg);pick(pg,'yiting');ev("S.money=7777;S.house=2;applyNation();drawRoom();render();save()")
     # 창이 열린 채 전환
     who=['haeun','yiting']
-    for i,(n,js) in enumerate([('미니게임',"mgOpen('box')"),('미니게임2',"mgOpen(Object.keys(MGL).find(k=>!mgLock(k)))"),('상점','shopOpen()'),('금융','finOpen()'),('부티크',"btqOpen('fit')"),('외출',"outing(outPick())"),('확인창',"modal('t','p',[['x',()=>{S.money=0}]])")]):
+    for i,(n,js) in enumerate([('미니게임',"mgOpen(Object.keys(MGL)[0])"),('미니게임2',"mgOpen(Object.keys(MGL).find(k=>!mgLock(k)))"),('상점','shopOpen()'),('금융','finOpen()'),('부티크',"btqOpen('fit')"),('외출',"outing(outPick())"),('확인창',"modal('t','p',[['x',()=>{S.money=0}]])")]):
         try: ev(js)
         except Exception as e: print('  열기 실패',n,str(e)[:100])
         pg.wait_for_timeout(500);out(pg);t=who[i%2];pick(pg,t);pg.wait_for_timeout(400)
