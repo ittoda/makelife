@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAKE LIFE 초대장 🎁</title>
+<meta property="og:title" content="MAKE LIFE 초대장 🎁">
+<meta property="og:description" content="옥탑방에서 세계 금융 제국까지 · 친구 초대로 시작하면 💎100 선물">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#F3EEFF,#FFEFF6);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#2A2140}
+.c{background:#fff;border-radius:24px;padding:28px 24px;max-width:340px;width:86%;text-align:center;box-shadow:0 10px 30px rgba(108,79,216,.15)}
+h1{margin:6px 0 4px;font-size:26px;color:#6C4FD8;letter-spacing:.5px}
+.code{font-size:30px;font-weight:900;letter-spacing:5px;background:#FFF8E6;border:2px dashed #F2B134;border-radius:14px;padding:10px;margin:16px 0}
+p{color:#6B6386;line-height:1.5;font-size:15px;margin:6px 0}
+a.b{display:block;margin-top:16px;padding:14px;border-radius:14px;background:#6C4FD8;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+small{display:block;margin-top:12px;color:#9C95B5}
+</style></head><body><div class="c">
+<div style="font-size:54px">🏠</div><h1>MAKE LIFE</h1>
+<p id="t1">친구가 초대했어요! 설치하고 켜면<br><b>💎 100 토큰</b>이 자동으로 들어와요.</p>
+<div class="code" id="cd">······</div>
+<a class="b" id="go" href="https://apps.apple.com/app/id6843186526">앱 받으러 가기 ▶</a>
+<small id="t2">자동으로 안 들어오면 게임의 기록 탭 → 🎁 친구 초대에 위 코드를 넣어 주세요.</small>
+</div>
+<script>
+(function(){
+ var PLAY_LIVE=false; // 구글 플레이 정식 출시되면 true
+ var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+ var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),and=/Android/.test(ua);
+ var en=!/^ko/i.test(navigator.language||'ko');
+ if(en){document.documentElement.lang='en';document.getElementById('t1').innerHTML='A friend invited you! Install and open the game<br>to get <b>💎 100 tokens</b> automatically.';document.getElementById('go').textContent='Get the app ▶';document.getElementById('t2').textContent='If it doesn\u2019t arrive, enter the code above in Records tab → 🎁 Invite friends.'}
+ document.getElementById('cd').textContent=c||'MAKE LIFE';
+ var url=ios?'https://apps.apple.com/app/id6843186526':and?(PLAY_LIVE?'https://play.google.com/store/apps/details?id=com.makelife.game&referrer='+encodeURIComponent('ml_'+c):'https://makelife.onrender.com/'):'https://makelife.onrender.com/';
+ document.getElementById('go').href=url;
+ try{navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}
+ var done=false,goNow=function(){if(done)return;done=true;location.href=url};
+ if(!c){return}
+ fetch('https://matgo-online.onrender.com/api/ml/mark',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({code:c})}).then(function(){setTimeout(goNow,700)}).catch(function(){setTimeout(goNow,700)});
+ setTimeout(goNow,6000); // 서버가 깨어나는 데 오래 걸려도 6초 뒤엔 이동
+})();
+</script></body></html>
