@@ -229,10 +229,10 @@ button:active:not(:disabled){transform:scale(.96)}
 .clrope{width:4px;margin:0 auto;background:#7A6A9E;height:18px;transition:height .95s ease}.clhead{width:28px;height:15px;margin:0 auto;border-radius:8px 8px 4px 4px;background:#6C4FD8}
 .clarms{position:relative;height:28px}.clarms i{position:absolute;top:0;width:6px;height:28px;background:#6C4FD8;border-radius:3px;transform-origin:top center;transition:transform .3s}
 .clarms .l{left:14px;transform:rotate(28deg)}.clarms .r{right:14px;transform:rotate(-28deg)}.clclaw.grip .l{transform:rotate(6deg)}.clclaw.grip .r{transform:rotate(-6deg)}
-.clheld{width:48px;margin:-18px auto 0;opacity:0}.clclaw.has .clheld{opacity:1}.clheld svg,.clfall svg,.cld svg{width:100%;display:block}
-.clpile{position:absolute;left:0;right:0;bottom:0;height:130px}.cld{position:absolute;width:19%;max-width:66px}
+.clheld{width:46px;margin:-26px auto 0;opacity:0;position:relative;z-index:-1}.clclaw.has .clheld{opacity:1}.clheld svg,.clfall svg,.cdoll svg{width:100%;display:block}
+.clpile{position:absolute;left:0;right:0;bottom:0;height:140px}.cdoll{position:absolute;width:17%;max-width:60px}
 .clchute{position:absolute;right:8px;bottom:0;width:22%;max-width:76px;height:58px;border-radius:10px 10px 0 0;background:rgba(108,79,216,.12);border:3px dashed #B9A3F0;border-bottom:0;text-align:center;font-size:10px;color:#8A7FA8;padding-top:4px;font-weight:800;white-space:nowrap;overflow:hidden}
-.clfall{position:absolute;right:14px;width:50px;z-index:6;top:40px;opacity:0;pointer-events:none}.clfall.go{animation:clfa .6s ease-in forwards}@keyframes clfa{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(200px)}}
+.clfall{position:absolute;right:calc(8px + min(11%,38px) - 23px);width:46px;z-index:7;top:40px;opacity:0;pointer-events:none}.clfall.rest{top:auto;bottom:4px;opacity:1}
 .clpanel{display:flex;gap:8px;margin-top:10px}
 .clbtn{flex:1;min-width:0;border:0;border-radius:16px;padding:11px 4px 9px;font-weight:900;font-size:14px;line-height:1.2;color:#5A3E00;background:linear-gradient(180deg,#FFE27A,#FFC93C);box-shadow:0 4px 0 #F2A93B}
 .clbtn small{display:block;font-size:11px;font-weight:800;opacity:.85;margin-top:3px}.clbtn.b2{color:#fff;background:linear-gradient(180deg,#9C82FF,#6C4FD8);box-shadow:0 4px 0 #4E35B0}
@@ -392,7 +392,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.30.17';
+const GAME_VER='0.30.18';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['tw','🇹🇼','繁體中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย'],['tr','🇹🇷','Türkçe']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const nl=(navigator.language||'ko').toLowerCase();if(/^zh[-_](tw|hk|mo|hant)/.test(nl))return 'tw';const n=nl.slice(0,2);return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG==='tw'?'zh':LANG==='tr'?'en':LANG);
@@ -1877,14 +1877,18 @@ function dollSVG(d,cls){const u='dl'+(DOLLU++),c=d.c,c2=d.c2,k='#3A2E4F',sh=d.id
  const feet=sh?'#E9D3C2':c;
  return `<svg viewBox="0 0 100 100"${cls?` class="${cls}"`:''}>${d.r==='l'?`<defs><radialGradient id="${u}"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#FFF3B0" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="56" r="44" fill="url(#${u})"/>`:''}<ellipse cx="50" cy="94" rx="26" ry="4" fill="rgba(42,30,70,.12)"/>${E}${sh?`<g fill="#fff" stroke="#EADFF0" stroke-width="1.5">${[[28,58],[40,50],[56,48],[70,54],[76,68],[70,82],[54,88],[38,86],[26,76]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12"/>`).join('')}</g><circle cx="50" cy="68" r="24" fill="#fff"/><ellipse cx="50" cy="56" rx="19" ry="17" fill="#F6E4D6"/>`:`<ellipse cx="50" cy="60" rx="30" ry="30" fill="${c}" stroke="rgba(0,0,0,.06)" stroke-width="2"/>`}${d.id==='peng'?`<ellipse cx="50" cy="60" rx="18" ry="20" fill="${c2}"/>`:''}<ellipse cx="34" cy="86" rx="8" ry="5" fill="${feet}"/><ellipse cx="66" cy="86" rx="8" ry="5" fill="${feet}"/><ellipse cx="41" cy="56" rx="3.2" ry="4" fill="${k}"/><ellipse cx="59" cy="56" rx="3.2" ry="4" fill="${k}"/><circle cx="42" cy="54.6" r="1.1" fill="#fff"/><circle cx="60" cy="54.6" r="1.1" fill="#fff"/>${d.id==='peng'?`<path d="M46 62 l4 4 4 -4z" fill="#FFB347"/>`:`<path d="M47 62 q3 3 6 0" stroke="${k}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`}<ellipse cx="34" cy="64" rx="4.5" ry="2.6" fill="#FF9EB5" opacity=".6"/><ellipse cx="66" cy="64" rx="4.5" ry="2.6" fill="#FF9EB5" opacity=".6"/>${A}</svg>`}
 function dollPick(){let x=Math.random()*100;for(const d of DOLLS){x-=DOLLP[d.r];if(x<0)return d}return DOLLS[0]}
+let CLAWLAST=null;
+function clawPile(){const rows=[[-6,6,0],[22,6,4],[50,5,8],[76,3,18]],n=rows.reduce((a,r)=>a+r[1],0),ty=DOLLS.slice();
+ while(ty.length<n)ty.push(dollPick());for(let i=ty.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ty[i],ty[j]]=[ty[j],ty[i]]}
+ let k=0,h='';rows.forEach(([y,c,off],ri)=>{for(let m=0;m<c;m++){const d=ty[k++],x=off+m*((58-off)/Math.max(1,c-1))+(Math.random()*3-1.5),rot=Math.round(Math.random()*28-14),yy=y+Math.round(Math.random()*6-3);
+  h+=`<div class="cdoll" data-t="${d.id}" data-y="${yy}" style="left:${x.toFixed(1)}%;bottom:${yy}px;z-index:${10-ri};transform:rotate(${rot}deg)">${dollSVG(d)}</div>`}});return h}
 function clawOpen(){const q=$('shopIn'),O=dollOwn(),n=dollN(),fr=S.dollFree||0,tk=S.tok||0;
- const pos=[[2,70],[16,82],[30,66],[45,78],[58,70],[8,30],[23,38],[38,26],[52,34],[64,22],[16,0],[32,-4],[48,2]];
  q.innerHTML=`<div class="clhd"><button id="clBack">${T_("‹ 토큰 상점")}</button><span class="cltok">💎 ${tk.toLocaleString()}</span></div>
  <h2 class="h" style="margin:6px 0 10px">${T_("🧸 인형 뽑기")}</h2>
  <div class="clm"><div class="clsign"><span>${T_("★ 말랑 프렌즈 ★")}</span></div><div class="clg" id="clG"><div class="clrail"></div>
   <div class="clclaw" id="clClaw"><div class="clrope" id="clRope"></div><div class="clhead"></div><div class="clarms"><i class="l"></i><i class="r"></i></div><div class="clheld" id="clHeld"></div></div>
-  <div class="clpile">${pos.map(([x,y],i)=>`<div class="cld" style="left:${x}%;bottom:${y}px;transform:rotate(${(i%5-2)*9}deg)">${dollSVG(DOLLS[i%8])}</div>`).join('')}</div>
-  <div class="clchute">${T_("출구")} ⬇</div><div class="clfall" id="clFall"></div></div>
+  <div class="clpile">${clawPile()}</div>
+  <div class="clchute">${T_("출구")} ⬇</div><div class="clfall${CLAWLAST?' rest':''}" id="clFall">${CLAWLAST?dollSVG(CLAWLAST):''}</div></div>
   <div class="clpanel">${fr>0?`<button class="clbtn" id="clF">${Tf_("🎟️ 무료 뽑기 ×{0}",[fr])}<small>${T_("무료 뽑기권")}</small></button>`:`<button class="clbtn" id="cl1" ${tk<CLAW1?'disabled':''}>${T_("🕹️ 1번 뽑기")}<small>💎 ${CLAW1}</small></button>`}<button class="clbtn b2" id="cl10" ${tk<CLAW10?'disabled':''}>${T_("🎁 10번 뽑기")}<small>💎 ${CLAW10} ${T_("(1번 무료)")}</small></button></div></div>
  <div class="clcard"><h3>${T_("📒 내 인형 도감")}<em>${n} / ${DOLLS.length} · ${Tf_("수입 +{0}%",[Math.round(dollBon()*100)])}</em></h3><div class="clgrid">${DOLLS.map(d=>`<div class="clcell ${d.r} ${O[d.id]?'':'lock'}">${O[d.id]>1?`<i>×${O[d.id]}</i>`:''}${dollSVG(d)}<b>${O[d.id]?T_(d.n):'???'}</b></div>`).join('')}</div><div class="clbonus">${T_("✨ 인형 한 종류마다 모든 수입 +2% · 8종 다 모으면 +10% 추가!")}</div></div>
  <div class="clcard"><h3>${T_("🎲 뽑기 확률")}<em>${T_("미리 공개")}</em></h3><table class="clodds">${DOLLS.map(d=>`<tr><td><span class="cltag ${d.r}">${T_(DOLLR[d.r])}</span>${T_(d.n)}</td><td>${DOLLP[d.r]}%</td></tr>`).join('')}<tr><td><b>${T_("합계")}</b> · ${T_("일반")} 75% · ${T_("희귀")} 20% · ${T_("전설")} 5%</td><td>100%</td></tr></table><p class="note" style="margin:8px 0 0">${T_("💎 토큰을 살 때마다 🎟️ 무료 뽑기권 1장을 드려요. 이미 있는 인형이 나오면 💎5를 돌려받아요.")}</p></div>`;
@@ -1896,16 +1900,22 @@ async function clawPlay(times){if(CLAWBUSY)return;const free=times===0,cnt=free?
  const O=dollOwn(),n0=dollN(),res=[],dup=[];let refund=0;for(let i=0;i<cnt;i++){const d=dollPick();res.push(d);if(O[d.id]){refund+=DOLLDUP;dup.push(1)}else dup.push(0);O[d.id]=(O[d.id]||0)+1}
  if(free)S.dollFree--;else S.tok-=cost;S.tok=(S.tok||0)+refund;const done=n0<DOLLS.length&&dollN()>=DOLLS.length;save();hud();CLAWBUSY=true;try{document.querySelector('.cltok').textContent='💎 '+(S.tok||0).toLocaleString()}catch(e){}
  document.querySelectorAll('.clbtn,#clBack').forEach(b=>b.disabled=true);
- const last=res[res.length-1];
- try{const claw=$('clClaw'),rope=$('clRope'),g=$('clG'),ds=[...g.querySelectorAll('.cld')],t=ds[Math.floor(Math.random()*ds.length)];
+ const last=res[res.length-1],rk0={l:3,r:2,n:1},grab=res.reduce((a,d)=>rk0[d.r]>rk0[a.r]?d:a,res[0]);
+ try{const claw=$('clClaw'),rope=$('clRope'),g=$('clG'),f=$('clFall');f.className='clfall';f.innerHTML='';f.removeAttribute('style');
+  const ds=[...g.querySelectorAll('.cdoll')],pool=ds.filter(e=>e.dataset.t===grab.id),pk=(pool.length?pool:ds).sort((a,b)=>(+b.dataset.y)-(+a.dataset.y)),t=pk[0];
+  const W=g.clientWidth,sx=[.18,.55,.08,.42].map(v=>v*W*.8+20);claw.style.transition='left .45s ease-in-out';
   try{SFX.tap&&SFX.tap()}catch(e){}
-  claw.style.left=(t.offsetLeft+t.offsetWidth/2)+'px';await clWait(900);rope.style.height=Math.max(60,g.clientHeight-170)+'px';await clWait(1000);
-  claw.classList.add('grip');await clWait(320);$('clHeld').innerHTML=dollSVG(last);t.style.opacity=0;claw.classList.add('has');
-  rope.style.height='18px';await clWait(950);claw.style.left=(g.clientWidth-46)+'px';await clWait(900);
-  claw.classList.remove('grip','has');const f=$('clFall');f.innerHTML=dollSVG(last);f.classList.add('go');await clWait(600);f.classList.remove('go');t.style.opacity=1;claw.style.left='50%'}catch(e){}
- CLAWBUSY=false;const rk={l:3,r:2,n:1},best=res.reduce((a,d)=>rk[d.r]>rk[a.r]?d:a,res[0]),gl={l:'#FFC93C',r:'#6FA8FF',n:'#E8DFFF'}[best.r];
+  for(const x of sx.slice(0,2+Math.floor(Math.random()*2))){claw.style.left=x+'px';await clWait(480)}
+  claw.style.transition='left .7s ease';claw.style.left=(t.offsetLeft+t.offsetWidth/2)+'px';await clWait(760);
+  const tt=t.offsetTop+(t.parentNode.offsetTop||0);rope.style.height=Math.max(40,tt+t.offsetHeight*.3-46)+'px';await clWait(1000);
+  claw.classList.add('grip');await clWait(320);$('clHeld').innerHTML=dollSVG(grab);t.style.visibility='hidden';claw.classList.add('has');
+  rope.style.height='18px';await clWait(950);const ch=g.querySelector('.clchute');claw.style.left=(ch.offsetLeft+ch.offsetWidth/2)+'px';await clWait(760);
+  claw.classList.remove('grip','has');f.innerHTML=dollSVG(grab);f.style.transition='none';f.style.top='44px';f.style.opacity=1;void f.offsetWidth;
+  f.style.transition='top .55s cubic-bezier(.55,0,1,.45)';f.style.top=(g.clientHeight-f.offsetHeight-6)+'px';CLAWLAST=grab;await clWait(620);
+  claw.style.transition='left .85s ease';claw.style.left='50%'}catch(e){}
+ CLAWBUSY=false;const best=grab,gl={l:'#FFC93C',r:'#6FA8FF',n:'#E8DFFF'}[best.r];
  try{best.r==='n'?SFX.buy():SFX.fan()}catch(e){}
- const body=cnt===1?`<div class="clbig" style="--g:${gl}">${dollSVG(last)}</div><span class="cltag ${last.r}">${T_(DOLLR[last.r])}</span><h3>${T_(last.n)}</h3><p>${dup[0]?T_("이미 있는 인형이라 💎5를 돌려받았어요"):T_("새 인형! 도감에 추가됐어요 · 모든 수입 +2%")}</p>`
+ const body=cnt===1?`<div class="clbig" style="--g:${gl}">${dollSVG(grab)}</div><span class="cltag ${grab.r}">${T_(DOLLR[grab.r])}</span><h3>${T_(grab.n)}</h3><p>${dup[0]?T_("이미 있는 인형이라 💎5를 돌려받았어요"):T_("새 인형! 도감에 추가됐어요 · 모든 수입 +2%")}</p>`
   :`<h3>${T_("🎁 10번 뽑기 결과")}</h3><div class="clmulti">${res.map((d,i)=>`<div class="${d.r}">${dollSVG(d)}<small>${dup[i]?'+💎'+DOLLDUP:'NEW'}</small></div>`).join('')}</div><p>${refund?Tf_("겹친 인형은 💎{0}로 돌려받았어요",[refund]):T_("모두 새 인형이에요!")}</p>`;
  let rv=$('clRv');if(!rv){rv=document.createElement('div');rv.id='clRv';document.body.appendChild(rv)}
  rv.innerHTML=`<div class="clrvb">${body}${done?`<p class="cldone">${T_("🎉 8종 완성! 모든 수입 +10% 추가")}</p>`:''}<button id="clOk">${T_("좋아요!")}</button></div>`;rv.style.display='flex';
