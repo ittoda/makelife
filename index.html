@@ -2,7 +2,15 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta id="vp" name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script>
+/* 태블릿(아이패드·갤럭시 탭): 게임 화면을 1.1~1.5배로 키워 큰 화면을 채워요. 폰은 그대로예요. */
+(function(){var m=document.getElementById('vp');function fit(){try{var sw=screen.width,sh=screen.height,land=window.matchMedia&&matchMedia('(orientation: landscape)').matches,w=land?Math.max(sw,sh):Math.min(sw,sh),h=land?Math.min(sw,sh):Math.max(sw,sh);
+ var base='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
+ if(Math.min(w,h)<700||!('ontouchstart' in window||navigator.maxTouchPoints>0)){if(m.content!==base)m.content=base;window.TABZ=1;return}
+ var z=Math.min(1.5,w/520,h/640);if(z<1.1){m.content=base;window.TABZ=1;return}z=Math.round(z*100)/100;window.TABZ=z;
+ var c='width='+Math.round(w/z)+',initial-scale='+z+',minimum-scale='+z+',maximum-scale='+z+',user-scalable=no,viewport-fit=cover';if(m.content!==c)m.content=c}catch(e){}}
+ fit();window.addEventListener('orientationchange',function(){setTimeout(fit,250)});window.addEventListener('resize',function(){clearTimeout(window._vpT);window._vpT=setTimeout(fit,300)})})();
+</script>
 <title>MAKE LIFE 인생 만들기</title>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
@@ -392,7 +400,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.30.18';
+const GAME_VER='0.30.19';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['tw','🇹🇼','繁體中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย'],['tr','🇹🇷','Türkçe']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const nl=(navigator.language||'ko').toLowerCase();if(/^zh[-_](tw|hk|mo|hant)/.test(nl))return 'tw';const n=nl.slice(0,2);return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG==='tw'?'zh':LANG==='tr'?'en':LANG);
