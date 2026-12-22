@@ -20,7 +20,7 @@ small{display:block;margin-top:12px;color:#9C95B5}
 </div>
 <script>
 (function(){
- var PLAY_LIVE=false; // 구글 플레이 정식 출시되면 true
+ var PLAY_LIVE=true; // 구글 플레이 정식 출시되면 true
  var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
  var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),and=/Android/.test(ua);
  var en=!/^ko/i.test(navigator.language||'ko');
