@@ -19,7 +19,7 @@ def start(b,lg,ch,scale=1,hour=None):
 def hide(pg):
     pg.evaluate("if(!document.getElementById('qst')){const st=document.createElement('style');st.id='qst';st.textContent='#howto,#coach,#btqInv,#toast{display:none!important}';document.head.appendChild(st)};['cine','modal'].forEach(i=>{const x=$(i);if(x)x.style.display='none'});if(S)S.tut=99")
 def pick(pg,ch):
-    pg.evaluate("localStorage.setItem('life_slot2','1')")  # v0.30.63부터 세컨 캐릭터는 이미 연 플레이어만 — 그 플레이어로 가정
+    pg.evaluate("localStorage.setItem('life_qa2','1');localStorage.setItem('life_slot2_ref','1')")  # v0.30.64부터 세컨 캐릭터 기능 종료 — 두 캐릭터 전환 코드는 점검 전용 스위치(life_qa2)로만 확인
     i=pg.evaluate(f"CH.findIndex(c=>c.id==='{ch}')")
     n=pg.evaluate(f"(()=>{{const e=[...document.querySelectorAll('#pick .ch')];const x=e.find(x=>x.outerHTML.includes('\"{ch}\"')||x.dataset.ch==='{ch}'||x.dataset.c==='{ch}');if(x){{x.click();return 1}}return 0}})()")
     pg.wait_for_timeout(200);pg.evaluate("$('go').click()");pg.wait_for_timeout(700)

@@ -14,7 +14,7 @@ def ok(n,c,x=''):
     if not c: bad.append(n)
 def hide(pg): pg.evaluate("if(!document.getElementById('qst')){const st=document.createElement('style');st.id='qst';st.textContent='#howto,#coach,#btqInv,#toast{display:none!important}';document.head.appendChild(st)};['cine','modal'].forEach(i=>{const x=$(i);if(x)x.style.display='none'});if(S)S.tut=99;fireEvent=()=>{}")
 def pick(pg,ch):
-    pg.evaluate("localStorage.setItem('life_slot2','1')")  # v0.30.63부터 세컨 캐릭터는 이미 연 플레이어만 — 그 플레이어로 가정
+    pg.evaluate("localStorage.setItem('life_qa2','1');localStorage.setItem('life_slot2_ref','1')")  # v0.30.64부터 세컨 캐릭터 기능 종료 — 두 캐릭터 전환 코드는 점검 전용 스위치(life_qa2)로만 확인
     pg.evaluate(f"[...document.querySelectorAll('#pick .ch')].find(x=>x.outerHTML.includes('\"{ch}\"')||x.dataset.ch==='{ch}'||x.dataset.c==='{ch}').click()");pg.wait_for_timeout(200);pg.evaluate("$('go').click()");pg.wait_for_timeout(700)
     for _ in range(4):
         if pg.evaluate("getComputedStyle($('modal')).display!=='none'"):
