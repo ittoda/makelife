@@ -6,7 +6,8 @@
 - `python3 tools/qa/arw.py` — 화살표 빼기 미니게임 터치 테스트
 
 모두 Playwright(Chromium)가 필요해요.
-- `python3 tools/qa/slot.py` — 메인↔세컨 캐릭터 왔다 갔다 점검 (기록이 섞이지 않는지, 토큰 공유, 출석 중복 방지)
+- `python3 tools/qa/onech.py ko` — (v0.30.63~) 새 플레이어는 캐릭터 1명만: 다른 캐릭터를 눌러도 새로 안 만들어지고 이어하기만 되는지
+- `python3 tools/qa/slot.py` — (이미 세컨 자리를 연 플레이어로 가정) 메인↔세컨 캐릭터 왔다 갔다 점검 (기록이 섞이지 않는지, 토큰 공유, 출석 중복 방지)
 - `python3 tools/qa/swap.py` — 나라·인생 단계가 다른 두 캐릭터를 12번 왕복하며 집·가족·탈것·부티크·대출이 섞이지 않는지 점검
 - `python3 tools/qa/slot2.py` — 창(미니게임·상점·부티크)이 열린 채 캐릭터 전환, 한쪽만 처음부터 다시, 오프라인 수입 상한, 다음 인생에서 유지되는 것 점검
 - monkey.py 결과의 `missed`(못 누른 횟수)가 `clicks`보다 훨씬 크면 어떤 창이 화면을 가리고 있다는 뜻이에요 (`overlays` 참고)

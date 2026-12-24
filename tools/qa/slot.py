@@ -7,6 +7,7 @@ SNAP="""(()=>({ch:S.ch,money:Math.round(S.money),house:S.house,round:S.round,tok
 def hide(pg):
     pg.evaluate("if(!document.getElementById('qst')){const st=document.createElement('style');st.id='qst';st.textContent='#howto,#coach,#btqInv{display:none!important}';document.head.appendChild(st)};['cine','modal'].forEach(i=>{const x=$(i);if(x)x.style.display='none'});if(S)S.tut=99")
 def pick(pg,ch):
+    pg.evaluate("localStorage.setItem('life_slot2','1')")  # v0.30.63부터 세컨 캐릭터는 이미 연 플레이어만 — 그 플레이어로 가정
     pg.evaluate(f"[...document.querySelectorAll('#pick .ch')].find(x=>x.outerHTML.includes('\"{ch}\"')||x.dataset.ch==='{ch}').click()");pg.wait_for_timeout(300)
     pg.evaluate("$('go').click()");pg.wait_for_timeout(1200)
     # confirm modals (slot unlock / continue)
