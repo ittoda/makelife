@@ -7,7 +7,7 @@ def ok(n,c,x=''):print(('OK  ' if c else 'FAIL'),n,x)
 def hide(pg):pg.evaluate("['coach','howto'].forEach(i=>{const x=$(i);if(x)x.style.display='none'})")
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':360,'height':780},device_scale_factor=2)
-    c.add_init_script(f"if(!sessionStorage.getItem('x')){{localStorage.clear();localStorage.setItem('ml_lang','{LG}');sessionStorage.setItem('x',1)}}")
+    c.add_init_script(f"if(!sessionStorage.getItem('x')&&!localStorage.getItem('qa_init')){{localStorage.clear();localStorage.setItem('ml_lang','{LG}');localStorage.setItem('qa_init','1')}}sessionStorage.setItem('x',1)")
     pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]));ev=pg.evaluate
     pg.goto(URL);pg.wait_for_timeout(4500)
     # 예전 버전에서 두 캐릭터를 만든 플레이어 흉내: 하은 저장 + 이팅 저장, life_slot2=1
