@@ -2,6 +2,7 @@ import UIKit
 import WebKit
 import GoogleMobileAds
 import AppTrackingTransparency
+import StoreKit
 
 /// 게임(index.html)을 앱 안에 넣어 두고 WKWebView로 실행해요. 인터넷 없이도 돌아가요.
 final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, UIScrollViewDelegate, WKScriptMessageHandler, FullScreenContentDelegate {
@@ -24,6 +25,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         config.userContentController.add(self, name: "mlsave")
         // 💎 토큰 인앱 결제 (StoreKit 2): window.webkit.messageHandlers.mliap.postMessage({act, ...})
         config.userContentController.add(self, name: "mliap")
+        // ⭐ Apple 공식 별점 창: window.webkit.messageHandlers.mlrate.postMessage(1) (실제로 뜰지는 Apple이 1년 3번까지 정해요)
+        config.userContentController.add(self, name: "mlrate")
         config.userContentController.addUserScript(WKUserScript(
             source: "window.MLAdsNative={show:function(){window.webkit.messageHandlers.mlad.postMessage('show')}};",
             injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -100,6 +103,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         if message.name == "mlad" { showAd() }
         if message.name == "mlsave", let s = message.body as? String { savePhoto(s) }
         if message.name == "mliap" { iap.receive(message.body) }
+        if message.name == "mlrate", let scene = view.window?.windowScene { SKStoreReviewController.requestReview(in: scene) }
     }
 
     // MARK: - 📥 사진첩에 저장
