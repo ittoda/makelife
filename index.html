@@ -410,7 +410,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.30.94';
+const GAME_VER='0.30.95';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['tw','🇹🇼','繁體中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย'],['tr','🇹🇷','Türkçe'],['hi','🇮🇳','हिन्दी'],['pl','🇵🇱','Polski'],['ms','🇲🇾','Bahasa Melayu'],['nl','🇳🇱','Nederlands'],['el','🇬🇷','Ελληνικά']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const nl=(navigator.language||'ko').toLowerCase();if(/^zh[-_](tw|hk|mo|hant)/.test(nl))return 'tw';const n=nl.slice(0,2);return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG==='tw'?'zh':(LANG==='tr'||['hi','pl','ms','nl','el'].includes(LANG))?'en':LANG);
@@ -3126,7 +3126,7 @@ function scnIsleResort(n,P){ // 제3인생 개인 섬 리조트: 수상 방갈�
  s+=palmT(40,150,68,n)+`<path d="M60 102 q50 30 100 0" stroke="#C8955A" stroke-width="6" fill="none" class="hmk"/><path d="M160 102 v48" stroke="#8A5A3A" stroke-width="4"/>`;
  // 선베드·파라솔·횃불
  s+=`<path d="M200 150 l4 -10 h26 l6 10" stroke="#fff" stroke-width="3" fill="none"/><path d="M216 150 v-30" stroke="#888" stroke-width="1.5"/><path d="M200 122 q16 -14 32 0z" fill="#FF8A5B"/>`+[[178,150],[300,150]].map(([x,b])=>`<path d="M${x} ${b} v-26" stroke="#6B4A30" stroke-width="2.4"/><path d="M${x-3} ${b-26} h6 l-1 -4 h-4z" fill="#3A2A1A"/>${n?`<circle cx="${x}" cy="${b-31}" r="7" fill="#FFB84D" opacity=".25"/><path class="flm" d="M${x-3} ${b-29} q3 -11 6 0z" fill="#FFB84D"/>`:''}`).join('');
- return s+P(1,110,130,'sit')+P(0,250,154,'wave')+P(2,280,154,'hop')+P(3,200,156,'hop')}
+ return s+P(0,110,130,'sit')+P(1,186,154,'wave')+P(2,252,156,'hop')+P(3,284,158,'hop')}
 function clipBox(x,y,w,h,inner){const id='cb'+Math.floor(Math.random()*1e6);return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${id})">${inner}</g>`}
 function scnOrbitGold(n,P){ // v0.30.83 제5인생 궤도 황금 스위트 — 황금 테 전망창(지구·달·우주정거장), 샹들리에, 대리석 황금 바닥, 벨벳 원형 소파, 황금 망원경, 떠다니는 금괴·샴페인 (밤: 지구 밤 쪽 도시 불빛·은은한 조명)
  const gd='#D9B24A',gd2='#B8902A',id='og'+Math.floor(Math.random()*1e6);
