@@ -261,6 +261,14 @@ function cafeLights(S,tables,win,shade){
    g2.fillStyle=shade;g2.beginPath();g2.moveTo(cx-13*SC,sy+2*SC);g2.quadraticCurveTo(cx-12*SC,sy-10*SC,cx,sy-10*SC);g2.quadraticCurveTo(cx+12*SC,sy-10*SC,cx+13*SC,sy+2*SC);g2.closePath();g2.fill();
    g2.fillStyle='rgba(255,255,255,.25)';g2.fillRect(cx-8*SC,sy-7*SC,3*SC,6*SC);
    g2.fillStyle='#fff3cf';g2.beginPath();g2.ellipse(cx,sy+2.5*SC,6*SC,2.6*SC,0,0,7);g2.fill()})}}
+/* 🍽️ 반납대(퇴식구): 음식을 파는 가게마다 */
+function trayStation(S,x,y,ax,ay){const bk=S.kind==='cafe'||S.kind==='bakery',lab=bk?'☕ 쟁반 반납':'🍽️ 퇴식구',sub=bk?'쟁반은 여기에':'식판을 여기에';
+ prop(S,cache(96,96,g=>{g.fillStyle='rgba(0,0,0,.13)';g.fillRect(4,88,90,8);
+  g.fillStyle=bk?'#8a5a3c':'#cfd3d8';g.fillRect(2,26,92,66);g.fillStyle=bk?'#6f4630':'#a9afb6';g.fillRect(2,84,92,8);g.fillStyle=bk?'#a8744f':'#e3e6ea';g.fillRect(2,26,92,6);
+  g.fillStyle=bk?'#5a3826':'#2f3a44';g.fillRect(10,40,76,38);for(let i=0;i<4;i++){g.fillStyle='#c9cdd2';g.fillRect(12,43+i*9,72,4);g.fillStyle='#9aa0a6';g.fillRect(12,47+i*9,72,1)}
+  g.fillStyle='#f4efe6';for(let i=0;i<3;i++){rr(g,20+i*18,29,16,6,2);g.fill()}
+  g.fillStyle=bk?'#2b2b2b':'#2e7d5b';rr(g,10,2,76,20,5);g.fill();txt(g,lab,48,16,10,'#fff',800);g.fillStyle='#fbf8f2';g.fillRect(16,80,64,10);txt(g,sub,48,88,6.5,'#5b6670',700)}),x,y,96,96,y+96);solid(S,x+2,y+48,92,44);
+ act(S,{x:ax,y:ay,r:62,label:bk?'☕ 쟁반 반납하기':'🍽️ 식판 반납하기',fn:()=>{if(!ME.tray||!ME.food){toast(bk?'반납할 쟁반이 없어요':'반납할 식판이 없어요');return}returnTray(S.staff&&S.staff[0])}})}
 function makeCafe(id,name,wall,accent,outTo){const S=scene(id,{name,ic:'☕',kind:'cafe',meet:true,W:600,H:560,wallH:150,title:'☕ '+name,food:['☕','🥛','🍰','🧁','🍵']});
  groundOf(S,2,g=>{floorPat(g,S.W,S.H,'wood');backWall(g,S.W,150,wall,g=>{winDeco(g,400,26,160,90);menuBoard(g,40,20,170,96,name+' MENU',['아메리카노','카페 라떼','딸기 케이크','컵케이크']);g.fillStyle=accent;g.fillRect(0,130,S.W,10)});sideWallDraw(g,S.W,S.H,wall);doorMat(g,300,S.H-14,'출입구')});
  sideWalls(S,150);
@@ -272,6 +280,7 @@ function makeCafe(id,name,wall,accent,outTo){const S=scene(id,{name,ic:'☕',kin
  prop(S,PLANT,20,150,36,60);prop(S,PLANT,S.W-56,150,36,60);solid(S,20,195,34,14);solid(S,S.W-56,195,34,14);
  portal(S,{x:300,y:S.H-30,to:outTo.sc,tx:outTo.x,ty:outTo.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});
  cafeLights(S,[[130,320],[300,320],[470,320],[130,440],[300,440],[470,440]],{x:400,y:26,w:160,h:90},'#c8a46a');
+ trayStation(S,440,122,470,236);
  S.seatAct={label:'🍽️ 주문',fn:()=>order(S)};S.spawn=[300,S.H-60];S.cap=9;return S}
 /* ── 실내: 식당 ── */
 function makeRest(id,name,ic,wall,accent,menu,outTo){const S=scene(id,{name,ic,kind:'rest',meet:true,W:640,H:580,wallH:150,title:ic+' '+name,food:menu.map(m=>m[0]),menu});
@@ -283,6 +292,7 @@ function makeRest(id,name,ic,wall,accent,menu,outTo){const S=scene(id,{name,ic,k
  [[110,260],[110,380],[110,490],[330,330],[330,460],[530,330],[530,460]].forEach(([x,y])=>tableSet(S,x,y,'#e9dcc6',false,'#7a5236'));
  portal(S,{x:320,y:S.H-30,to:outTo.sc,tx:outTo.x,ty:outTo.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});
  cafeLights(S,[[110,260],[110,380],[110,490],[330,330],[330,460],[530,330],[530,460]],null,'#2b2b2b');
+ trayStation(S,18,128,120,236);
  S.seatAct={label:'🍽️ 주문',fn:()=>order(S)};S.spawn=[320,S.H-60];S.cap=10;return S}
 
 /* ───────── 바깥: 광화문광장 + 종로 거리 ───────── */
@@ -962,9 +972,9 @@ function playTowerCv(){return cache(230,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.
  prop(S,PLAYHOUSE,440,570,210,160,726);solid(S,452,690,186,34);act(S,{x:545,y:752,r:50,label:'🏠 소꿉놀이 같이 하기',fn:()=>{toast('🏠 아이가 만든 요리를 맛봤어요 🍳 "맛있어요!"');say(ME,'😋 냠냠!',2.2)}});
  // 부모 라운지
  prop(S,counterCv(150,'#f76707','#fff4e6'),910,600,150,70,670);solid(S,910,612,150,56);prop(S,cache(120,28,g=>{g.fillStyle='#fff';rr(g,2,2,116,22,8);g.fill();txt(g,'☕ 라운지 카페',60,18,11,'#f76707')}),925,578,120,28,671);
- act(S,{x:985,y:700,r:46,label:'☕ 라운지에서 주문',fn:()=>order(S)});S.seatAct={label:'☕ 주문',fn:()=>order(S)};
+ trayStation(S,884,772,930,790);act(S,{x:985,y:700,r:46,label:'☕ 라운지에서 주문',fn:()=>order(S)});S.seatAct={label:'☕ 주문',fn:()=>order(S)};
  tableSet(S,740,650,'#fff',true,'#ffa8a8');tableSet(S,850,720,'#fff',true,'#74c0fc');
- prop(S,RCHAIR,720,722,54,60,780);seat(S,747,764,-14);prop(S,RCHAIR,980,722,54,60,780);seat(S,1007,764,-14);
+ prop(S,RCHAIR,720,722,54,60,752);seat(S,747,764,-14);prop(S,RCHAIR,980,722,54,60,752);seat(S,1007,764,-14);
  // 입구
  prop(S,SHOELOCK,370,790,130,74,862);solid(S,372,840,126,20);prop(S,counterCv(130,'#ffa8a8','#fff'),620,800,130,70,868);solid(S,620,812,130,52);prop(S,cache(110,26,g=>{g.fillStyle='#fff';rr(g,2,2,106,20,8);g.fill();txt(g,'🎟️ 입장 접수',55,16,10,'#e64980')}),630,780,110,26,869);
  act(S,{x:685,y:860,r:36,label:'🎟️ 입장 안내 듣기',fn:()=>toast('🎟️ 아이 1명 · 2시간 자유 이용 · 보호자 라운지 음료 할인')});
@@ -1129,7 +1139,7 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
  tableSet(S,130,420,'#fff8e7',true,'#8fb07a');tableSet(S,290,470,'#fff8e7',true,'#8fb07a');
  prop(S,PLANT,580,470,36,60);prop(S,PLANT,30,480,36,60);
  S.seatAct={label:'🍵 꽃차 주문',fn:()=>order(S)};
- portal(S,{x:320,y:S.H-30,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});S.spawn=[320,S.H-60]})();
+ trayStation(S,472,474,440,536);portal(S,{x:320,y:S.H-30,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});S.spawn=[320,S.H-60]})();
 /* 밀담 베이커리 */
 (()=>{const o=OUT('bakery');const S=scene('bakery',{name:'밀담 베이커리',ic:'🥐',kind:'bakery',W:620,H:560,wallH:160,title:'🥐 밀담 베이커리',meet:true,cap:7,moods:['🥐','🍞','🥖','😋'],food:['🥐','🍞','🥖','🍰','☕']});
  groundOf(S,2,g=>{floorPat(g,S.W,S.H,'wood');backWall(g,S.W,160,'#fbf4ea',g=>{for(let y=10;y<150;y+=12)for(let x=((y/12)%2)*12;x<S.W;x+=24){g.fillStyle='#f1e6d6';g.fillRect(x,y,22,10)}
@@ -1458,15 +1468,17 @@ function wallV(h){return cache(34,h,g=>{g.fillStyle='#d6cdb6';g.fillRect(6,0,22,
  // 회랑 마루에 앉기
  for(let y=Y.court0+60;y<Y.geunjeongmun-160;y+=70){seat(S,cL+20,y,18);seat(S,cR-20,y,18)}
  portal(S,{x:CX,y:H-30,to:'plaza',tx:500,ty:390,label:'🚪 광화문 광장으로',kind:'exit',r:32});S.spawn=[CX,H-80];S.Y=Y})();
+const HBK=[['h_basic','👘','전통 한복','노랑 저고리 · 다홍 치마 / 남색 조끼',15000],['h_pink','🌸','분홍 꽃 한복','분홍 저고리 · 꽃무늬 남색 치마',15000],['h_mint','🌿','연두 봄 한복','연두 저고리 · 분홍 치마',15000],['h_sky','🌙','하늘 달빛 한복','흰 저고리 · 하늘색 치마',15000],['h_sd','🌈','색동 한복','무지개 색동 소매',15000],['h_modern','🍂','생활 한복','편하게 입는 요즘 한복',12000],['h_seonbi','📜','선비 도포','하얀 도포 · 검은 띠',20000],['h_royal','👑','궁중 한복','왕·왕비처럼 · 금박 장식',30000],['h_wed','💐','전통 혼례복','활옷 · 단령 · 혼례 날처럼',30000]];
+function hbEnd(msg){W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;showTry();if(ML)mlPost({t:'rerender'});if(msg)setTimeout(()=>toast(msg),msg===true?0:700)}
 function rentHanbok(){const st=HANBOK_ST;
- if(W8.rent){sheet(`<h2>👘 한복 대여<button class="x" data-close>✕</button></h2><div class="sub">지금 한복을 빌려 입고 있어요. 광장·경복궁 밖으로 나가면 자동으로 돌려드려요.</div><button class="btn gh" style="width:100%" id="rtn">지금 돌려주기</button>`);$('rtn').onclick=()=>{closeSheet();W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;staffSay(st,'잘 입으셨어요! 감사합니다 😊');showTry()};return}
- const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);
- sheet(`<h2>👘 한복 대여<button class="x" data-close>✕</button></h2><div class="sub">한복을 입고 광화문을 지나 경복궁에 들어가 보세요. 외국 친구들이 가장 좋아하는 체험이에요! <b>남은 돈 ${won(W8.money)}</b></div>
-  <div class="menu"><button id="r1"><i>👘</i><span style="flex:1"><b>한복 빌려 입기</b><small>광장과 경복궁에서 입고 다녀요</small></span><b style="color:var(--lav)">${won(15000)}</b></button>
-  ${fol.length?`<button id="r2"><i>👨‍👩‍👧</i><span style="flex:1"><b>친구 ${fol.length}명과 같이 입기</b><small>단체 사진에 딱!</small></span><b style="color:var(--lav)">${won(15000*(1+fol.length))}</b></button>`:''}
+ if(W8.rent){const cur=HBK.find(h=>h[0]===W8.rent);sheet(`<h2>👘 한복 대여<button class="x" data-close>✕</button></h2><div class="sub">지금 ${cur?cur[1]+' '+cur[2]:'한복'}을 빌려 입고 있어요. 광장·경복궁 밖으로 나가면 자동으로 돌려드려요.</div><div class="btns"><button class="btn gh" id="rtn">지금 돌려주기</button><button class="btn" id="rchg">다른 한복으로</button></div>`);$('rtn').onclick=()=>{closeSheet();hbEnd();staffSay(st,'잘 입으셨어요! 감사합니다 😊')};$('rchg').onclick=()=>{W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;rentHanbok()};return}
+ sheet(`<h2>👘 한복 대여<button class="x" data-close>✕</button></h2><div class="sub">골라서 입고 광화문을 지나 경복궁에 들어가 보세요. 친구 화면에도 그대로 보여요. <b>남은 돈 ${won(W8.money)}</b></div>
+  <div class="menu">${HBK.map((h,i)=>`<button data-hb="${i}"><i>${h[1]}</i><span style="flex:1"><b>${h[2]}</b><small>${h[3]}</small></span><b style="color:var(--lav)">${won(h[4])}</b></button>`).join('')}
   <button id="r3"><i>🎎</i><span style="flex:1"><b>한복 사기 (소장품)</b><small>어디서든 입을 수 있어요</small></span><b style="color:var(--pink)">💎 150</b></button></div>`);
- const go=n=>{if(!pay(15000*n))return;closeSheet();W8.rent=true;TRY={id:'f_hanbok',slot:'fit'};loadWear(ME.c.id);showTry();staffSay(st,'정말 잘 어울려요! 👘',2.6);say(ME,'👘 어때?',2.6);fol.slice(0,n-1).forEach((p,i)=>setTimeout(()=>say(p,'👘 나도 입었어요!',2.4),600+i*400));toast(n>1?`👘 친구 ${n-1}명과 같이 한복을 빌렸어요 · 경복궁에 들어가 보세요!`:'👘 한복을 빌렸어요 · 광화문으로 경복궁에 들어가 보세요!')};
- $('r1').onclick=()=>go(1);const r2=$('r2');if(r2)r2.onclick=()=>go(1+fol.length);$('r3').onclick=()=>{closeSheet();buy('f_hanbok')}}
+ $('panel').querySelectorAll('[data-hb]').forEach(b=>b.onclick=()=>{const h=HBK[+b.dataset.hb];if(!pay(h[4]))return;closeSheet();
+  if(ML){W8.rent=h[0];mlPost({t:'rerender',tmp:{fit:h[0]}})}else{W8.rent=h[0];TRY={id:'f_hanbok',slot:'fit'};loadWear(ME.c.id)}
+  showTry();staffSay(st,'정말 잘 어울려요! 👘',2.6);setTimeout(()=>say(ME,h[1]+' 어때?',2.6),900);toast(`${h[1]} ${h[2]}을 빌렸어요 · 광화문으로 경복궁에 들어가 보세요!`)});
+ $('r3').onclick=()=>{closeSheet();buy('f_hanbok')}}
 
 /* 나의 소장품 */
 function openBag(){loadWear(ME.c.id);const owned=SHOP.filter(s=>W8.own[s[0]]);const cats=[['fit','👗 옷'],['feet','👟 신발'],['head','🎩 모자'],['eyes','🕶️ 안경'],['ear','✨ 귀걸이'],['neck','📿 목걸이'],['hand','👜 가방'],['wrist','⌚ 시계'],['ring','💍 반지']];const gds=Object.entries(W8.goods||{}).filter(([k,n])=>n>0&&GD[k]);
@@ -1610,7 +1622,7 @@ function drawPerson(p,x,y){const HOLD=p===ME?W8.hold:p.hold,BAGS=p===ME?W8.bags:
  if(p.sipT>0&&p.food&&!p.eaten){const hx=-4.5*SC,hy=(seated?-29.6:-35.2)*SC;g.font=Math.round(13*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(p.food,hx,hy);g.textBaseline='alphabetic'}
  g.restore();if(p.clapT>0)clapDraw(p,x,y,seated,side);famDraw(p,x,y);
  if(LOVE.id&&p.c.id===LOVE.id&&here(p)){g.font=Math.round(12*SC)+'px '+FONT;g.textAlign='center';g.fillText(LOVE.st===3?'💍':'💞',x+22*SC,y-60*SC)}}
-const LBL=[];function label(p,x,y,me){const fr=FR.has(p.c.id);const t=(me?TR('나')+' · ':p.real?'🟢 ':'')+p.c.f+' '+p.c.n;g.font='700 '+Math.round(11.5*SC)+'px '+FONT;const tw=g.measureText(t).width+(fr?16*SC:0);const yy=y-78*SC+(p.seat?8*SC:0);
+const LBL=[];function label(p,x,y,me){const fr=FR.has(p.c.id);const t=(me?TR('나')+' · ':p.real?'🟢 ':'')+p.c.f+' '+p.c.n+(p.real&&!me&&!fr&&p.greeted?(REQ.has(p.c.id)?' ⏳':' 🤝'):'');g.font='700 '+Math.round(11.5*SC)+'px '+FONT;const tw=g.measureText(t).width+(fr?16*SC:0);const yy=y-78*SC+(p.seat?8*SC:0);
  let Y=yy;const hit=rc=>LBL.some(r=>rc[0]<r[0]+r[2]&&rc[0]+rc[2]>r[0]&&rc[1]<r[1]+r[3]&&rc[1]+rc[3]>r[1]);let rc=[x-tw/2-7*SC,Y-13*SC,tw+14*SC,18*SC];if(!me&&hit(rc)){if(!p.real)return false;for(let k=0;k<3&&hit(rc);k++){Y-=20*SC;rc=[x-tw/2-7*SC,Y-13*SC,tw+14*SC,18*SC]}}LBL.push(rc);
  g.fillStyle=me?'#7b5cffee':fr?'#ff5d8fee':p.real?'#e9fbef':'#ffffffe6';rr(g,rc[0],rc[1],rc[2],rc[3],9*SC);g.fill();if(p.real&&!me&&!fr){g.strokeStyle='#2fae5f';g.lineWidth=1.4*SC;rr(g,rc[0],rc[1],rc[2],rc[3],9*SC);g.stroke()}
  g.fillStyle=me||fr?'#fff':'#2b2340';g.textAlign='center';g.textBaseline='middle';g.fillText((fr?(p.follow?'🚶 ':'💗 '):'')+t,x,Y-4*SC);g.textBaseline='alphabetic'}
@@ -1681,7 +1693,7 @@ function updActs(){const S=CUR();const list=[];
 
 /* ───────── 장소 이동 ───────── */
 let busy=false;
-function goScene(to,x,y,ok){if(busy)return;if(ME&&ME.tray&&ME.food&&to!==ME.sc&&!ok){const S=CUR(),[tw,tp,ti]=TRW();sheet(`<h2>${ti} ${tw} 반납<button class="x" data-close>✕</button></h2><div class="sub">${tw}을 들고 있어요. ${ME.eaten?'다 드셨으면':'남은 음식은 정리해 드릴게요.'} ${tp}에 반납하고 나갈까요?</div><div class="btns"><button class="btn" id="trOut">${ti} 반납하고 나가기</button><button class="btn gh" id="trStay">조금 더 있을게요</button></div>`);$('trOut').onclick=()=>{closeSheet();returnTray(S.staff&&S.staff[0]);setTimeout(()=>goScene(to,x,y,1),500)};$('trStay').onclick=closeSheet;return}busy=true;closeSheet();if(ME&&ME.sc==='d2'&&to!=='d2'&&Object.keys(PHOTO).length){PHOTO={};setTimeout(()=>toast('📸 빌린 소품을 돌려드렸어요'),700)}if(ME&&W8.rent&&to!=='palace'&&to!=='plaza'){W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;showTry();setTimeout(()=>toast('👘 빌린 한복을 돌려드렸어요'),700)}const T=SCN[to];$('fadeT').textContent=T.title||T.name;$('fade').classList.add('on');
+function goScene(to,x,y,ok){if(busy)return;if(ME&&ME.tray&&ME.food&&to!==ME.sc&&!ok){const S=CUR(),[tw,tp,ti]=TRW();sheet(`<h2>${ti} ${tw} 반납<button class="x" data-close>✕</button></h2><div class="sub">${tw}을 들고 있어요. ${ME.eaten?'다 드셨으면':'남은 음식은 정리해 드릴게요.'} ${tp}에 반납하고 나갈까요?</div><div class="btns"><button class="btn" id="trOut">${ti} 반납하고 나가기</button><button class="btn gh" id="trStay">조금 더 있을게요</button></div>`);$('trOut').onclick=()=>{closeSheet();returnTray(S.staff&&S.staff[0]);setTimeout(()=>goScene(to,x,y,1),500)};$('trStay').onclick=closeSheet;return}busy=true;closeSheet();if(ME&&ME.sc==='d2'&&to!=='d2'&&Object.keys(PHOTO).length){PHOTO={};setTimeout(()=>toast('📸 빌린 소품을 돌려드렸어요'),700)}if(ME&&W8.rent&&to!=='palace'&&to!=='plaza'){hbEnd('👘 빌린 한복을 돌려드렸어요')}const T=SCN[to];$('fadeT').textContent=T.title||T.name;$('fade').classList.add('on');
  setTimeout(()=>{if(x==null){x=T.spawn[0];y=T.spawn[1]}moveTo(ME,to,x,y);ME.wantSeat=null;
   PPL.forEach((p,i)=>{if(p.follow){moveTo(p,to,x+FOFF[i%5][0]*.6,y+14+Math.abs(FOFF[i%5][1])*.4)}});
   const S=CUR();const vw=W/SC,vh=H/SC;cam.x=ME.x;cam.y=ME.y;camTo(S,ME.x,ME.y,1);updTop();actKey='#';updActs();
@@ -1697,7 +1709,7 @@ const MENUS={cafe:[['☕','아메리카노','고소하고 깔끔하게',4500],['
  cvs:[['🍙','삼각김밥','참치마요 한 개',1500],['🍌','바나나 우유','달콤하게 한 병',1800],['🍜','컵라면','창가 자리에서 후루룩',1700],['🍫','초콜릿','친구에게 하나씩',1500]],
  flower:[['🍵','꽃차','향긋한 국화차',6000],['🌸','꽃잎 라떼','벚꽃 시럽 라떼',6500]]};
 const TRAYK=['cafe','rest','bakery','food','flower'];
-const TRW=()=>{const k=ME&&SCN[ME.sc]&&SCN[ME.sc].kind;return k==='bakery'?['쟁반','반납대','🍞']:['식판','퇴식구','🍽️']};
+const TRW=()=>{const k=ME&&SCN[ME.sc]&&SCN[ME.sc].kind;return k==='bakery'?['쟁반','반납대','🍞']:k==='cafe'?['쟁반','반납대','☕']:['식판','퇴식구','🍽️']};
 function order(S,only){const m=only?[only]:(S.menu||MENUS[S.kind]);const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);let treat=false;
  const draw=()=>{sheet(`<h2>${S.ic} ${esc(only?only[1]:S.name)}<button class="x" data-close>✕</button></h2><div class="sub">${ME.seat?'자리에 앉아서 주문해요. 직원이 가져다줘요.':'주문하면 직원이 쟁반에 받쳐 줘요. 빈 자리(연보라 동그라미)에 앉아 먹어요.'} <b>남은 돈 ${won(W8.money)}</b></div>
   ${fol.length?`<div class="tgl"><span>🎁 같이 온 친구 ${fol.length}명 것도 내가 살게요</span><button id="trt" class="${treat?'on':''}">${treat?'켜짐':'꺼짐'}</button></div>`:''}
@@ -1873,7 +1885,7 @@ const OVL=['feet','neck','hand','wrist','ring','ear','eyes','head'];
 const WEAR={},WEARP={};
 function loadWear(id){if(WEAR[id]||WEARP[id])return WEARP[id];WEARP[id]=fetch('assets/wear/'+id+'.json').then(r=>r.json()).then(j=>{const o={};for(const k in j){o[k]={};for(const v in j[k]){const im=new Image();im.src=j[k][v];o[k][v]=im}}WEAR[id]=o;return o}).catch(()=>{WEAR[id]={};return WEAR[id]});return WEARP[id]}
 let TRY=null;
-function eqNow(p){if(p.real)return p.eq&&Object.keys(p.eq).length?p.eq:null;if(p!==ME)return null;let e={...W8.eq};if(ML&&MP.base){const b=MP.base;e={};for(const k in W8.eq)if(W8.eq[k]&&W8.eq[k]!==b[k])e[k]=W8.eq[k]}if(TRY)e[TRY.slot]=TRY.id;if(ME.sc==='d2')Object.assign(e,PHOTO);return Object.keys(e).length?e:null}
+function eqNow(p){if(p.real)return p.eq&&Object.keys(p.eq).length?p.eq:null;if(p!==ME)return null;let e={...W8.eq};if(ML&&MP.base){const b=MP.base;e={};for(const k in W8.eq)if(W8.eq[k]&&W8.eq[k]!==b[k]&&!(k==='fit'&&W8.rent))e[k]=W8.eq[k]}if(TRY)e[TRY.slot]=TRY.id;if(ME.sc==='d2')Object.assign(e,PHOTO);return Object.keys(e).length?e:null}
 function wearLayers(p,side){const e=eqNow(p);const W=WEAR[p.c.id];if(!e||!W)return null;const k=side?'sd':'fr';const L=[];const base=e.fit&&W[e.fit]&&W[e.fit][k]?W[e.fit][k]:null;OVL.forEach(s=>{const id=e[s];if(id&&W[id]&&W[id][k])L.push(W[id][k])});return{base,L}}
 const MEIMG={};
 function meImg(){const e=eqNow(ME);if(!e||!WEAR[ME.c.id])return ME.c.fr;const key=ME.c.id+JSON.stringify(e);if(MEIMG[key])return MEIMG[key];
@@ -2063,7 +2075,7 @@ function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz|
  const bar=document.createElement('div');bar.id='mlBar';bar.innerHTML='<button id="mlHome">🏠 집으로</button><button id="mlGuide">📖 안내</button>';document.body.appendChild(bar);$('mlHome').onclick=()=>{mlSync(1);mlPost({t:'close'})};$('mlGuide').onclick=guideSheet;
  const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';if(LG==='ko'){h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.'}else{k.textContent='MAKE LIFE · Meeting Plaza';h.textContent=`Welcome to the plaza, ${c?c.f+' '+c.n:''}!`;p.innerHTML='You enter as your own character. Money, tokens and wardrobe work just like in the game.'}const pg=$('pickg');if(pg)pg.outerHTML=LG==='ko'?GUIDE:GUIDE_EN;$('enter').disabled=false;$('enter').textContent='🏛️ 광장 들어가기';
  updTok();setInterval(()=>mlSync(),2500);mpStart(d);try{const pl=document.querySelector('#top .pl');pl.style.cursor='pointer';pl.style.pointerEvents='auto';pl.style.position='relative';pl.style.zIndex='5';let lt=0;const go=e=>{e.preventDefault();e.stopPropagation();const n=Date.now();if(n-lt<600)return;lt=n;if(ME)openLive()};pl.addEventListener('touchend',go,{passive:false});pl.addEventListener('click',go);pl.addEventListener('pointerdown',e=>e.stopPropagation())}catch(e){}}
-let MLJ='',MLEQ=null;function mlSync(force){if(!ML)return;{const ej=JSON.stringify(W8.eq||{});if(MLEQ===null)MLEQ=ej;else if(ej!==MLEQ){MLEQ=ej;setTimeout(()=>mlPost({t:'rerender'}),300)}}try{MLZ.fr=[...FR].filter(id=>/^u_/.test(id))}catch(e){}const j=JSON.stringify([MLZ,W8.own,W8.eq]);if(force||j!==MLJ){MLJ=j;mlPost({t:'sync',plz:MLZ,own:W8.own,eq:W8.eq})}}
+let MLJ='',MLEQ=null;function mlSync(force){if(!ML)return;{const ej=JSON.stringify(W8.eq||{});if(MLEQ===null)MLEQ=ej;else if(ej!==MLEQ){MLEQ=ej;setTimeout(()=>mlPost({t:'rerender',tmp:W8.rent?{fit:W8.rent}:null}),300)}}try{MLZ.fr=[...FR].filter(id=>/^u_/.test(id))}catch(e){}const j=JSON.stringify([MLZ,W8.own,W8.eq]);if(force||j!==MLJ){MLJ=j;mlPost({t:'sync',plz:MLZ,own:W8.own,eq:W8.eq})}}
 if(MLQ){const e0=$('enter');e0.disabled=true;e0.textContent='불러오는 중…';
  window.addEventListener('message',e=>{const d=e.data;if(!d||!d.plz)return;if(d.t==='init')mlInit(d);else if(d.t==='me'&&d.me&&d.me.fr&&ME){const m=d.me,id=ME.c.id;const a=new Image(),b=new Image();let ok=0;const sw=()=>{if(++ok<2)return;if(!a.naturalWidth||!b.naturalWidth)return;ME.c.fr=m.fr;ME.c.sd=m.sd;IMG[id]={fr:a,sd:b};ANIM[id]={};for(const k in (m.anim||{})){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=m.anim[k];ANIM[id][k]=im}MP.base={...(m.eq||{})};MP.look={fr:m.fr,sd:m.sd,anim:m.anim||{}};mpSend({t:'look',look:MP.look})};a.onload=b.onload=sw;a.src=m.fr;b.src=m.sd}else if(d.t==='pop'){if(MP.on&&MP.n)return;MLS.pop=Math.max(1,+d.n||1);const l=document.getElementById('livn');if(l)l.textContent=MLS.pop.toLocaleString()}else if(d.t==='state'||d.t==='back'){MLS.money=d.money;MLS.tok=d.tok;updTok();if(d.t==='back')toast(`💎 지금 토큰 ${MLS.tok.toLocaleString()}개`)}});
  mlPost({t:'ready'})}
@@ -2093,7 +2105,7 @@ function mpOn(m){if(m.t==='hello'){MP.rid=m.rid;MP.pid=m.pid;return}
  if(m.t==='look'&&m.look&&m.look.fr){mpLook(p.c.id,m.look);p.c.fr=m.look.fr;p.c.sd=m.look.sd;return}
  if(m.t==='eq'){p.eq=m.eq||{};if(m.b&&m.b!==p.wid&&CH.some(x=>x.id===m.b)){p.wid=m.b;loadWear(m.b)}return}
  if(m.t==='wave'){sayR(p,'👋 안녕하세요!',2.6);if(p.sc!==ME.sc){toast(`👋 ${p.c.n} 님이 인사했어요`);}mpAsk(p);return}
- if(m.t==='waveok'){const was=p.greeted;p.greeted=true;sayR(p,'👋 반가워요!',2.6);if(!was&&!FR.has(p.c.id))toast(`👋 ${p.c.n} 님이 인사를 받아줬어요! 이제 친구 신청할 수 있어요`);return}
+ if(m.t==='waveok'){const was=p.greeted;p.greeted=true;sayR(p,'👋 반가워요!',2.6);if(!FR.has(p.c.id)&&!REQ.has(p.c.id)){MPQ.push(['ask',p]);mpNext()}return}
  if(m.t==='freq'){mpFreq(p);return}
  if(m.t==='call'){if(FR.has(p.c.id)){MPQ.push(['call',p]);mpNext()}return}
  if(m.t==='visit'){if(FR.has(p.c.id))toast(`🏠 ${p.c.n} 님이 내 집에 놀러 왔어요!`);return}
@@ -2107,10 +2119,12 @@ function mpFriend(p){FR.add(p.c.id);if(MLZ){MLZ.rf=MLZ.rf||{};MLZ.rf[p.c.id]={n:
 const MPQ=[];let MPBusy=false;
 function mpNext(){if(MPBusy||!MPQ.length)return;if($('sheet').classList.contains('on')){setTimeout(mpNext,1500);return}MPBusy=true;const [k,p]=MPQ.shift();
  const done=()=>{MPBusy=false;closeSheet();setTimeout(mpNext,400)};
- if(k==='call'){const S2=SCN[p.sc];sheet(`<h2><span>📣 친구가 불러요</span><button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${p.c.fr}" alt=""></div><div><div class="nm">🟢 ${p.c.f} ${esc(p.c.n)}</div><div class="tg"><span>${S2.ic} ${esc(S2.name)}</span></div></div></div><div class="sub">${esc(p.c.n)} 님이 ${esc(S2.name)}(으)로 와 달래요.</div><div class="btns"><button class="btn" id="cGo">🏃 가기</button><button class="btn gh" id="cNo">나중에</button></div>`);
+ if(k==='ask'){if(FR.has(p.c.id)||REQ.has(p.c.id)){MPBusy=false;setTimeout(mpNext,200);return}sheet(`<h2><span>👋 인사를 나눴어요!</span><button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${p.c.fr}" alt=""></div><div><div class="nm">🟢 ${p.c.f} ${esc(p.c.n)}</div><div class="tg"><span>🟢 실제 플레이어</span></div></div></div><div class="sub">${esc(p.c.n)} 님과 친구가 되어 볼까요? 상대가 수락하면 친구가 돼요.</div><div class="btns"><button class="btn" id="aReq">🤝 친구 신청</button><button class="btn gh" id="aNo">나중에</button></div>`);
+  $('aReq').onclick=()=>{REQ.add(p.c.id);mpSend({t:'freq',to:p.rid});say(ME,'🤝',2);done();toast(`🤝 ${p.c.n} 님에게 친구 신청을 보냈어요 · 답을 기다려요`);setTimeout(()=>REQ.delete(p.c.id),60000)};$('aNo').onclick=done}
+ else if(k==='call'){const S2=SCN[p.sc];sheet(`<h2><span>📣 친구가 불러요</span><button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${p.c.fr}" alt=""></div><div><div class="nm">🟢 ${p.c.f} ${esc(p.c.n)}</div><div class="tg"><span>${S2.ic} ${esc(S2.name)}</span></div></div></div><div class="sub">${esc(p.c.n)} 님이 ${esc(S2.name)}(으)로 와 달래요.</div><div class="btns"><button class="btn" id="cGo">🏃 가기</button><button class="btn gh" id="cNo">나중에</button></div>`);
   $('cGo').onclick=()=>{done();if(p.sc!==ME.sc)setTimeout(()=>goScene(p.sc,p.x,p.y+30),300);else{ME.tx=p.x+40;ME.ty=p.y+20}};$('cNo').onclick=done}
  else if(k==='wave'){sheet(`<h2><span>👋 인사가 왔어요</span><button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${p.c.fr}" alt=""></div><div><div class="nm">${p.c.f} ${esc(p.c.n)}</div><div class="tg"><span>🟢 실제 플레이어</span></div></div></div><div class="sub">인사를 받아주면 서로 친구 신청을 할 수 있어요.</div><div class="btns"><button class="btn" id="wOk">👋 인사 받기</button><button class="btn gh" id="wNo">나중에</button></div>`);
-  $('wOk').onclick=()=>{p.greeted=true;mpSend({t:'waveok',to:p.rid});say(ME,'👋 반가워요!',2.4);done();toast(`👋 ${p.c.n} 님과 인사했어요 · 누르면 친구 신청할 수 있어요`)};$('wNo').onclick=done}
+  $('wOk').onclick=()=>{p.greeted=true;mpSend({t:'waveok',to:p.rid});say(ME,'👋 반가워요!',2.4);if(!FR.has(p.c.id)&&!REQ.has(p.c.id))MPQ.push(['ask',p]);done()};$('wNo').onclick=done}
  else{sheet(`<h2><span>💌 친구 신청이 왔어요</span><button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${p.c.fr}" alt=""></div><div><div class="nm">${p.c.f} ${esc(p.c.n)}</div><div class="tg"><span>🟢 실제 플레이어</span></div></div></div><div class="sub">수락하면 서로 친구가 돼요.</div><div class="btns"><button class="btn" id="fOk">🤝 수락</button><button class="btn gh" id="fNo">거절</button></div>`);
   $('fOk').onclick=()=>{mpSend({t:'fres',to:p.rid,yes:1});mpFriend(p);say(ME,'💗 잘 부탁해요!',2.6);done();toast(`🤝 ${p.c.n} 님과 친구가 됐어요!`)};$('fNo').onclick=()=>{mpSend({t:'fres',to:p.rid,yes:0});done()}}
  const x=document.querySelector('#sheet [data-close]');if(x)x.addEventListener('click',()=>{if(MPBusy){MPBusy=false;setTimeout(mpNext,400)}})}

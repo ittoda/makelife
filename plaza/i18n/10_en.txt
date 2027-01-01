@@ -1099,3 +1099,27 @@ AURA · 향수|AURA · Perfume
 {} 님에게 인사했어요 · 받아주면 친구 신청할 수 있어요|You said hi to {} · If they greet you back, you can send a friend request
 {} 님에게 인사했어요|You said hi to {}
 {} 결제|{} paid
+전통 한복|Traditional hanbok
+분홍 꽃 한복|Pink blossom hanbok
+연두 봄 한복|Spring green hanbok
+하늘 달빛 한복|Moonlit sky hanbok
+색동 한복|Rainbow-sleeve hanbok
+생활 한복|Modern everyday hanbok
+선비 도포|Scholar's robe
+궁중 한복|Royal court hanbok
+전통 혼례복|Traditional wedding attire
+노랑 저고리 · 다홍 치마 / 남색 조끼|Yellow jacket · red skirt / navy vest
+분홍 저고리 · 꽃무늬 남색 치마|Pink jacket · floral navy skirt
+연두 저고리 · 분홍 치마|Green jacket · pink skirt
+흰 저고리 · 하늘색 치마|White jacket · sky-blue skirt
+무지개 색동 소매|Rainbow-striped sleeves
+편하게 입는 요즘 한복|Comfy hanbok for today
+하얀 도포 · 검은 띠|White robe · black sash
+왕·왕비처럼 · 금박 장식|Dress like royalty · gold trim
+활옷 · 단령 · 혼례 날처럼|Bridal robe · groom's robe
+한복 대여|Hanbok rental
+지금 돌려주기|Return now
+다른 한복으로|Try another
+한복 사기 (소장품)|Buy a hanbok (keep it)
+어디서든 입을 수 있어요|Wear it anywhere
+인사를 나눴어요!|You said hi!
