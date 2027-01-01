@@ -1394,12 +1394,30 @@ function wallV(h){return cache(34,h,g=>{g.fillStyle='#d6cdb6';g.fillRect(6,0,22,
  const CX=700;const Y={hung:2340,stream:2110,geunjeongmun:1900,court0:1180,hall:1450,sajeong:1070,gangnyeong:820,pond:[100,560,500,1120],hyang:[880,310,1240,610]};
  groundOf(S,1,g=>{const gr=g.createLinearGradient(0,0,0,240);gr.addColorStop(0,'#8ec5f0');gr.addColorStop(1,'#dcefff');g.fillStyle=gr;g.fillRect(0,0,W,260);
   g.fillStyle='#9bb8a2';g.beginPath();g.moveTo(0,190);g.bezierCurveTo(300,100,520,30,760,30);g.bezierCurveTo(960,30,1150,110,1400,150);g.lineTo(1400,260);g.lineTo(0,260);g.fill();g.fillStyle='#86a68f';for(let i=0;i<40;i++){g.beginPath();g.arc(i*36,170+Math.sin(i)*14+Math.abs(i-20)*2.4,15,0,7);g.fill()}
-  // 마당 흙·박석
-  g.fillStyle='#d8cdb4';g.fillRect(0,240,W,H-240);
-  const bak=(x0,y0,x1,y1)=>{for(let y=y0;y<y1;y+=22)for(let x=x0+((y/22)%2)*16;x<x1;x+=32){const s=((x*7+y*13)%9);g.fillStyle=s<3?'#c6bead':s<6?'#d3cbba':'#bcb4a2';rr(g,x+1,y+1,30-(s%3)*2,20-(s%2)*2,4);g.fill()}};
-  bak(330,Y.court0,1070,Y.geunjeongmun-40);
-  // 어도
-  [[Y.hung+10,H],[Y.stream+60,Y.hung-40],[Y.geunjeongmun+10,Y.stream],[Y.hall+160,Y.geunjeongmun-40],[Y.sajeong+10,Y.court0-40],[Y.gangnyeong+10,Y.sajeong-130]].forEach(([a,b])=>{g.fillStyle='#e3dccd';g.fillRect(CX-50,a,100,b-a);g.fillStyle='#ece6d9';g.fillRect(CX-22,a,44,b-a)});
+  // 마당: 고운 마사토(화강암 모래) — 잔돌 알갱이와 비질 자국
+  let sd=20270101;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+  g.fillStyle='#ddd2b8';g.fillRect(0,240,W,H-240);
+  {const C=['#cfc3a7','#e8dfc9','#c2b596','#f1e9d6','#d6c9ab','#b8aa8a'];for(let i=0;i<(W*(H-240))/26;i++){const x=rn()*W,y=240+rn()*(H-240),r=.5+rn()*1.5;g.fillStyle=C[(i*7)%6];g.globalAlpha=.55+rn()*.4;g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalAlpha=1;
+   g.strokeStyle='rgba(150,130,95,.10)';g.lineWidth=1.2;for(let y=260;y<H;y+=9){g.beginPath();g.moveTo(0,y+Math.sin(y)*2);for(let x=0;x<=W;x+=70)g.lineTo(x,y+Math.sin(x*.02+y)*1.6);g.stroke()}}
+  // 박석: 근정전 마당은 크고 거친 화강암 판석을 자연스럽게 깔아요 (울퉁불퉁 · 틈 사이 흙)
+  const bak=(x0,y0,x1,y1,cs)=>{g.fillStyle='#9d9280';g.fillRect(x0,y0,x1-x0,y1-y0);const nx=Math.ceil((x1-x0)/cs)+1,ny=Math.ceil((y1-y0)/(cs*.78))+1,P=[];
+   for(let j=0;j<=ny;j++){P[j]=[];for(let i=0;i<=nx;i++){const ex=i===0||i===nx,ey=j===0||j===ny;P[j][i]=[x0+i*cs+(ex?0:(rn()-.5)*cs*.42),y0+j*cs*.78+(ey?0:(rn()-.5)*cs*.36)]}}
+   const T=['#c4bcab','#cfc8b8','#b9b1a0','#d6cfc0','#aea694','#c9c2b0','#bfb7a5'];
+   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=P[j][i],b=P[j][i+1],c=P[j+1][i+1],d=P[j+1][i];const mx=(a[0]+b[0]+c[0]+d[0])/4,my=(a[1]+b[1]+c[1]+d[1])/4,k=.9;
+    const pt=q=>[mx+(q[0]-mx)*k,my+(q[1]-my)*k];const A=pt(a),B=pt(b),Cc=pt(c),D=pt(d);
+    g.fillStyle=T[Math.floor(rn()*T.length)];g.beginPath();g.moveTo(A[0],A[1]);g.quadraticCurveTo((A[0]+B[0])/2,(A[1]+B[1])/2-1.5,B[0],B[1]);g.lineTo(Cc[0],Cc[1]);g.quadraticCurveTo((Cc[0]+D[0])/2,(Cc[1]+D[1])/2+1,D[0],D[1]);g.closePath();g.fill();
+    g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1;g.beginPath();g.moveTo(A[0]+1,A[1]+1);g.lineTo(B[0]-1,B[1]+1);g.stroke();
+    g.strokeStyle='rgba(60,50,35,.16)';g.beginPath();g.moveTo(D[0]+1,D[1]-1);g.lineTo(Cc[0]-1,Cc[1]-1);g.stroke();
+    for(let s=0;s<5;s++){g.fillStyle=rn()<.5?'rgba(255,255,255,.18)':'rgba(70,60,45,.12)';g.fillRect(mx+(rn()-.5)*cs*.6,my+(rn()-.5)*cs*.5,1.4,1.4)}
+    if(rn()<.12){g.fillStyle='rgba(95,120,70,.35)';g.beginPath();g.arc(A[0]+2,A[1]+2,2,0,7);g.fill()}}};
+  bak(364,Y.court0,1070,Y.geunjeongmun-40,34);
+  // 어도(삼도): 가운데 임금 길은 한 단 높고, 양옆은 신하 길 — 다듬은 돌을 줄지어 깔아요
+  const road=(a,b)=>{const stone=(x,w,c0,c1,h)=>{g.fillStyle='#8f8676';g.fillRect(x,a,w,b-a);for(let y=a,r=0;y<b;y+=h,r++){const off=(r%2)*w/4;for(let xx=x-off;xx<x+w;xx+=w/2){const x2=Math.max(x,xx)+1,x3=Math.min(x+w,xx+w/2)-1;g.fillStyle=((xx+y)|0)%3?c0:c1;g.fillRect(x2,y+1,x3-x2,Math.min(h,b-y)-2)}}};
+   stone(CX-56,34,'#d9d2c3','#d2cbbb',26);stone(CX+22,34,'#d9d2c3','#d2cbbb',26);stone(CX-22,44,'#e9e3d6','#e2dccd',30);
+   g.fillStyle='rgba(0,0,0,.14)';g.fillRect(CX-22,a,2,b-a);g.fillRect(CX+20,a,2,b-a);g.fillStyle='rgba(255,255,255,.4)';g.fillRect(CX-20,a,1.5,b-a);g.fillStyle='#b5ab97';g.fillRect(CX-58,a,3,b-a);g.fillRect(CX+55,a,3,b-a)};
+  [[Y.hung+10,H],[Y.stream+60,Y.hung-40],[Y.geunjeongmun+10,Y.stream],[Y.hall+160,Y.geunjeongmun-40],[Y.sajeong+10,Y.court0-40],[Y.gangnyeong+10,Y.sajeong-130]].forEach(([a,b])=>road(a,b));
+  // 담장·행각 아래 낙숫물 고랑
+  g.fillStyle='rgba(120,105,80,.18)';g.fillRect(74,250,10,H-250);g.fillRect(W-84,250,10,H-250);
   // 금천과 영제교
   g.fillStyle='#b8ae98';g.fillRect(0,Y.stream-10,W,80);g.fillStyle='#5f8e96';g.fillRect(0,Y.stream,W,60);g.fillStyle='rgba(255,255,255,.18)';for(let x=0;x<W;x+=60)g.fillRect(x,Y.stream+20+(x%120?8:0),30,3);
   g.fillStyle=gradV(g,Y.stream-14,Y.stream+74,'#ece6d9','#cfc7b5');g.fillRect(CX-70,Y.stream-14,140,88);g.strokeStyle='rgba(0,0,0,.12)';g.strokeRect(CX-70,Y.stream-14,140,88);
@@ -1430,6 +1448,9 @@ function wallV(h){return cache(34,h,g=>{g.fillStyle='#d6cdb6';g.fillRect(6,0,22,
  // 금천 (영제교만 건널 수 있음)
  solid(S,74,Y.stream-10,CX-70-74,80);solid(S,CX+70,Y.stream-10,W-74-CX-70,80);
  S.props.push({cv:cache(150,40,g=>{g.fillStyle='#e6dfcf';g.fillRect(0,14,150,6);for(let x=4;x<150;x+=16){g.fillStyle='#d8d0bf';g.fillRect(x,0,6,16)}[[6,'l'],[144,'r']].forEach(([x])=>{g.fillStyle='#c9c1ae';g.beginPath();g.ellipse(x,8,7,9,0,0,7);g.fill()})}),x:CX-75,y:Y.stream-34,w:150,h:40,base:Y.stream-8},{cv:cache(150,40,g=>{g.fillStyle='#e6dfcf';g.fillRect(0,14,150,6);for(let x=4;x<150;x+=16){g.fillStyle='#d8d0bf';g.fillRect(x,0,6,16)}}),x:CX-75,y:Y.stream+44,w:150,h:40,base:Y.stream+80});
+ // 영제교 네 귀퉁이 돌짐승(천록)
+ {const CR=cache(34,34,g=>{g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(17,31,13,3,0,0,7);g.fill();g.fillStyle='#bdb5a4';rr(g,4,22,26,9,2);g.fill();g.fillStyle='#cfc8b8';g.beginPath();g.ellipse(17,18,10,7,0,0,7);g.fill();g.beginPath();g.arc(24,11,6,0,7);g.fill();g.fillStyle='#a9a190';g.beginPath();g.arc(26,10,1,0,7);g.fill();g.strokeStyle='#a9a190';g.lineWidth=1;for(let i=0;i<4;i++){g.beginPath();g.arc(12+i*3,14,2.4,Math.PI,0);g.stroke()}g.fillStyle='#b8b0a0';g.fillRect(8,22,4,6);g.fillRect(20,22,4,6)});
+  [[CX-92,Y.stream-22],[CX+58,Y.stream-22],[CX-92,Y.stream+62],[CX+58,Y.stream+62]].forEach(([x,y])=>{S.props.push({cv:CR,x,y,w:34,h:34,base:y+32})})}
  // 근정전 회랑(행각) 사각
  const cL=330,cR=1070;
  S.props.push({cv:corridor2(CX-150-cL),x:cL,y:Y.geunjeongmun-70,w:CX-150-cL,h:70,base:Y.geunjeongmun-2},{cv:corridor2(cR-CX-150),x:CX+150,y:Y.geunjeongmun-70,w:cR-CX-150,h:70,base:Y.geunjeongmun-2});solid(S,cL,Y.geunjeongmun-44,CX-150-cL,40);solid(S,CX+150,Y.geunjeongmun-44,cR-CX-150,40);
