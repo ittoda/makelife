@@ -1614,7 +1614,7 @@ function bubble(p,x,y,lab){const t=TR(p.bub);const big=[...t].length<=2;g.font=(
 let T0=performance.now(),clock=0,fps=60,uiT=0;
 /* 기기마다 그림이 덜 준비돼도 멈추지 않게: 깨진 그림·빈 캔버스는 건너뛰어요 */
 (()=>{const P=CanvasRenderingContext2D.prototype,_di=P.drawImage;P.drawImage=function(im){try{if(!im)return;if(im instanceof HTMLImageElement&&(!im.complete||!im.naturalWidth))return;if(im instanceof HTMLCanvasElement&&(!im.width||!im.height))return;return _di.apply(this,arguments)}catch(e){FERR(e)}}})();
-let FERRN=0;function FERR(e){if(FERRN++)return;const m=String((e&&e.message)||e).slice(0,140);try{if(window.parent!==window)window.parent.postMessage({plz:1,t:'err',m:'draw: '+m},'*')}catch(x){}console.warn('plaza draw',m)}
+let FERRN=0;function FERR(e){if(FERRN++)return;const m=String((e&&e.message)||e).slice(0,140);try{const st=String(e&&e.stack||'').split('\n').slice(0,3).join(' ').replace(/https?:[^ )]+/g,'').slice(0,160);setTimeout(()=>{const el=document.createElement('div');el.id='ferr';el.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;background:#2b2340ee;color:#fff;font:600 11px/1.4 system-ui;padding:8px 10px;border-radius:12px;pointer-events:none';el.textContent='⚠️ 화면 오류(캡처해서 보내 주세요): '+m+' · '+st;document.body.appendChild(el);setTimeout(()=>el.remove(),20000)},800)}catch(x){}try{if(window.parent!==window)window.parent.postMessage({plz:1,t:'err',m:'draw: '+m},'*')}catch(x){}console.warn('plaza draw',m)}
 function frame(now){requestAnimationFrame(frame);try{frameBody(now)}catch(e){FERR(e)}}
 function frameBody(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fps*.95+(1/Math.max(dt,.001))*.05;
  const S=CUR();
@@ -1633,15 +1633,16 @@ function frameBody(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fp
  if(S.kind==='out'){g.fillStyle='#d6d0c4';g.fillRect(0,0,W,H);const [,hb]=w2s(0,262);if(hb>0){const bw=1500*SC,bh=300*SC,bx=w2s(500,0)[0]-bw/2;g.fillStyle='#8ec5f0';g.fillRect(0,0,W,Math.max(0,hb-bh));g.drawImage(BACKDROP,bx,hb-bh,bw,bh)}}else{if(!S.bgc)S.bgc=edgeCols(S);const [,ty]=w2s(0,0),[,by]=w2s(0,S.H);g.fillStyle=S.bgc[1];g.fillRect(0,Math.max(0,ty),W,H);if(ty>0)ceilBand(S,ty);
   const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.28)');S.vg=vg}
  const [x0,y0]=s2w(0,0);{const vw0=W/SC,vh0=H/SC,a0=Math.max(0,x0),b0=Math.max(0,y0),a1=Math.min(S.W,x0+vw0),b1=Math.min(S.H,y0+vh0);if(a1>a0&&b1>b0){const [d0,e0]=w2s(a0,b0),[d1,e1]=w2s(a1,b1);const q=S.gq,sw=Math.min(S.ground.width-a0*q,(a1-a0)*q),sh=Math.min(S.ground.height-b0*q,(b1-b0)*q);g.drawImage(S.ground,a0*q,b0*q,sw,sh,d0,e0,d1-d0,e1-e0)}}
- if(S.id==='plaza'){const [fx,fy]=w2s(YI.x,YI.y+58);if(fy>-50&&fy<H+50)for(let i=0;i<9;i++){const hx=fx+(i-4)*24*SC,hh=(14+8*Math.sin(clock*3+i))*SC;g.strokeStyle='#e8f7ffcc';g.lineWidth=2.2*SC;g.beginPath();g.moveTo(hx,fy);g.quadraticCurveTo(hx,fy-hh*1.6,hx+2*SC,fy-hh);g.stroke()}
+ try{if(S.id==='plaza'){const [fx,fy]=w2s(YI.x,YI.y+58);if(fy>-50&&fy<H+50)for(let i=0;i<9;i++){const hx=fx+(i-4)*24*SC,hh=(14+8*Math.sin(clock*3+i))*SC;g.strokeStyle='#e8f7ffcc';g.lineWidth=2.2*SC;g.beginPath();g.moveTo(hx,fy);g.quadraticCurveTo(hx,fy-hh*1.6,hx+2*SC,fy-hh);g.stroke()}
   const [bx,by]=w2s(bus.x,bus.y);if(by>-100&&by<H+100){g.font=Math.round(18*SC)+'px '+FONT;g.textAlign='center';g.fillText(['🎵','🎶','♪'][((clock*2)|0)%3],bx+Math.sin(clock*2)*10*SC,by-90*SC-((clock*20)%30)*SC)}}
- if(S.fxFloor)S.fxFloor(g,clock);
+ }catch(e){FERR(e)}
+ try{if(S.fxFloor)S.fxFloor(g,clock);}catch(e){FERR(e)}
  // 앉을 수 있는 자리 표시(실내)
  if(S.kind!=='out'&&S.kind!=='hall')S.seats.forEach(st=>{if(!st.by){const [sx,sy]=w2s(st.x,st.y);g.fillStyle='#7b5cff22';g.beginPath();g.ellipse(sx,sy-2*SC,12*SC,5*SC,0,0,7);g.fill()}});
  // 입구/계단 표시
  S.portals.forEach(o=>{const [sx,sy]=w2s(o.x,o.y);if(sx<-80||sx>W+80||sy<-80||sy>H+80)return;const a=.45+.35*Math.sin(clock*4);g.strokeStyle=`rgba(123,92,255,${a})`;g.lineWidth=3*SC;g.beginPath();g.ellipse(sx,sy,24*SC,8*SC,0,0,7);g.stroke();
   if(!o.noIcon&&(o.kind!=='door'||S.kind!=='out')){g.font='700 '+Math.round(16*SC)+'px '+FONT;g.textAlign='center';g.fillStyle='#7b5cff';g.fillText(o.kind==='up'?'⬆':o.kind==='down'?'⬇':'🚪',sx,sy-14*SC-3*Math.sin(clock*4)*SC)}});
- const L=[];const vw=W/SC,vh=H/SC;if(S.id==='plaza')lakeFx(L,clock);
+ const L=[];const vw=W/SC,vh=H/SC;try{if(S.id==='plaza')lakeFx(L,clock);}catch(e){FERR(e)}
  S.props.forEach(o=>{if(o.x>cam.x+vw/2+20||o.x+o.w<cam.x-vw/2-20||o.y>cam.y+vh*.44+40||o.y+o.h<cam.y-vh*.56-40)return;L.push({y:o.base,f:()=>{const [sx,sy]=w2s(o.x,o.y);g.drawImage(o.cv,sx,sy,o.w*SC,o.h*SC)}})});
  const vis=[];
  (S.staff||[]).forEach(st=>{const [sx,sy]=w2s(st.x,st.y);if(sx<-80||sx>W+80||sy<-40||sy>H+120)return;L.push({y:st.y,f:()=>{const im=STAFFIMG[st.key];const w=64*SC,h=72*SC,bob=Math.sin(clock*1.6+st.ph)*.8*SC;if(st.free){g.fillStyle='#00000026';g.beginPath();g.ellipse(sx,sy,16*SC,5*SC,0,0,7);g.fill()}if(im&&im.complete)g.drawImage(im,sx-w/2,sy-h*.922+bob,w,h)}});if(st.bubT>0)st.bubT-=1/60;vis.push([st,sx,sy])});
