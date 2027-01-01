@@ -577,10 +577,10 @@ const FACADE={
 
 /* ───────── 광화문 (실제 모습에 가깝게) · 멀리 보이는 북악산 · 경복궁 ───────── */
 const DC={roof:'#4a4a4f',roofL:'#5e5e64',tile:'#3b3b40',green:'#2f7a6c',teal:'#3f9a8c',blue:'#2e5d8a',red:'#8e3b2e',redL:'#a8503f',stone:'#cfc8b8',stoneD:'#b5ad9c',white:'#efe9dc'};
-function hanokRoof(g,cx,y,w,h,ov,lift){ // 처마가 살짝 올라간 팔작지붕
+function hanokRoof(g,cx,y,w,h,ov,lift,nr){ // 처마가 살짝 올라간 팔작지붕
  const L=cx-w/2-ov,R=cx+w/2+ov;g.fillStyle=DC.roof;g.beginPath();g.moveTo(L-4,y+h-lift);g.quadraticCurveTo(L+ov*1.2,y+h+2,cx-w/2+10,y+h*.35);g.lineTo(cx-w*.3,y);g.lineTo(cx+w*.3,y);g.lineTo(cx+w/2-10,y+h*.35);g.quadraticCurveTo(R-ov*1.2,y+h+2,R+4,y+h-lift);g.quadraticCurveTo(cx,y+h+6,L-4,y+h-lift);g.fill();
  g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=1;for(let x=L+8;x<R-8;x+=5){g.beginPath();g.moveTo(x,y+h*.38);g.lineTo(x+(x-cx)*.04,y+h);g.stroke()}
- g.fillStyle=DC.roofL;g.fillRect(cx-w*.3,y-3,w*.6,5);g.fillStyle=DC.tile;g.beginPath();g.moveTo(cx-w*.3-6,y-1);g.quadraticCurveTo(cx-w*.3-2,y-8,cx-w*.3+4,y-4);g.fill();g.beginPath();g.moveTo(cx+w*.3+6,y-1);g.quadraticCurveTo(cx+w*.3+2,y-8,cx+w*.3-4,y-4);g.fill();
+ if(!nr){g.fillStyle=DC.roofL;g.fillRect(cx-w*.3,y-3,w*.6,5);g.fillStyle=DC.tile;g.beginPath();g.moveTo(cx-w*.3-6,y-1);g.quadraticCurveTo(cx-w*.3-2,y-8,cx-w*.3+4,y-4);g.fill();g.beginPath();g.moveTo(cx+w*.3+6,y-1);g.quadraticCurveTo(cx+w*.3+2,y-8,cx+w*.3-4,y-4);g.fill()}
  g.fillStyle='#e9e3d6';g.beginPath();g.moveTo(L-4,y+h-lift);g.quadraticCurveTo(cx,y+h+6,R+4,y+h-lift);g.quadraticCurveTo(cx,y+h+3.5,L-4,y+h-lift);g.fill()}
 function dancheong(g,x,y,w,h){g.fillStyle=DC.green;g.fillRect(x,y,w,h);g.fillStyle=DC.teal;g.fillRect(x,y+h*.2,w,h*.25);for(let i=x+4;i<x+w-4;i+=14){g.fillStyle='#e9dfc6';g.beginPath();g.arc(i+5,y+h*.55,2.4,0,7);g.fill();g.fillStyle=DC.red;g.beginPath();g.arc(i+5,y+h*.55,1.2,0,7);g.fill()}g.fillStyle=DC.blue;g.fillRect(x,y+h-2,w,2)}
 function pavilion(g,cx,y,w,h,pillars,lattice){g.fillStyle='#d9cdb5';g.fillRect(cx-w/2,y,w,h);if(lattice){for(let i=0;i<pillars-1;i++){const x0=cx-w/2+i*w/(pillars-1);g.fillStyle='#e9dfc6';g.fillRect(x0+4,y+4,w/(pillars-1)-8,h-8);g.strokeStyle='rgba(120,90,60,.35)';g.lineWidth=.7;for(let k=1;k<5;k++){g.beginPath();g.moveTo(x0+4+k*(w/(pillars-1)-8)/5,y+4);g.lineTo(x0+4+k*(w/(pillars-1)-8)/5,y+h-4);g.stroke()}for(let k=1;k<4;k++){g.beginPath();g.moveTo(x0+4,y+4+k*(h-8)/4);g.lineTo(x0+w/(pillars-1)-4,y+4+k*(h-8)/4);g.stroke()}}}
@@ -961,59 +961,107 @@ function staff(S,key,x,y,name,opt){const st=Object.assign({key,x,y,name,bub:null
  s('cafe','barista',200,146,'☕ 바리스타');s('cafe2','barista2',200,146,'☕ 바리스타');s('rest','chef',430,146,'🍳 셰프');s('chick','chef2',430,146,'🍗 사장님');
  s('bakery','baker',480,208,'🥐 제빵사');s('cvs','clerk',485,178,'🏪 점원');s('flower','florist',520,320,'💐 플로리스트');s('book','bookseller',95,452,'📚 책방지기');
  s('optical','optician',455,262,'👓 안경사');s('boutique','boutique',90,492,'👗 점원',{free:1});s('shoes','shoes',540,330,'👟 점원',{free:1});s('toys','toys',560,250,'🧸 점원',{free:1});
- s('d1','barista',775,572,'☕ 바리스타');s('palace','guard',450,858,'🛡️ 수문장',{free:1});s('palace','guard2',550,858,'🛡️ 수문장',{free:1});s('palace','hanbokst',145,652,'👘 한복 대여');
+ s('d1','barista',775,572,'☕ 바리스타');s('palace','guard',630,2380,'🛡️ 수문장',{free:1});s('palace','guard2',770,2380,'🛡️ 수문장',{free:1});
  const B=SCN.b1;if(B){['fc1','fc2','fc3','fc4'].forEach((k,i)=>staff(B,k,30+i*165+75,176,['🍜','🍔','🍢','🍧'][i]+' 직원'));B.staffPick=x=>B.staff[B.menu.findIndex(m=>m[1]===x[1])]||B.staff[0]}
  ['shoes','toys','boutique'].forEach(id=>{const S=SCN[id];if(S&&S.staff)S.staff.forEach(st=>solid(S,st.x-10,st.y-6,20,10))})})();
+const HANBOK_ST=staff(P,'hanbokst',135,412,'👘 한복 대여');prop(P,boothCv(150,'#8e3b2e','한복 대여','👘'),60,380,150,96,476);solid(P,60,420,150,52);act(P,{x:135,y:500,r:60,label:'👘 한복 빌려 입기',fn:()=>rentHanbok()});
 const CARTST=[staff(P,'vendor',726,2546,'🍢 사장님',{free:1}),staff(P,'vendor2',396,2546,'🐟 사장님',{free:1})];solid(P,716,2540,20,10);solid(P,386,2540,20,10);
-/* 경복궁 근정전 마당 */
-(()=>{const S=scene('palace',{name:'경복궁 근정전',ic:'🏯',kind:'palace',W:1000,H:900,wallH:330,title:'🏯 경복궁 · 근정전',meet:true,cap:10,moods:['📸','😍','🏯','✨','👘']});
- groundOf(S,1.25,g=>{const gr=g.createLinearGradient(0,0,0,200);gr.addColorStop(0,'#8ec5f0');gr.addColorStop(1,'#dcefff');g.fillStyle=gr;g.fillRect(0,0,S.W,220);
-  g.fillStyle='#9bb8a2';g.beginPath();g.moveTo(0,170);g.bezierCurveTo(250,90,420,40,560,50);g.bezierCurveTo(700,60,850,110,1000,130);g.lineTo(1000,240);g.lineTo(0,240);g.fill();
-  g.fillStyle='#86a68f';for(let i=0;i<30;i++){g.beginPath();g.arc(i*36,150+Math.sin(i)*14+Math.abs(i-14)*3,15,0,7);g.fill()}
-  // 박석 마당
-  g.fillStyle='#cfc7b6';g.fillRect(0,230,S.W,S.H-230);for(let y=236;y<S.H;y+=22)for(let x=((y/22)%2)*16;x<S.W;x+=32){const s=((x*7+y*13)%9);g.fillStyle=s<3?'#c6bead':s<6?'#d3cbba':'#bcb4a2';rr(g,x+1,y+1,30-(s%3)*2,20-(s%2)*2,4);g.fill()}
-  // 어도(가운데 세 길)
-  g.fillStyle='#ddd6c6';g.fillRect(440,560,120,S.H-560);g.fillStyle='#e7e1d3';g.fillRect(470,560,60,S.H-560);g.strokeStyle='rgba(0,0,0,.12)';g.strokeRect(440,560,120,S.H-560);
-  // 월대 2단
-  g.fillStyle='rgba(0,0,0,.15)';g.fillRect(212,476,584,96);
-  g.fillStyle=gradV(g,470,570,'#e2dbcb','#c4bca9');g.fillRect(200,470,600,94);g.fillStyle=gradV(g,400,476,'#e8e2d4','#cfc7b5');g.fillRect(250,404,500,70);
-  [[200,466,600],[250,400,500]].forEach(([x,y,w])=>{g.fillStyle='#efe9dd';g.fillRect(x,y,w,6);for(let i=x+6;i<x+w;i+=18){g.fillStyle='#ddd5c4';g.fillRect(i,y-8,4,8)}g.fillStyle='#e6dfcf';g.fillRect(x,y-10,w,3)});
-  // 계단과 답도
-  [[470,564,60,92],[470,474,60,70]].forEach(([x,y,w,h])=>{for(let i=0;i<6;i++){g.fillStyle=i%2?'#d6cfbf':'#e2dccd';g.fillRect(x-20,y-h+i*(h/6),w+40,h/6)}g.fillStyle='#cfc6b2';g.fillRect(x+14,y-h,w-28,h);g.strokeStyle='rgba(120,100,70,.4)';g.beginPath();g.ellipse(x+w/2,y-h/2,10,14,0,0,7);g.stroke()});
-  // 품계석
-  for(let i=0;i<9;i++){const y=600+i*32;[[390,'정'],[610,'정']].forEach(([x])=>{g.fillStyle='rgba(0,0,0,.15)';g.fillRect(x-6,y+10,14,4);g.fillStyle='#bdb5a4';rr(g,x-6,y-8,12,20,2);g.fill()});txt(g,(i+1)+'품',378,y+4,7,'rgba(70,60,45,.7)',700);txt(g,(i+1)+'품',622,y+4,7,'rgba(70,60,45,.7)',700)}
-  // 회랑 바닥
-  g.fillStyle='#c9bfa8';g.fillRect(0,230,56,S.H);g.fillRect(S.W-56,230,56,S.H);
-  // 근정문 자리
-  g.fillStyle='#bfb6a3';g.fillRect(420,S.H-34,160,34);txt(g,'근정문',500,S.H-14,12,'#5a4e3c',800)});
- solid(S,0,0,S.W,240);solid(S,0,0,56,S.H);solid(S,S.W-56,0,56,S.H);solid(S,0,S.H-8,420,8);solid(S,580,S.H-8,420,8);
- solid(S,200,404,600,160);
+/* 경복궁 (실제 배치: 흥례문 → 영제교 → 근정문 → 근정전 → 사정전 → 강녕전, 서쪽 경회루, 북쪽 향원정) */
+function gateHall(w,h,name,opt){opt=opt||{};return cache(w,h,g=>{const cx=w/2;const by=h;
+ g.fillStyle='rgba(0,0,0,.14)';g.fillRect(8,by-8,w-16,8);g.fillStyle=gradV(g,by-22,by,'#dcd5c5','#c4bca9');g.fillRect(10,by-22,w-20,22);
+ const pw=w-60,ph=opt.ph||46;pavilion(g,cx,by-22-ph,pw,ph,opt.pil||7,1);
+ if(opt.open){g.fillStyle='#3a3029';g.fillRect(cx-opt.open/2,by-22-ph+8,opt.open,ph-8)}
+ dancheong(g,cx-pw/2-8,by-22-ph-10,pw+16,10);
+ if(opt.two){pavilion(g,cx,by-22-ph-10-30-22,pw*.66,22,opt.pil||5,1);hanokRoof(g,cx,by-22-ph-10-30,pw,30,22,6);dancheong(g,cx-pw*.33-6,by-22-ph-10-30-22-8,pw*.66+12,8);hanokRoof(g,cx,by-22-ph-10-30-22-8-30,pw*.66,30,18,5)}
+ else hanokRoof(g,cx,by-22-ph-10-(opt.rh||36),pw,opt.rh||36,26,7,opt.noRidge);
+ if(name){g.fillStyle='#15120f';rr(g,cx-26,by-22-ph-4+ (opt.two?-64:0),52,15,2);g.fill();g.strokeStyle='#c7a44a';g.lineWidth=1;rr(g,cx-24,by-22-ph-2+(opt.two?-64:0),48,11,1);g.stroke();g.save();g.font='700 9px '+FONT_SERIF;g.fillStyle='#e9d29a';g.textAlign='center';g.fillText(name,cx,by-22-ph+7+(opt.two?-64:0));g.restore()}})}
+function corridor2(w){return cache(w,70,g=>{g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,62,w,8);g.fillStyle='#d6cdb6';g.fillRect(0,26,w,38);for(let x=6;x<w;x+=34){g.fillStyle=DC.red;g.fillRect(x,26,5,36)}g.fillStyle=DC.green;g.fillRect(0,22,w,5);g.fillStyle=DC.roof;g.beginPath();g.moveTo(-4,24);g.lineTo(w+4,24);g.lineTo(w,6);g.lineTo(0,6);g.fill();g.fillStyle=DC.roofL;g.fillRect(0,4,w,4);g.strokeStyle='rgba(255,255,255,.07)';for(let x=0;x<w;x+=5){g.beginPath();g.moveTo(x,8);g.lineTo(x,24);g.stroke()}})}
+function wallV(h){return cache(34,h,g=>{g.fillStyle='#d6cdb6';g.fillRect(6,0,22,h);for(let y=10;y<h;y+=36){g.fillStyle=DC.red;g.fillRect(8,y,18,4)}g.fillStyle=DC.roof;g.fillRect(0,0,34,8);g.fillStyle=DC.roof;g.fillRect(2,0,30,h*0+6)})}
+(()=>{const W=1400,H=2700;const S=scene('palace',{name:'경복궁',ic:'🏯',kind:'palace',W,H,wallH:240,title:'🏯 경복궁',meet:true,cap:12,moods:['📸','😍','🏯','✨','👘']});
+ const CX=700;const Y={hung:2340,stream:2110,geunjeongmun:1900,court0:1180,hall:1450,sajeong:1070,gangnyeong:820,pond:[60,560,600,1120],hyang:[820,240,1230,600]};
+ groundOf(S,1,g=>{const gr=g.createLinearGradient(0,0,0,240);gr.addColorStop(0,'#8ec5f0');gr.addColorStop(1,'#dcefff');g.fillStyle=gr;g.fillRect(0,0,W,260);
+  g.fillStyle='#9bb8a2';g.beginPath();g.moveTo(0,190);g.bezierCurveTo(300,100,520,30,760,30);g.bezierCurveTo(960,30,1150,110,1400,150);g.lineTo(1400,260);g.lineTo(0,260);g.fill();g.fillStyle='#86a68f';for(let i=0;i<40;i++){g.beginPath();g.arc(i*36,170+Math.sin(i)*14+Math.abs(i-20)*2.4,15,0,7);g.fill()}
+  // 마당 흙·박석
+  g.fillStyle='#d8cdb4';g.fillRect(0,240,W,H-240);
+  const bak=(x0,y0,x1,y1)=>{for(let y=y0;y<y1;y+=22)for(let x=x0+((y/22)%2)*16;x<x1;x+=32){const s=((x*7+y*13)%9);g.fillStyle=s<3?'#c6bead':s<6?'#d3cbba':'#bcb4a2';rr(g,x+1,y+1,30-(s%3)*2,20-(s%2)*2,4);g.fill()}};
+  bak(330,Y.court0,1070,Y.geunjeongmun-40);
+  // 어도
+  [[Y.hung+10,H],[Y.stream+60,Y.hung-40],[Y.geunjeongmun+10,Y.stream],[Y.hall+160,Y.geunjeongmun-40],[Y.sajeong+10,Y.court0-40],[Y.gangnyeong+10,Y.sajeong-130]].forEach(([a,b])=>{g.fillStyle='#e3dccd';g.fillRect(CX-50,a,100,b-a);g.fillStyle='#ece6d9';g.fillRect(CX-22,a,44,b-a)});
+  // 금천과 영제교
+  g.fillStyle='#b8ae98';g.fillRect(0,Y.stream-10,W,80);g.fillStyle='#5f8e96';g.fillRect(0,Y.stream,W,60);g.fillStyle='rgba(255,255,255,.18)';for(let x=0;x<W;x+=60)g.fillRect(x,Y.stream+20+(x%120?8:0),30,3);
+  g.fillStyle=gradV(g,Y.stream-14,Y.stream+74,'#ece6d9','#cfc7b5');g.fillRect(CX-70,Y.stream-14,140,88);g.strokeStyle='rgba(0,0,0,.12)';g.strokeRect(CX-70,Y.stream-14,140,88);
+  txt(g,'영제교',CX,Y.stream+38,11,'rgba(90,80,60,.7)',800);
+  // 근정전 월대와 품계석
+  g.fillStyle='rgba(0,0,0,.15)';g.fillRect(CX-288,Y.hall+6,584,96);g.fillStyle=gradV(g,Y.hall,Y.hall+96,'#e2dbcb','#c4bca9');g.fillRect(CX-300,Y.hall,600,96);g.fillStyle=gradV(g,Y.hall-66,Y.hall+4,'#e8e2d4','#cfc7b5');g.fillRect(CX-250,Y.hall-66,500,70);
+  [[CX-300,Y.hall-4,600],[CX-250,Y.hall-70,500]].forEach(([x,y,w])=>{g.fillStyle='#efe9dd';g.fillRect(x,y,w,6);for(let i=x+6;i<x+w;i+=18){g.fillStyle='#ddd5c4';g.fillRect(i,y-8,4,8)}g.fillStyle='#e6dfcf';g.fillRect(x,y-10,w,3)});
+  [[Y.hall+96,92],[Y.hall+4,70]].forEach(([y,h])=>{for(let i=0;i<6;i++){g.fillStyle=i%2?'#d6cfbf':'#e2dccd';g.fillRect(CX-50,y-h+i*h/6,100,h/6)}g.fillStyle='#cfc6b2';g.fillRect(CX-16,y-h,32,h)});
+  for(let i=0;i<10;i++){const y=Y.hall+140+i*30;[CX-110,CX+110].forEach(x=>{g.fillStyle='rgba(0,0,0,.15)';g.fillRect(x-6,y+10,14,4);g.fillStyle='#bdb5a4';rr(g,x-6,y-8,12,20,2);g.fill()});txt(g,['정1품','종1품','정2품','종2품','정3품','종3품','정4품','종4품','정5품','종5품'][i],CX-132,y+4,7,'rgba(70,60,45,.7)',700)}
+  // 경회루 연못
+  const [px0,py0,px1,py1]=Y.pond;g.fillStyle='#b8ae98';g.fillRect(px0-10,py0-10,px1-px0+20,py1-py0+20);const wg=g.createLinearGradient(0,py0,0,py1);wg.addColorStop(0,'#5d8f9b');wg.addColorStop(1,'#3f7684');g.fillStyle=wg;g.fillRect(px0,py0,px1-px0,py1-py0);
+  g.fillStyle='rgba(255,255,255,.14)';for(let i=0;i<12;i++)g.fillRect(px0+20+(i*53)%460,py0+30+(i*71)%480,40,3);
+  g.fillStyle='#c9c1ae';g.fillRect(px0+130,py0+150,240,260);g.fillStyle='#6e9f5a';[[px0+50,py0+60],[px0+420,py0+80],[px0+60,py1-80]].forEach(([x,y])=>{g.beginPath();g.ellipse(x,y,34,20,0,0,7);g.fill()});
+  g.fillStyle='#d6cfbf';g.fillRect(px0+370,py0+250,px1-px0-370+12,44);txt(g,'경회루',px0+250,py1+26,12,'rgba(90,80,60,.75)',800);
+  // 향원정 연못
+  const [hx0,hy0,hx1,hy1]=Y.hyang,hc=[(hx0+hx1)/2,(hy0+hy1)/2];g.fillStyle='#b8ae98';g.beginPath();g.ellipse(hc[0],hc[1],(hx1-hx0)/2+10,(hy1-hy0)/2+10,0,0,7);g.fill();g.fillStyle='#4f8592';g.beginPath();g.ellipse(hc[0],hc[1],(hx1-hx0)/2,(hy1-hy0)/2,0,0,7);g.fill();
+  g.fillStyle='#6e9f5a';g.beginPath();g.ellipse(hc[0],hc[1],62,40,0,0,7);g.fill();g.fillStyle='#8a6a4a';g.fillRect(hc[0]-10,hc[1]+36,20,hy1-hc[1]-26);for(let y=hc[1]+40;y<hy1+8;y+=8){g.fillStyle='#6e5238';g.fillRect(hc[0]-10,y,20,2)}
+  txt(g,'향원정',hc[0],hy1+30,12,'rgba(90,80,60,.75)',800);
+  // 출구
+  g.fillStyle='#bfb6a3';g.fillRect(CX-80,H-34,160,34);txt(g,'광화문 (광장으로)',CX,H-14,11,'#5a4e3c',800)});
+ // 바깥 담
+ solid(S,0,0,W,250);solid(S,0,0,40,H);solid(S,W-40,0,40,H);solid(S,0,H-8,CX-80,8);solid(S,CX+80,H-8,W,8);
+ S.props.push({cv:wallV(H-250),x:6,y:250,w:34,h:H-250,base:255},{cv:wallV(H-250),x:W-40,y:250,w:34,h:H-250,base:255});
+ // 흥례문 + 좌우 행각
+ const gate=(y,name,opt)=>{const gw=opt&&opt.w||300;S.props.push({cv:gateHall(gw,170,name,Object.assign({open:60},opt)),x:CX-gw/2,y:y-170,w:gw,h:170,base:y});solid(S,CX-gw/2,y-50,gw/2-34,46);solid(S,CX+34,y-50,gw/2-34,46);
+  const cw=CX-gw/2-40;if(!opt||!opt.noWing){S.props.push({cv:corridor2(cw),x:40,y:y-70,w:cw,h:70,base:y-2},{cv:corridor2(cw),x:CX+gw/2,y:y-70,w:cw,h:70,base:y-2});solid(S,40,y-44,cw,40);solid(S,CX+gw/2,y-44,cw,40)}};
+ gate(Y.hung,'興禮門',{w:320});gate(Y.geunjeongmun,'勤政門',{w:300,noWing:1});
+ // 금천 (영제교만 건널 수 있음)
+ solid(S,40,Y.stream-10,CX-70-40,80);solid(S,CX+70,Y.stream-10,W-40-CX-70,80);
+ S.props.push({cv:cache(150,40,g=>{g.fillStyle='#e6dfcf';g.fillRect(0,14,150,6);for(let x=4;x<150;x+=16){g.fillStyle='#d8d0bf';g.fillRect(x,0,6,16)}[[6,'l'],[144,'r']].forEach(([x])=>{g.fillStyle='#c9c1ae';g.beginPath();g.ellipse(x,8,7,9,0,0,7);g.fill()})}),x:CX-75,y:Y.stream-34,w:150,h:40,base:Y.stream-8},{cv:cache(150,40,g=>{g.fillStyle='#e6dfcf';g.fillRect(0,14,150,6);for(let x=4;x<150;x+=16){g.fillStyle='#d8d0bf';g.fillRect(x,0,6,16)}}),x:CX-75,y:Y.stream+44,w:150,h:40,base:Y.stream+80});
+ // 근정전 회랑(행각) 사각
+ const cL=330,cR=1070;S.props.push({cv:corridor2(cR-cL),x:cL,y:Y.court0-70,w:cR-cL,h:70,base:Y.court0-2});solid(S,cL,Y.court0-44,CX-40-cL,40);solid(S,CX+40,Y.court0-44,cR-CX-40,40);
+ S.props.push({cv:corridor2(CX-150-cL),x:cL,y:Y.geunjeongmun-70,w:CX-150-cL,h:70,base:Y.geunjeongmun-2},{cv:corridor2(cR-CX-150),x:CX+150,y:Y.geunjeongmun-70,w:cR-CX-150,h:70,base:Y.geunjeongmun-2});solid(S,cL,Y.geunjeongmun-44,CX-150-cL,40);solid(S,CX+150,Y.geunjeongmun-44,cR-CX-150,40);
+ [[cL-34],[cR]].forEach(([x])=>{S.props.push({cv:wallV(Y.geunjeongmun-Y.court0),x,y:Y.court0,w:34,h:Y.geunjeongmun-Y.court0,base:Y.court0+4});solid(S,x,Y.court0,34,Y.geunjeongmun-Y.court0-120);solid(S,x,Y.geunjeongmun-60,34,60)});
  // 근정전
- S.props.push({cv:cache(560,260,g=>{const cx=280;g.fillStyle='rgba(0,0,0,.12)';g.fillRect(40,250,480,10);
-  pavilion(g,cx,170,440,80,11,1);dancheong(g,cx-232,160,464,12);hanokRoof(g,cx,108,440,56,44,10);
-  pavilion(g,cx,72,300,40,9,1);dancheong(g,cx-160,64,320,10);hanokRoof(g,cx,14,300,52,36,8);
-  g.fillStyle='#15120f';rr(g,cx-30,78,60,20,2);g.fill();g.strokeStyle='#c7a44a';g.lineWidth=1.2;rr(g,cx-28,80,56,16,1);g.stroke();g.save();g.font='700 12px '+FONT_SERIF;g.fillStyle='#e9d29a';g.textAlign='center';g.fillText('勤政殿',cx,92.5);g.restore()}),x:220,y:150,w:560,h:260,base:404});
- // 드므
- [[230,460],[770,460]].forEach(([x,y])=>S.props.push({cv:cache(40,36,g=>{g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(20,33,16,3,0,0,7);g.fill();g.fillStyle=gradH(g,4,36,[[0,'#3a3024'],[.5,'#6b5a42'],[1,'#3a3024']]);g.beginPath();g.moveTo(4,10);g.lineTo(36,10);g.quadraticCurveTo(34,32,20,32);g.quadraticCurveTo(6,32,4,10);g.fill();g.fillStyle='#2a2218';g.beginPath();g.ellipse(20,10,16,4,0,0,7);g.fill()}),x:x-20,y:y-34,w:40,h:36,base:y+2}));
- // 회랑(양옆 기둥과 지붕)
- [[0,56],[S.W-56,S.W]].forEach(([a,b])=>S.props.push({cv:cache(56,680,g=>{for(let y=20;y<680;y+=70){g.fillStyle=DC.red;g.fillRect(a?6:44,y,6,60)}g.fillStyle=DC.roof;g.fillRect(0,0,56,14);g.fillStyle=DC.green;g.fillRect(0,14,56,5)}),x:a,y:230,w:56,h:680,base:240}));
- // 한복 대여소
- S.props.push({cv:boothCv(150,'#8e3b2e','한복 대여','👘'),x:70,y:620,w:150,h:96,base:716});solid(S,70,660,150,52);
- act(S,{x:145,y:740,r:60,label:'👘 한복 빌려 입기',fn:()=>rentHanbok()});
- act(S,{x:500,y:600,r:70,label:'📸 근정전 앞에서 사진',fn:()=>photo('경복궁 근정전','🏯','linear-gradient(#9fd0f3,#efe4cf)')});
- act(S,{x:500,y:660,r:60,label:'🏯 근정전 이야기 듣기',fn:()=>{const st=S.staff&&S.staff[2];staffSay(st||S.staff[0],'근정전은 왕이 큰 행사를 열던 곳이에요 👑',3.2);toast('🏯 근정전(국보) · 조선의 왕이 즉위식과 큰 나라 행사를 치르던 경복궁의 가장 큰 전각이에요')}});
+ S.props.push({cv:cache(560,260,g=>{const cx=280;g.fillStyle='rgba(0,0,0,.12)';g.fillRect(40,250,480,10);pavilion(g,cx,170,440,80,11,1);dancheong(g,cx-232,160,464,12);hanokRoof(g,cx,108,440,56,44,10);pavilion(g,cx,72,300,40,9,1);dancheong(g,cx-160,64,320,10);hanokRoof(g,cx,14,300,52,36,8);
+  g.fillStyle='#15120f';rr(g,cx-30,78,60,20,2);g.fill();g.strokeStyle='#c7a44a';g.lineWidth=1.2;rr(g,cx-28,80,56,16,1);g.stroke();g.save();g.font='700 12px '+FONT_SERIF;g.fillStyle='#e9d29a';g.textAlign='center';g.fillText('勤政殿',cx,92.5);g.restore()}),x:CX-280,y:Y.hall-66-250,w:560,h:260,base:Y.hall-60});
+ solid(S,CX-300,Y.hall-70,600,166);
+ [[CX-270,Y.hall-10],[CX+270,Y.hall-10]].forEach(([x,y])=>S.props.push({cv:cache(40,36,g=>{g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(20,33,16,3,0,0,7);g.fill();g.fillStyle=gradH(g,4,36,[[0,'#3a3024'],[.5,'#6b5a42'],[1,'#3a3024']]);g.beginPath();g.moveTo(4,10);g.lineTo(36,10);g.quadraticCurveTo(34,32,20,32);g.quadraticCurveTo(6,32,4,10);g.fill();g.fillStyle='#2a2218';g.beginPath();g.ellipse(20,10,16,4,0,0,7);g.fill()}),x:x-20,y:y-34,w:40,h:36,base:y+2}));
+ // 사정전 · 강녕전(지붕 용마루 없음)
+ S.props.push({cv:gateHall(320,170,'思政殿',{ph:52,pil:7}),x:CX-160,y:Y.sajeong-170,w:320,h:170,base:Y.sajeong});solid(S,CX-150,Y.sajeong-50,300,46);
+ S.props.push({cv:gateHall(380,170,'康寧殿',{ph:50,pil:9,noRidge:1}),x:CX-190,y:Y.gangnyeong-170,w:380,h:170,base:Y.gangnyeong});solid(S,CX-180,Y.gangnyeong-50,360,46);
+ // 경회루 (돌기둥 위 2층 누각)
+ const [px0,py0,px1,py1]=Y.pond;solid(S,px0-10,py0-10,px1-px0+20,py1-py0+20);
+ S.props.push({cv:cache(300,300,g=>{const cx=150;g.fillStyle='rgba(0,0,0,.15)';g.fillRect(20,288,260,12);g.fillStyle='#c9c1ae';g.fillRect(14,272,272,18);
+  for(let r=0;r<2;r++)for(let i=0;i<8;i++){g.fillStyle=r?'#d9d2c2':'#cfc7b5';g.fillRect(24+i*34,150+r*8,10,122-r*8)}
+  g.fillStyle='#8a5a3a';g.fillRect(14,146,272,10);pavilion(g,cx,98,240,48,9,1);dancheong(g,cx-128,88,256,10);hanokRoof(g,cx,30,250,58,40,10);
+  g.fillStyle='#15120f';rr(g,cx-26,100,52,14,2);g.fill();g.save();g.font='700 9px '+FONT_SERIF;g.fillStyle='#e9d29a';g.textAlign='center';g.fillText('慶會樓',cx,110.5);g.restore()}),x:px0+100,y:py0+140,w:300,h:300,base:py0+440});
+ // 향원정 (육각 2층 정자)
+ const [hx0,hy0,hx1,hy1]=Y.hyang,hc=[(hx0+hx1)/2,(hy0+hy1)/2];S.se=[[hc[0],hc[1],(hx1-hx0)/2+10,(hy1-hy0)/2+10,2]];
+ S.props.push({cv:cache(110,130,g=>{const cx=55;g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(cx,126,40,6,0,0,7);g.fill();g.fillStyle='#cfc7b5';g.fillRect(18,112,74,12);
+  for(let i=0;i<4;i++){g.fillStyle=DC.red;g.fillRect(24+i*20,78,5,36)}g.fillStyle='#8a5a3a';g.fillRect(16,74,78,6);for(let i=0;i<3;i++){g.fillStyle=DC.red;g.fillRect(32+i*20,48,4,26)}dancheong(g,20,44,70,6);
+  g.fillStyle=DC.roof;g.beginPath();g.moveTo(8,48);g.quadraticCurveTo(cx,30,102,48);g.lineTo(cx,10);g.closePath();g.fill();g.beginPath();g.moveTo(14,78);g.quadraticCurveTo(cx,62,96,78);g.lineTo(84,60);g.lineTo(26,60);g.closePath();g.fill();g.fillStyle='#c7a44a';g.beginPath();g.arc(cx,8,3,0,7);g.fill()}),x:hc[0]-55,y:hc[1]-100,w:110,h:130,base:hc[1]+28});
+ // 나무들
+ [[120,300],[230,340],[1300,320],[1290,700],[1300,1400],[160,1300],[150,1700],[1250,1700],[1260,2000],[150,2300],[1250,2300]].forEach(([x,y])=>{S.props.push({cv:TREE,x:x-35,y:y-92,w:70,h:96,base:y});solid(S,x-9,y-6,18,10)});
+ // 체험
+ act(S,{x:CX,y:Y.hall+150,r:70,label:'📸 근정전 앞에서 사진',fn:()=>photo('경복궁 근정전','🏯','linear-gradient(#9fd0f3,#efe4cf)')});
+ act(S,{x:CX,y:Y.hall+220,r:50,label:'🏯 근정전 이야기',fn:()=>toast('🏯 근정전(국보) · 조선의 왕이 즉위식과 큰 나라 행사를 치르던 경복궁의 가장 큰 전각이에요')});
+ act(S,{x:px1+40,y:(py0+py1)/2+20,r:70,label:'📸 경회루 앞에서 사진',fn:()=>photo('경복궁 경회루','🏞️','linear-gradient(#a9dcef,#dfeee6)')});
+ act(S,{x:hc[0],y:hy1+50,r:60,label:'📸 향원정에서 사진',fn:()=>photo('경복궁 향원정','🌸','linear-gradient(#cfe9f7,#f7e6ef)')});
+ act(S,{x:CX,y:Y.stream+100,r:50,label:'🌉 영제교 이야기',fn:()=>toast('🌉 영제교 · 금천 위 돌다리예요. 다리 옆 돌짐승(천록)이 나쁜 기운을 막는대요')});
+ act(S,{x:CX,y:Y.gangnyeong+40,r:50,label:'🏠 강녕전 이야기',fn:()=>toast('🏠 강녕전 · 왕이 잠자던 곳이라 지붕 한가운데 용마루가 없어요')});
  // 회랑 마루에 앉기
- for(let y=300;y<860;y+=70){seat(S,70,y,18);seat(S,S.W-70,y,18)}
- portal(S,{x:500,y:S.H-30,to:'plaza',tx:500,ty:380,label:'🚪 광화문 광장으로',kind:'exit',r:32});S.spawn=[500,S.H-70]})();
-function rentHanbok(){const st=SCN.palace.staff&&SCN.palace.staff.find(s=>s.key==='hanbokst');
- if(W8.rent){sheet(`<h2>👘 한복 대여<button class="x" data-close>✕</button></h2><div class="sub">지금 한복을 빌려 입고 있어요. 경복궁을 나가면 자동으로 돌려드려요.</div><button class="btn gh" style="width:100%" id="rtn">지금 돌려주기</button>`);$('rtn').onclick=()=>{closeSheet();W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;staffSay(st,'잘 입으셨어요! 감사합니다 😊');showTry()};return}
+ for(let y=Y.court0+60;y<Y.geunjeongmun-160;y+=70){seat(S,cL+20,y,18);seat(S,cR-20,y,18)}
+ portal(S,{x:CX,y:H-30,to:'plaza',tx:500,ty:390,label:'🚪 광화문 광장으로',kind:'exit',r:32});S.spawn=[CX,H-80];S.Y=Y})();
+function rentHanbok(){const st=HANBOK_ST;
+ if(W8.rent){sheet(`<h2>👘 한복 대여<button class="x" data-close>✕</button></h2><div class="sub">지금 한복을 빌려 입고 있어요. 광장·경복궁 밖으로 나가면 자동으로 돌려드려요.</div><button class="btn gh" style="width:100%" id="rtn">지금 돌려주기</button>`);$('rtn').onclick=()=>{closeSheet();W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;staffSay(st,'잘 입으셨어요! 감사합니다 😊');showTry()};return}
  const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);
- sheet(`<h2>👘 한복 대여<button class="x" data-close>✕</button></h2><div class="sub">경복궁 안에서 한복을 빌려 입어요. 외국 친구들이 가장 좋아하는 체험이에요! <b>남은 돈 ${won(W8.money)}</b></div>
-  <div class="menu"><button id="r1"><i>👘</i><span style="flex:1"><b>한복 빌려 입기</b><small>경복궁 안에서 입고 다녀요</small></span><b style="color:var(--lav)">${won(15000)}</b></button>
+ sheet(`<h2>👘 한복 대여<button class="x" data-close>✕</button></h2><div class="sub">한복을 입고 광화문을 지나 경복궁에 들어가 보세요. 외국 친구들이 가장 좋아하는 체험이에요! <b>남은 돈 ${won(W8.money)}</b></div>
+  <div class="menu"><button id="r1"><i>👘</i><span style="flex:1"><b>한복 빌려 입기</b><small>광장과 경복궁에서 입고 다녀요</small></span><b style="color:var(--lav)">${won(15000)}</b></button>
   ${fol.length?`<button id="r2"><i>👨‍👩‍👧</i><span style="flex:1"><b>친구 ${fol.length}명과 같이 입기</b><small>단체 사진에 딱!</small></span><b style="color:var(--lav)">${won(15000*(1+fol.length))}</b></button>`:''}
-  <button id="r3"><i>🎎</i><span style="flex:1"><b>한복 사기 (옷장에 보관)</b><small>어디서든 입을 수 있어요</small></span><b style="color:var(--pink)">💎 150</b></button></div>`);
- const go=n=>{if(!pay(15000*n))return;closeSheet();W8.rent=true;TRY={id:'f_hanbok',slot:'fit'};loadWear(ME.c.id);showTry();staffSay(st,'정말 잘 어울려요! 👘',2.6);say(ME,'👘 어때?',2.6);fol.slice(0,n-1).forEach((p,i)=>setTimeout(()=>say(p,'👘 나도 입었어요!',2.4),600+i*400));toast(n>1?`👘 친구 ${n-1}명과 같이 한복을 빌렸어요 · 근정전 앞에서 사진 찍어 보세요!`:'👘 한복을 빌렸어요 · 근정전 앞에서 사진 찍어 보세요!')};
+  <button id="r3"><i>🎎</i><span style="flex:1"><b>한복 사기 (소장품)</b><small>어디서든 입을 수 있어요</small></span><b style="color:var(--pink)">💎 150</b></button></div>`);
+ const go=n=>{if(!pay(15000*n))return;closeSheet();W8.rent=true;TRY={id:'f_hanbok',slot:'fit'};loadWear(ME.c.id);showTry();staffSay(st,'정말 잘 어울려요! 👘',2.6);say(ME,'👘 어때?',2.6);fol.slice(0,n-1).forEach((p,i)=>setTimeout(()=>say(p,'👘 나도 입었어요!',2.4),600+i*400));toast(n>1?`👘 친구 ${n-1}명과 같이 한복을 빌렸어요 · 경복궁에 들어가 보세요!`:'👘 한복을 빌렸어요 · 광화문으로 경복궁에 들어가 보세요!')};
  $('r1').onclick=()=>go(1);const r2=$('r2');if(r2)r2.onclick=()=>go(1+fol.length);$('r3').onclick=()=>{closeSheet();buy('f_hanbok')}}
+
 /* 나의 소장품 */
 function openBag(){loadWear(ME.c.id);const owned=SHOP.filter(s=>W8.own[s[0]]);const cats=[['fit','👗 옷'],['feet','👟 신발'],['head','🎩 모자'],['eyes','🕶️ 안경'],['neck','📿 목걸이'],['hand','👜 가방'],['wrist','⌚ 시계'],['ring','💍 반지']];
  sheet(`<h2>👜 나의 소장품 <span style="font-size:14px;color:var(--soft)">${owned.length}개</span><button class="x" data-close>✕</button></h2>
@@ -1147,9 +1195,9 @@ function frame(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fp
  PPL.forEach(p=>{if(p.food){if(p.sipT>0)p.sipT-=dt;else{p.sipN=(p.sipN==null?rnd(1.5,4):p.sipN)-dt;if(p.sipN<=0&&(p.seat||p.walk<.2)){p.sipT=1.4;p.sipN=rnd(3.5,7)}}}else p.sipT=0});
  let fi=0;PPL.forEach(p=>{if(p===ME)return;if(p.follow&&ME){followAI(p,dt,fi++);if(p.bubT>0)p.bubT-=dt}else npcAI(p,dt)});
  g.setTransform(DPR,0,0,DPR,0,0);
- if(S.kind==='out'){g.fillStyle='#d6d0c4';g.fillRect(0,0,W,H);const [,hb]=w2s(0,262);if(hb>0){const bw=1500*SC,bh=300*SC,bx=W/2-bw/2-(cam.x-500)*SC*.35;g.fillStyle='#8ec5f0';g.fillRect(0,0,W,Math.max(0,hb-bh));g.drawImage(BACKDROP,bx,hb-bh,bw,bh)}}else{if(!S.bgc)S.bgc=edgeCols(S);const [,ty]=w2s(0,0),[,by]=w2s(0,S.H);g.fillStyle=S.bgc[0];g.fillRect(0,0,W,Math.max(0,ty)+1);g.fillStyle=S.bgc[1];g.fillRect(0,Math.max(0,ty),W,H);
+ if(S.kind==='out'){g.fillStyle='#d6d0c4';g.fillRect(0,0,W,H);const [,hb]=w2s(0,262);if(hb>0){const bw=1500*SC,bh=300*SC,bx=w2s(500,0)[0]-bw/2;g.fillStyle='#8ec5f0';g.fillRect(0,0,W,Math.max(0,hb-bh));g.drawImage(BACKDROP,bx,hb-bh,bw,bh)}}else{if(!S.bgc)S.bgc=edgeCols(S);const [,ty]=w2s(0,0),[,by]=w2s(0,S.H);g.fillStyle=S.bgc[0];g.fillRect(0,0,W,Math.max(0,ty)+1);g.fillStyle=S.bgc[1];g.fillRect(0,Math.max(0,ty),W,H);
   const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.28)');S.vg=vg}
- const [x0,y0]=s2w(0,0);g.drawImage(S.ground,x0*S.gq,y0*S.gq,W/SC*S.gq,H/SC*S.gq,0,0,W,H);
+ const [x0,y0]=s2w(0,0);{const vw0=W/SC,vh0=H/SC,a0=Math.max(0,x0),b0=Math.max(0,y0),a1=Math.min(S.W,x0+vw0),b1=Math.min(S.H,y0+vh0);if(a1>a0&&b1>b0){const [d0,e0]=w2s(a0,b0),[d1,e1]=w2s(a1,b1);const q=S.gq,sw=Math.min(S.ground.width-a0*q,(a1-a0)*q),sh=Math.min(S.ground.height-b0*q,(b1-b0)*q);g.drawImage(S.ground,a0*q,b0*q,sw,sh,d0,e0,d1-d0,e1-e0)}}
  if(S.id==='plaza'){const [fx,fy]=w2s(YI.x,YI.y+58);if(fy>-50&&fy<H+50)for(let i=0;i<9;i++){const hx=fx+(i-4)*24*SC,hh=(14+8*Math.sin(clock*3+i))*SC;g.strokeStyle='#e8f7ffcc';g.lineWidth=2.2*SC;g.beginPath();g.moveTo(hx,fy);g.quadraticCurveTo(hx,fy-hh*1.6,hx+2*SC,fy-hh);g.stroke()}
   const [bx,by]=w2s(bus.x,bus.y);if(by>-100&&by<H+100){g.font=Math.round(18*SC)+'px '+FONT;g.textAlign='center';g.fillText(['🎵','🎶','♪'][((clock*2)|0)%3],bx+Math.sin(clock*2)*10*SC,by-90*SC-((clock*20)%30)*SC)}}
  if(S.fxFloor)S.fxFloor(g,clock);
@@ -1191,7 +1239,7 @@ function updActs(){const S=CUR();const list=[];
 
 /* ───────── 장소 이동 ───────── */
 let busy=false;
-function goScene(to,x,y){if(busy)return;busy=true;if(ME&&ME.sc==='palace'&&to!=='palace'&&W8.rent){W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;showTry();setTimeout(()=>toast('👘 빌린 한복을 돌려드렸어요'),700)}const T=SCN[to];$('fadeT').textContent=T.title||T.name;$('fade').classList.add('on');
+function goScene(to,x,y){if(busy)return;busy=true;if(ME&&W8.rent&&to!=='palace'&&to!=='plaza'){W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;showTry();setTimeout(()=>toast('👘 빌린 한복을 돌려드렸어요'),700)}const T=SCN[to];$('fadeT').textContent=T.title||T.name;$('fade').classList.add('on');
  setTimeout(()=>{if(x==null){x=T.spawn[0];y=T.spawn[1]}moveTo(ME,to,x,y);ME.wantSeat=null;
   PPL.forEach((p,i)=>{if(p.follow){moveTo(p,to,x+FOFF[i%5][0]*.6,y+14+Math.abs(FOFF[i%5][1])*.4)}});
   const S=CUR();const vw=W/SC,vh=H/SC;cam.x=ME.x;cam.y=ME.y;camTo(S,ME.x,ME.y,1);updTop();actKey='#';updActs();
@@ -1220,7 +1268,7 @@ function serve(S,x,treatList,stf){const st=stf||(S.staff&&S.staff[0]);const tray
   loveUp(8,'같이 먹었어요');toast(`${x[0]} ${x[1]} · ${won(x[3]*(1+treatList.length))} 결제${treatList.length?` (친구 ${treatList.length}명 것도)`:''}`)},1500)}
 function eat(ic,name){order({ic,name,kind:'street',menu:[[ic,name,'',3000]]})}
 function cart(i){const C=[{ic:'🍢',name:'떡볶이 포장마차',menu:[['🍢','떡볶이','매콤달콤 한 컵',4000],['🍢','어묵 꼬치','따끈한 국물과 함께',1000],['🍙','주먹밥','떡볶이랑 찰떡',2000]]},{ic:'🐟',name:'붕어빵 포장마차',menu:[['🐟','붕어빵 3개','팥이 가득',3000],['🐟','슈크림 붕어빵 3개','달콤한 크림',3500]]}][i];order({...C,kind:'street',staff:[CARTST[i]]})}
-function staffTap(S,st){if(S.id==='palace'){if(st.key==='hanbokst'){rentHanbok();return}staffSay(st,pick(['수문장입니다! 즐거운 관람 되세요 🛡️','근정전 앞에서 사진 찍어 보세요 📸','한복 입으면 더 멋있어요 👘']));return}if(S.id==='plaza'){cart(CARTST.indexOf(st));return}if(S.kind==='shop'&&S.id!=='flower'){staffSay(st,pick(['편하게 둘러보세요 😊','입어 보셔도 돼요!','찾으시는 거 있으세요?']));return}if(S.id==='book'){staffSay(st,'📚 이달의 책 추천해 드릴까요?');pickBook();return}if(S.id==='d1'){order({ic:'☕',name:'루미 카페',kind:'cafe',staff:S.staff});return}if(S.id==='b1'){const i=S.staff.indexOf(st);order(S,S.menu[i]);return}if(S.id==='flower'){staffSay(st,'💐 꽃다발 만들어 드릴까요?');bouquet();return}if(MENUS[S.kind]||S.menu)order(S);else staffSay(st,'어서 오세요! 😊')}
+function staffTap(S,st){if(st.key==='hanbokst'){rentHanbok();return}if(S.id==='palace'){staffSay(st,pick(['수문장입니다! 즐거운 관람 되세요 🛡️','근정전 앞에서 사진 찍어 보세요 📸','한복 입으면 더 멋있어요 👘']));return}if(S.id==='plaza'){cart(CARTST.indexOf(st));return}if(S.kind==='shop'&&S.id!=='flower'){staffSay(st,pick(['편하게 둘러보세요 😊','입어 보셔도 돼요!','찾으시는 거 있으세요?']));return}if(S.id==='book'){staffSay(st,'📚 이달의 책 추천해 드릴까요?');pickBook();return}if(S.id==='d1'){order({ic:'☕',name:'루미 카페',kind:'cafe',staff:S.staff});return}if(S.id==='b1'){const i=S.staff.indexOf(st);order(S,S.menu[i]);return}if(S.id==='flower'){staffSay(st,'💐 꽃다발 만들어 드릴까요?');bouquet();return}if(MENUS[S.kind]||S.menu)order(S);else staffSay(st,'어서 오세요! 😊')}
 function staffSay(st,t,s){if(!st)return;st.bub=t;st.bubT=s||2.4}
 const GOODS={'꽃':['🌹 장미 한 송이','🌷 튤립 다발','🌻 해바라기'],'화장품':['💄 립스틱','🧴 로션','🪞 손거울'],'향수':['🌸 벚꽃 향수','🍋 시트러스 향수','🌙 밤하늘 향수'],'시계':['⌚ 가죽 시계','⏱️ 스포츠 시계','🕰️ 탁상시계'],'가방':['👜 숄더백','🎒 백팩','👛 지갑'],'옷':['👗 원피스','🧥 코트','👕 티셔츠'],'신발':['👟 운동화','👠 구두','🥾 부츠'],'장난감':['🧸 곰인형','🚂 기차 세트','🧩 퍼즐'],'모자·액세서리':['🎩 모자','🧣 목도리','🕶️ 선글라스']};
 function browse(n,ic){const it=GOODS[n]||[ic+' 인기 상품',ic+' 신상품',ic+' 선물 세트'];
