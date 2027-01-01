@@ -50,6 +50,8 @@ async def main():
     pass  # await pg.evaluate("__plaza.openMe()");await pg.wait_for_time
     await pg.wait_for_timeout(25000)
     st=await pg.evaluate("(()=>{const P=__plaza;const o={};P.PPL.forEach(p=>o[p.sc]=(o[p.sc]||0)+1);return [o,P.PPL.filter(p=>p.seat).length,Math.round(P.fps)]})()")
+    fe=await pg.evaluate('window.__ferr||null')
+    if fe: errs.append('draw: '+fe)
     print('RESULT',st,'ERRORS',errs)
     await b.close()
 try:
