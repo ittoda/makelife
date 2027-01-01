@@ -13,6 +13,7 @@ async def main():
     ids=await pg.evaluate("Object.keys(__plaza.SCN)")
     for i,sc in enumerate(ids):
       await pg.evaluate(f"__plaza.goScene('{sc}')");await pg.wait_for_timeout(2000);await pg.screenshot(path=f'{OUT}/s{i:02d}_{sc}.png')
+    await pg.evaluate("__plaza.goScene('karaoke')");await pg.wait_for_timeout(1500);await pg.evaluate("__plaza.SCN.karaoke.sing='발라드'");await pg.wait_for_timeout(700);await pg.screenshot(path=f'{OUT}/s90_karaoke_sing.png');await pg.evaluate("__plaza.SCN.karaoke.sing=null")
     await pg.evaluate("__plaza.goScene('book')");await pg.wait_for_timeout(1200)
     await pg.evaluate("(()=>{const P=__plaza;const q=P.PPL.find(p=>p!==P.ME&&!P.FR.has(p.c.id));q.sc='book';q.x=300;q.y=430;q.tx=null;P.openCard(q);window._q=q})()");await pg.wait_for_timeout(400);await pg.screenshot(path=f'{OUT}/20_card_book.png')
     await pg.click('#cReq');await pg.wait_for_timeout(2800);await pg.screenshot(path=f'{OUT}/21_after_req.png')
