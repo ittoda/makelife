@@ -1635,7 +1635,7 @@ function staffTap(S,st){if(st.key==='hanbokst'){rentHanbok();return}if(S.id==='p
 function staffSay(st,t,s){if(!st)return;st.bub=t;st.bubT=s||2.4}
 const GOODS={'꽃':['🌹 장미 한 송이','🌷 튤립 다발','🌻 해바라기'],'화장품':['💄 립스틱','🧴 로션','🪞 손거울'],'향수':['🌸 벚꽃 향수','🍋 시트러스 향수','🌙 밤하늘 향수'],'시계':['⌚ 가죽 시계','⏱️ 스포츠 시계','🕰️ 탁상시계'],'가방':['👜 숄더백','🎒 백팩','👛 지갑'],'옷':['👗 원피스','🧥 코트','👕 티셔츠'],'신발':['👟 운동화','👠 구두','🥾 부츠'],'장난감':['🧸 곰인형','🚂 기차 세트','🧩 퍼즐'],'모자·액세서리':['🎩 모자','🧣 목도리','🕶️ 선글라스']};
 function browse(n,ic){const it=GOODS[n]||[ic+' 인기 상품',ic+' 신상품',ic+' 선물 세트'];
- sheet(`<h2>${ic} ${esc(n)}<button class="x" data-close>✕</button></h2><div class="sub">시제품이라 구경만 돼요. 실제 버전에선 게임 속 옷장·집 꾸미기와 이어져요.</div><div class="menu">${it.map(x=>`<button data-it="${esc(x)}"><i>${[...x][0]}</i><span><b>${esc(x.slice(x.indexOf(' ')+1))}</b><small>친구에게 보여 주기</small></span></button>`).join('')}</div>`);
+ sheet(`<h2>${ic} ${esc(n)}<button class="x" data-close>✕</button></h2><div class="sub">지금은 구경만 할 수 있는 코너예요. 마음에 드는 물건을 골라 둘러보세요.</div><div class="menu">${it.map(x=>`<button data-it="${esc(x)}"><i>${[...x][0]}</i><span><b>${esc(x.slice(x.indexOf(' ')+1))}</b><small>친구에게 보여 주기</small></span></button>`).join('')}</div>`);
  $('panel').querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{closeSheet();const ic2=[...b.dataset.it][0];say(ME,ic2+' 어때?',3);PPL.filter(p=>p.follow&&p.sc===ME.sc).forEach((p,i)=>setTimeout(()=>say(p,pick(['👍 예쁘다!','😍 잘 어울려!','✨ 좋아!']),2.6),800+i*500))})}
 
 /* ───────── 사진 ───────── */
@@ -1814,7 +1814,7 @@ const SHOPNAME0={fit:'👗 옷',feet:'👟 신발',head:'🎩 모자',eyes:'🕶
 const SHOPNAME=SHOPNAME0;
 function shop(slots,title){loadWear(ME.c.id);const fem=!!(DATA.gender||{})[ME.c.id];const list=SHOP.filter(s=>(slots.includes(s[1])||slots.includes(s[0]))&&(!s[5]||(s[5]==='F'?fem:!fem)));
  const row=s=>{const own=W8.own[s[0]],on=W8.eq[s[1]]===s[0],tr=TRY&&TRY.id===s[0];return `<div class="row"><div class="ic">${s[2]}</div><div class="t"><b>${s[3]}</b><small>${SHOPNAME[s[1]]} · ${own?(on?'✅ 입는 중':'옷장에 있어요'):'💎 '+s[4]}</small></div>${own?`<button class="go l" data-on="${s[0]}">${on?'벗기':'입기'}</button>`:`<button class="go l" data-try="${s[0]}">${tr?'입는 중':'입어보기'}</button><button class="go" data-buy="${s[0]}">💎${s[4]}</button>`}</div>`};
- sheet(`<h2>${title}<button class="x" data-close>✕</button></h2><div class="sub">입어 보고 마음에 들면 토큰으로 사요. 산 것은 옷장에 들어가고, 실제 버전에선 MAKE LIFE 캐릭터 옷장과 같아요. <b>지금 💎 ${W8.tok.toLocaleString()}</b> ${ML?'(게임 토큰 · 산 옷은 MAKE LIFE 옷장으로)':'(시제품용 가짜 토큰)'}</div>${list.map(row).join('')}`);
+ sheet(`<h2>${title}<button class="x" data-close>✕</button></h2><div class="sub">입어 보고 마음에 들면 토큰으로 사요. 산 것은 MAKE LIFE 옷장에 바로 들어가요. <b>지금 💎 ${W8.tok.toLocaleString()}</b> ${ML?'(게임 토큰 · 산 옷은 MAKE LIFE 옷장으로)':'(시제품용 가짜 토큰)'}</div>${list.map(row).join('')}`);
  const P=$('panel');
  P.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.try);TRY={id:s[0],slot:s[1]};closeSheet();showTry();reactWear(s)});
  P.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy,()=>shop(slots,title)));
@@ -1935,7 +1935,7 @@ let pickId=CH[hashN(String(Date.now()))%CH.length].id;
 function drawPick(){$('pickg').innerHTML=CH.map(c=>`<button data-p="${c.id}" class="${c.id===pickId?'on':''}"><img src="${c.fr}" alt=""><span>${c.f} ${esc(c.n)}</span></button>`).join('');$('pickg').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickId=b.dataset.p;drawPick()})}
 drawPick();
 const START=[['plaza',7],['palace',4],['optical',1],['hall',3],['book',2],['cafe',2],['flower',2],['bakery',2],['karaoke',2],['rest',2],['b1',3],['boutique',1],['shoes',1],['toys',1],['d1',2],['chick',2],['cafe2',1],['cvs',1],['d2',1],['arc',1],['kids',3],['p2',1]];
-$('enter').onclick=()=>{
+$('enter').onclick=()=>{if($('enter').tagName==='A')return;
  $('intro').style.display='none';
  if(!PPL.length){let k=0;START.forEach(([id,n])=>{for(let i=0;i<n&&k<CH.length;i++,k++){const S=SCN[id];const [x,y]=freeSpot(S);const p=mk(CH[k],id,x,y);PPL.push(p);if(S.kind!=='out'&&Math.random()<.6){const fs=S.seats.filter(s=>!s.by);if(fs.length){sitDown(p,pick(fs));p.wait=rnd(6,20)}}}});while(k<CH.length){const [x,y]=freeSpot(P);PPL.push(mk(CH[k++],'plaza',x,y))}
   PPL.forEach((p,i)=>{const h=hashN(p.c.id)%10;if(h===1)p.fam='stroller';else if(h===4)p.fam='baby';else if(h===7){p.fam='child';p.kid=CH[(i*7+3)%CH.length].id}})}
@@ -1958,6 +1958,8 @@ const GUIDE=`<div class="gd">
 function guideSheet(){sheet(`<h2>📖 광장 안내<button class="x" data-close>✕</button></h2>${GUIDE}`)}
 let ML=null,MLZ=null;const MLS={money:0,tok:0};
 const MLQ=/[?&]ml=1/.test(location.search)&&window.parent!==window;
+// 정식 주소에서 게임 밖으로 바로 열면: 연습 모드(가짜 토큰·결제 흉내) 대신 게임에서 들어오라고 안내
+if(!MLQ&&/(^|\.)makelife\.onrender\.com$/.test(location.hostname)){try{document.title='MAKE LIFE · 만남의 광장';const it=document.querySelector('#intro .in');it.innerHTML='<div class="k">MAKE LIFE · 만남의 광장</div><h1>광장은 게임 안에서 열려요</h1><p>MAKE LIFE 게임의 🏛️ 만남의 광장 버튼으로 들어와 주세요. 내 캐릭터·돈·토큰·옷장이 그대로 이어져요.</p><a class="btn" id="enter" href="/" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:18px;flex:none;height:52px;min-height:0">🎮 MAKE LIFE 열기</a>';it.style.cssText+=';display:flex;flex-direction:column;justify-content:center;min-height:78vh;text-align:center';const pr=$('proto');if(pr)pr.style.display='none'}catch(e){}}
 function mlPost(m){try{window.parent.postMessage(Object.assign({plz:1},m),'*')}catch(e){}}
 function wonKR(n){n=Math.round(n);const neg=n<0;n=Math.abs(n);if(n<10000)return (neg?'-':'')+n.toLocaleString()+'원';const U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];let s='',r=n;let parts=0;for(const [v,u] of U){if(r>=v&&parts<2){const q=Math.floor(r/v);s+=(s?' ':'')+q.toLocaleString()+u;r-=q*v;parts++}else if(parts)parts=2}return (neg?'-':'')+s+' 원'}
 function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz||{};['goods','got'].forEach(k=>{MLZ[k]=MLZ[k]||{}});MLZ.lp=MLZ.lp||0;MLZ.bags=MLZ.bags||[];MLZ.fr=MLZ.fr||[];MLZ.rf=MLZ.rf||{};
