@@ -1124,3 +1124,13 @@ AURA · 향수|AURA · Perfume
 어디서든 입을 수 있어요|Wear it anywhere
 인사를 나눴어요!|You said hi!
 시계탑 보기|Check the clock tower
+
+광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 🟢 실제로 접속한 사람에게는 바로 친구 신청을 할 수 있어요(수락·거절). 🤖 AI 주민과는 인사만 나눠요, 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 백화점에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.|Stroll the plaza and pop into cafés, the bookshop, florist, karaoke, theater and department store. You can send 🟢 real players a friend request right away (they can accept or decline). 🤖 AI residents only exchange greetings, and you can sit side by side on a bench to chat. Friends can walk around together, tour each other's homes and sign guestbooks. At the department store, try on clothes, shoes and accessories and buy them with tokens.
+🟢 실제 플레이어예요. 「친구 신청」을 누르면 상대 화면에 바로 수락 창이 떠요.|🟢 This is a real player. Tap “Friend request” and an accept prompt appears on their screen right away.
+접속자 목록에서|In the player list, tap
+를 누르면 그 사람 옆으로 가고,|to go right next to them, and you can send a
+을 바로 보낼 수 있어요(상대가 수락·거절).|right away (they can accept or decline).
+👋 만나기|👋 Meet
+화면을 끌면 걸어요 · 실제 사람에게 친구 신청을 보내 보세요|Drag the screen to walk · Send a friend request to a real player
+
+🤝 친구 신청|🤝 Friend request

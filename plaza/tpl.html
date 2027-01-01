@@ -52,7 +52,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .sub{color:var(--soft);font-size:13.5px;margin:4px 0 12px;line-height:1.5}
 .pc{display:flex;gap:14px;align-items:center;margin:6px 0 14px}
 .pc .av{width:92px;height:104px;border-radius:22px;background:linear-gradient(#f4efff,#ffeef4);display:grid;place-items:end center;flex:none;overflow:hidden}
-.pc .av img{width:92px;height:103px}
+.pc .av img{width:92px;height:103px;object-fit:contain;object-position:bottom}
 .pc .nm{font-size:22px;font-weight:800}
 .pc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .pc .tg span{font-size:12.5px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:3px 9px}
@@ -68,7 +68,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .grid button span{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .grid button.on{border-color:var(--lav);box-shadow:0 0 0 2px var(--lav)}
 .row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px 10px 6px 6px;margin-bottom:8px}
-.row img{width:50px;height:56px;flex:none}
+.row img{width:50px;height:56px;flex:none;object-fit:contain;object-position:bottom}
 .row .ic{font-size:28px;width:50px;text-align:center;flex:none}
 .row .t{flex:1;min-width:0}
 .row .t b{display:block;font-size:15px}
@@ -148,7 +148,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="intro"><div class="in">
  <div class="k">MAKE LIFE · 만남의 광장 시제품</div>
  <h1>누구로 광장에 나갈까요?</h1>
- <p>광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 🟢 실제로 접속한 사람에게 인사하고, 인사를 받아주면 친구 신청을 해요(수락·거절). 🤖 AI 주민과는 인사만 나눠요, 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 백화점에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.</p>
+ <p>광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 🟢 실제로 접속한 사람에게는 바로 친구 신청을 할 수 있어요(수락·거절). 🤖 AI 주민과는 인사만 나눠요, 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 백화점에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.</p>
  <div class="grid" id="pickg"></div>
  <button class="btn" id="enter">🏛️ 광장 들어가기</button>
 </div></div>
@@ -1663,7 +1663,7 @@ function drawPerson(p,x,y){const HOLD=p===ME?W8.hold:p.hold,BAGS=p===ME?W8.bags:
    const legKey=ps==='dr'?'fr':ps==='sdr'?'sit':ps;
    OVL.forEach(s=>{const id=e[s];if(!id||!W[id])return;if((s==='wrist'||s==='ring')&&(ps==='dr'||ps==='sdr'))return;if(s==='feet'){const im=pick2(W[id],[legKey]);if(im)L.push(im);return}
     const im=pick2(W[id],[side?'sd':'fr']);if(im)L.push([im,seated?7*72/90:0])})}}
- if(b0&&b0.complete)g.drawImage(b0,-w/2,-h*.922,w,h);L.forEach(o=>{const im=o.length?o[0]:o,dy=o.length?o[1]*SC:0;g.drawImage(im,-w/2,-h*.922+dy,w,h)});
+ if(b0&&b0.complete){const k=b0.naturalWidth?Math.max(1,Math.min(1.3,b0.naturalHeight*180/(b0.naturalWidth*202))):1;g.drawImage(b0,-w/2,-h*.922-h*(k-1),w,h*k)}L.forEach(o=>{const im=o.length?o[0]:o,dy=o.length?o[1]*SC:0;g.drawImage(im,-w/2,-h*.922+dy,w,h)});
  if(HOLD&&GD[HOLD]&&!p.food){const hx=(seated?16:side?7:20)*SC,hy=(seated?-22:-29)*SC,big=/^(bq_|fl_)/.test(HOLD);g.save();if(side&&p.dir<0)g.scale(-1,1);g.font=Math.round((big?22:17)*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(GD[HOLD][0],side&&p.dir<0?-hx:hx,hy);g.restore()}
  if(BAGS&&BAGS.length){BAGS.forEach((b,i0)=>{const i=HOLD&&!p.food?1:i0;const bx=(seated?(i?-24:24):(side?(i?-2:4):(i?-18.5:18.5)))*SC,by=(seated?-7:-16)*SC;const sw=seated?0:Math.sin(p.ph*2+i*1.3)*.32*Math.min(1,p.walk)+Math.sin(clock*1.7+i)*.04;bagDraw(bx,by,b,sw)})}
  if(p.sipT>0&&p.food&&!p.eaten){const hx=-4.5*SC,hy=(seated?-29.6:-35.2)*SC;g.font=Math.round(13*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(p.food,hx,hy);g.textBaseline='alphabetic'}
@@ -1795,7 +1795,7 @@ $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 const roomOf=c=>ROOMS[hashN(c.id)%ROOMS.length];
 const placeOf=p=>{const S=SCN[p.sc];return S.ic+' '+S.name};
 const DECL={},INDECL={};
-function canReq(p){const S=SCN[p.sc];if(p.sc!==ME.sc)return false;if(!p.real)return false;if(p.real)return !!(p.greeted&&MP.on);return !!(p.greeted||S.meet||(p.talked&&!S.noChat&&p.seat&&ME.seat))}
+function canReq(p){const S=SCN[p.sc];if(!p.real)return false;if(p.real)return !!MP.on;return !!(p.greeted||S.meet||(p.talked&&!S.noChat&&p.seat&&ME.seat))}
 /* 👋 인사 받아주기: 받아주면 어디서든 친구 신청 가능 */
 function greetBack(p){if(p.greeted||FR.has(p.c.id)){say(p,hello(p.c),2.6);return true}const yes=Math.random()<.85;if(yes){p.greeted=true;say(p,'👋 '+hello(p.c),2.6)}else say(p,'🙂 …',2);return yes}
 function openCard(p){if(p===ME){openMe();return}
@@ -1805,7 +1805,7 @@ function openCard(p){if(p===ME){openMe();return}
  if(fr&&p.real){btn=`${p.sc!==ME.sc?'<button class="btn" id="cCall">📣 부르기</button>':''}<button class="btn pk" id="cVisit">🏠 놀러 가기</button>`;note='🟢 실제 플레이어 친구예요. 집에 놀러 가서 방명록을 남기면 친구에게 바로 알림이 가요.'+(p.sc!==ME.sc?' 「부르기」를 누르면 친구에게 와 달라고 알려요.':'')}
  else if(fr){btn=`<button class="btn ${p.follow?'on':''}" id="cFol">${p.follow?'✅ 같이 다님':'🚶 같이 다니기'}</button><button class="btn pk" id="cVisit">🏠 놀러 가기</button>`;note=p.follow?'나를 따라다니며 가게에도 같이 들어가고, 같이 앉아 먹어요. 한 번 더 누르면 그만 따라와요.':'「같이 다니기」를 누르면 나를 따라와요. 카페·식당·백화점에 같이 갈 수 있어요.'}
  else if(dn>=3){btn='';note='🙅 친구 신청을 3번 거절당해서 이 사람에게는 더 이상 신청할 수 없어요. 인사는 할 수 있어요.'}
- else if(ok){btn=`<button class="btn" id="cReq" ${rq?'disabled':''}>${rq?'⏳ 답을 기다리는 중…':'🤝 친구 신청'}</button>`;note=(p.greeted?'👋 인사를 주고받았어요.':!S.meet&&p.talked?'🪑 나란히 앉아 이야기를 나눴어요.':`${S.ic} ${esc(S.name)}에서 만났어요.`)+` 상대가 수락하거나 거절할 수 있어요.`+(dn?` <b style="color:var(--pink)">남은 기회 ${3-dn}번</b>`:' 3번 거절당하면 더 이상 신청할 수 없어요.')}
+ else if(ok){btn=`<button class="btn" id="cReq" ${rq?'disabled':''}>${rq?'⏳ 답을 기다리는 중…':'🤝 친구 신청'}</button>`;note=p.real?'🟢 실제 플레이어예요. 「친구 신청」을 누르면 상대 화면에 바로 수락 창이 떠요.'+(dn?` <b style="color:var(--pink)">남은 기회 ${3-dn}번</b>`:''):(p.greeted?'👋 인사를 주고받았어요.':!S.meet&&p.talked?'🪑 나란히 앉아 이야기를 나눴어요.':`${S.ic} ${esc(S.name)}에서 만났어요.`)+` 상대가 수락하거나 거절할 수 있어요.`+(dn?` <b style="color:var(--pink)">남은 기회 ${3-dn}번</b>`:' 3번 거절당하면 더 이상 신청할 수 없어요.')}
  else if(!p.real){btn='';note='🤖 AI 주민이에요. 인사만 나눌 수 있어요. 친구는 🟢 실제로 접속한 사람과 맺어요.'}
  else{btn='';note=p.real&&!MP.on?'📡 연결이 잠깐 끊겼어요. 다시 연결되면 인사할 수 있어요.':'👋 먼저 「인사」를 해 보세요. 상대가 인사를 받아주면 바로 친구 신청을 할 수 있어요.'+(p.real?' 🟢 실제 플레이어예요.':'')}
  sheet(`<h2><span>${fr?'💗 친구':p.real?'🟢 실제 접속한 사람':'🤖 AI 주민'}</span><button class="x" data-close>✕</button></h2>
@@ -1813,7 +1813,7 @@ function openCard(p){if(p===ME){openMe();return}
  <div class="btns">${btn}<button class="btn gh" id="cHi" style="flex:${btn?'.6':'1'}">👋 인사</button></div>
  <div class="sub" style="margin:10px 2px 0">${note}</div>${loveRow(p)}<div style="text-align:center;margin-top:10px"><button id="cBlk" style="color:var(--soft);font-size:12.5px;text-decoration:underline">🚫 신고·차단</button></div>`);
  bindLove(p);$('cBlk').onclick=()=>block(p);
- $('cHi').onclick=()=>{closeSheet();say(ME,'👋 안녕하세요!',2.4);if(p.real){mpSend({t:'wave',to:p.rid});toast(p.greeted||fr?`👋 ${c.n} 님에게 인사했어요`:`👋 ${c.n} 님에게 인사했어요 · 받아주면 친구 신청할 수 있어요`);return}setTimeout(()=>{const was=p.greeted,y=greetBack(p);if(y)toast(`👋 ${c.n} 님이 반갑게 인사해 줬어요`);else toast(`🙂 ${c.n} 님이 지금은 수줍어해요`)},600)};
+ $('cHi').onclick=()=>{closeSheet();say(ME,'👋 안녕하세요!',2.4);if(p.real){mpSend({t:'wave',to:p.rid});toast(`👋 ${c.n} 님에게 인사했어요`);return}setTimeout(()=>{const was=p.greeted,y=greetBack(p);if(y)toast(`👋 ${c.n} 님이 반갑게 인사해 줬어요`);else toast(`🙂 ${c.n} 님이 지금은 수줍어해요`)},600)};
  const rb=$('cReq');if(rb)rb.onclick=()=>{REQ.add(c.id);rb.disabled=true;rb.textContent='⏳ 답을 기다리는 중…';say(ME,'🤝',2);if(p.real){mpSend({t:'freq',to:p.rid});setTimeout(()=>{if(REQ.has(c.id)){REQ.delete(c.id);if($('sheet').classList.contains('on')&&$('cReq'))openCard(p)}},60000);return}
   setTimeout(()=>{REQ.delete(c.id);const yes=Math.random()<(p.talked?.8:.6);
    if(yes){FR.add(c.id);updFr();say(p,'💗 '+hello(c),3);toast(`🤝 ${c.f} ${c.n} 님이 친구 신청을 수락했어요!`);setTimeout(()=>friendGuest(p),rnd(25000,45000))}
@@ -2086,11 +2086,11 @@ $('enter').onclick=()=>{if($('enter').tagName==='A')return;
  loadWear(pickId);updTok();loadAnim(pickId);CH.forEach((c,i)=>setTimeout(()=>loadAnim(c.id),200+i*60));const nm=PPL.find(p=>p.c.id===pickId);if(nm.follow){nm.follow=false}standUp(nm);ME=nm;ME.meet=null;ME.tx=null;ME.bub=null;FR.delete(pickId);updFr();updFol();
  moveTo(ME,'plaza',500,600);cam.x=500;cam.y=600;camTo(P,500,600,1);$('on').textContent=CH.length;updTop();
  setTimeout(()=>{$('proto').style.opacity='0'},6000);if(ML){try{Object.keys(MLZ.rf||{}).forEach(id=>FR.add(id));MLZ.fr=[...FR];updFr()}catch(e){}}
- toast('화면을 끌면 걸어요 · 사람에게 인사하면 친구가 될 수 있어요')};
+ toast('화면을 끌면 걸어요 · 실제 사람에게 친구 신청을 보내 보세요')};
 /* ───────── MAKE LIFE 게임 안에서 열렸을 때: 내 캐릭터 · 실제 돈·토큰 · 게임 옷장 ───────── */
 const GUIDE=`<div class="gd">
  <div class="gs"><i>🏛️</i><div><b>광장 둘러보기</b><small>화면을 끌면 걸어요. 광화문·경복궁·종로 거리·백화점·지하상가·카페·책방·노래방·꽃집까지 들어갈 수 있어요. 📍 「장소」로 바로 이동도 돼요.</small></div></div>
- <div class="gs"><i>🤝</i><div><b>친구 사귀기</b><small><b>친구는 🟢 실제로 접속한 사람끼리만</b> 맺어요. 먼저 <b>👋 인사</b>를 하고, 상대가 인사를 받아주면 <b>친구 신청</b>을 해요(상대가 수락·거절). 🤖 AI 주민과는 인사만 나눠요.</small></div></div>
+ <div class="gs"><i>🤝</i><div><b>친구 사귀기</b><small><b>친구는 🟢 실제로 접속한 사람끼리만</b> 맺어요. 접속자 목록에서 <b>👋 만나기</b>를 누르면 그 사람 옆으로 가고, <b>🤝 친구 신청</b>을 바로 보낼 수 있어요(상대가 수락·거절). 🤖 AI 주민과는 인사만 나눠요.</small></div></div>
  <div class="gs"><i>🎁</i><div><b>친구 혜택</b><small>실제 친구 3명 💎10 · 5명 💎20 · 10명 💎50 (한 번씩). 친구 집 놀러 가기·방명록, 📣 부르기로 친구를 내 옆에 불러요. 같이 사진도 찍어요.</small></div></div>
  <div class="gs"><i>🛍️</i><div><b>쇼핑</b><small>루미나 백화점 B1 푸드코트 · 1F 화장품·향수·시계·가방 · 2F 패션·신발·포토 스튜디오 · 3F 키즈카페 · B2·B3 주차장. 지하상가·안경점도 있어요. 입어 보고 마음에 들면 사요.</small></div></div>
  <div class="gs"><i>💎</i><div><b>토큰 · 결제</b><small>옷·액세서리·소품은 <b>내 게임 토큰</b>으로 사요. 산 옷은 <b>MAKE LIFE 옷장</b>에 바로 들어가요. 백화점에선 LUMINA 카드로 결제하고 LUMI 포인트 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤 <b>게임 토큰 상점</b>에서 평소처럼 충전해요.</small></div></div>
@@ -2190,8 +2190,12 @@ setInterval(mpTick,160);
 function openLive(){const others=[...MP.P.values()].filter(p=>!p.blocked);const all=[ME,...others];
  const row=p=>{const me=p===ME,same=p.sc===ME.sc,fr=FR.has(p.c.id);return `<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>${me?'나 · ':'🟢 '}${p.c.f} ${esc(p.c.n)}${fr?' 💗':''}</b><small>${esc(placeOf(p))}${me?'':same?' · 나랑 같은 곳':''}</small></div>${me?'':same?`<button class="go" data-lc="${p.rid}">👋 만나기</button>`:`<button class="go" data-lg="${p.rid}">가기</button>`}</div>`};
  sheet(`<h2>🟢 지금 광장 접속 ${Math.max(all.length,MLS.pop||1)}명<button class="x" data-close>✕</button></h2><div class="sub">${MP.on?'실제로 접속한 사람들이에요. 같은 곳에 있으면 「만나기」, 다른 곳이면 「가기」로 찾아가요.':'📡 실시간 연결 중이에요. 잠시 뒤 다시 열어 주세요.'}</div>`+all.map(row).join('')+(others.length?'':`<div class="empty">지금은 나 혼자 있어요.<br>친구에게 MAKE LIFE를 알려 주고 광장에서 만나요! 🤝</div>`));
- $('panel').querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{const p=MP.P.get(b.dataset.lc);closeSheet();if(p)setTimeout(()=>openCard(p),250)});
- $('panel').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{const p=MP.P.get(b.dataset.lg);closeSheet();if(p&&SCN[p.sc])goScene(p.sc,p.x,p.y+30)})}
+ $('panel').querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{const p=MP.P.get(b.dataset.lc);closeSheet();if(p)setTimeout(()=>meetR(p),200)});
+ $('panel').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{const p=MP.P.get(b.dataset.lg);closeSheet();if(p&&SCN[p.sc]){const id=p.rid;goScene(p.sc,p.x,p.y+30);let n=0;const w=setInterval(()=>{n++;const q=MP.P.get(id);if(q&&ME.sc===q.sc&&!busy){clearInterval(w);meetR(q)}else if(n>40)clearInterval(w)},150)}})}
+function meetR(p){if(!p||!ME||p.sc!==ME.sc){if(p)openCard(p);return}const S=SCN[ME.sc];if(p.rx!=null){p.x=p.rx;p.y=p.ry}
+ if(Math.hypot(ME.x-p.x,ME.y-p.y)>70){const O=[[46,6],[-46,6],[0,36],[60,34],[-60,34],[0,-30],[80,0],[-80,0],[40,60],[-40,60]];let best=null;for(const[ox,oy]of O){const x=p.x+ox,y=p.y+oy;if(x>16&&x<S.W-16&&y>(S.wallH||340)+6&&y<S.H-16&&!blocked(S,x,y)){best=[x,y];break}}
+  if(best){standUp(ME);ME.tx=null;ME.wantSeat=null;ME.x=best[0];ME.y=best[1];ME.dir=p.x>ME.x?1:-1;ME.side=true}}
+ ME.dir=p.x>ME.x?1:-1;setTimeout(()=>openCard(p),120)}
 function sayR(p,t,s){MPSAY=1;say(p,t,s);MPSAY=0}
 window.__mpSay=b=>mpSend({t:'say',b:String(b).slice(0,60)});
 window.__mlt=()=>({ml:!!ML,money:W8.money,tok:W8.tok,won:won(523456789)});window.__mlW=W8;
