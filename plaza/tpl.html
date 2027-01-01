@@ -157,17 +157,23 @@ const DATA=/*DATA*/;
 const LG=(()=>{const m=location.search.match(/[?&]lang=([a-z]{2})/);return m?m[1]:'ko'})();
 const I18=/*I18N*/;
 function TR(s){if(LG==='ko'||typeof s!=='string'||!s)return s;const a=s.match(/^\s*/)[0],z=s.match(/\s*$/)[0];if(a||z){const r=TR0(s.trim());return r===s.trim()?s:a+r+(r&&z?z:z)}return TR0(s)}
-function TR0(s){const f=k=>{const e=I18[k];return e?(e[LG]??(LG==='tw'?e.zh:null)??e.en):null};let r=f(s);if(r!=null)return r;const k=s.trim();if(k!==s){r=f(k);if(r!=null)return s.replace(k,r)}
+let TPL=null;function tplF(k){if(!TPL){TPL=[];for(const key in I18)if(key.includes('{}')){const ps=key.split('{}');TPL.push([new RegExp('^'+ps.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)')+'$'),key])}}
+ for(const[re,key]of TPL){const m=k.match(re);if(m){const e=I18[key];const v=e[LG]??(LG==='tw'?e.zh:null)??e.en;if(v==null)continue;const cp=m.slice(1).map(x=>TR0(x));let i=0;return v.replace(/\{(\d?)\}/g,(_,d)=>cp[d!==''?+d:i++]??'')}}return null}
+function TR0(s){const f=k=>{const e=I18[k];if(e)return e[LG]??(LG==='tw'?e.zh:null)??e.en;return /[가-힣]/.test(k)?tplF(k):null};let r=f(s);if(r!=null)return r;const k=s.trim();if(k!==s){r=f(k);if(r!=null)return s.replace(k,r)}
  const m=k.match(/^([^가-힣A-Za-z0-9]+\s?)(.+)$/);if(m){r=f(m[2]);if(r!=null)return m[1]+r}
- if(k.includes(' · ')){const ps=k.split(' · ');const out=ps.map(x=>{const y=f(x);if(y!=null)return y;const mm=x.match(/^([^가-힣A-Za-z0-9]+\s?)(.+)$/);if(mm){const z=f(mm[2]);if(z!=null)return mm[1]+z}return null});if(out.every(x=>x!=null))return out.join(' · ')}
+ if(k.includes(' · ')){const ps=k.split(' · ');const out=ps.map(x=>{if(!/[가-힣]/.test(x))return x;const y=f(x);if(y!=null)return y;const mm=x.match(/^([^가-힣A-Za-z0-9]+\s?)(.+)$/);if(mm){const z=f(mm[2]);if(z!=null)return mm[1]+z}return null});if(out.every(x=>x!=null))return out.join(' · ')}
+ const pm=k.match(/^(.*?[가-힣].*?)(\s*\([^가-힣()]*\))$/);if(pm){r=TR0(pm[1]);if(r!==pm[1])return r+pm[2]}
  return s}
-if(LG!=='ko'){document.documentElement.lang=LG;if(LG==='ar')document.documentElement.dir='ltr';
+if(LG!=='ko'){const TC=new Map(),TRc=s=>{if(typeof s!=='string'||!/[가-힣]/.test(s))return s;let r=TC.get(s);if(r===undefined){r=TR(s);if(TC.size>4000)TC.clear();TC.set(s,r)}return r};
+ const CP=CanvasRenderingContext2D.prototype,oF=CP.fillText,oS=CP.strokeText,oM=CP.measureText;CP.fillText=function(t,...a){return oF.call(this,TRc(t),...a)};CP.strokeText=function(t,...a){return oS.call(this,TRc(t),...a)};CP.measureText=function(t){return oM.call(this,TRc(t))};
+ document.documentElement.lang=LG;if(['ja','zh','tw','th'].includes(LG)){const st=document.createElement('style');st.textContent='*{word-break:normal!important;line-break:strict}';document.head.appendChild(st)}if(LG==='ar')document.documentElement.dir='ltr';
  const tx=n=>{if(n.nodeType===3){const v=n.nodeValue;if(v&&/[가-힣]/.test(v)){const r=TR(v);if(r!==v)n.nodeValue=r}}else if(n.nodeType===1){if(n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.placeholder&&/[가-힣]/.test(n.placeholder))n.placeholder=TR(n.placeholder);n.childNodes.forEach(tx)}};
  const go=()=>{tx(document.body);new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')tx(m.target);else m.addedNodes.forEach(tx)})).observe(document.body,{childList:true,subtree:true,characterData:true})};
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
 (()=>{
 'use strict';
 const CH=DATA.ch, ROOMS=DATA.rooms;
+if(LG!=='ko')CH.forEach(c=>['n','city','life','job'].forEach(k=>{if(c[k])c[k]=TR(c[k])}));
 const $=id=>document.getElementById(id);
 const IMG={};
 CH.forEach(c=>{const a=new Image();a.src=c.fr;const b=new Image();b.src=c.sd;IMG[c.id]={fr:a,sd:b}});
@@ -1682,8 +1688,8 @@ function goScene(to,x,y,ok){if(busy)return;if(ME&&ME.tray&&ME.food&&to!==ME.sc&&
   if(to==='hall'){camFocus={x:T.W/2,y:680,t:1.8};cam.x=T.W/2;cam.y=680}
   setTimeout(()=>{$('fade').classList.remove('on');busy=false;if(to==='hall')setTimeout(()=>toast('🎶 새해 음악회가 한창이에요 · 빈자리에 앉아 보세요'),400);const f=PPL.filter(p=>p.follow).length;if(f)toast(`🚶 친구 ${f}명과 함께 ${T.name}에 왔어요`);loveEnter(to);if(T.staff)setTimeout(()=>staffSay(T.staff[0],pick(['어서 오세요! 😊','반가워요, 어서 오세요!','안녕하세요! 편하게 보세요 🙂'])),500)},120)},300)}
 function usePortal(o){goScene(o.to,o.tx,o.ty)}
-function fitTtl(){const e=$('ttl');if(!e)return;e.style.fontSize='';let f=16;while(f>12.5&&e.scrollWidth>e.clientWidth+1){f-=.5;e.style.fontSize=f+'px'}}
-function updTop(){const S=CUR();const te=$('ttl');if(te.textContent!==S.title||!te.dataset.f){te.textContent=S.title;te.dataset.f=1;fitTtl()}$('here').textContent=scenePop(S.id)}
+function fitTtl(){const e=$('ttl');if(!e)return;e.style.fontSize='';let f=16;const mn=LG==='ko'?12.5:11;while(f>mn&&e.scrollWidth>e.clientWidth+1){f-=.5;e.style.fontSize=f+'px'}}
+function updTop(){const S=CUR();const te=$('ttl');const tt=TR(S.title);if(te.textContent!==tt||!te.dataset.f){te.textContent=tt;te.dataset.f=1;fitTtl()}$('here').textContent=scenePop(S.id)}
 setInterval(()=>{if(ME)updTop()},1000);addEventListener('resize',()=>setTimeout(fitTtl,50));
 
 /* ───────── 주문 · 구경 · 먹기 ───────── */
@@ -1880,9 +1886,10 @@ function tokShop(need){if(ML){sheet(`<h2>💎 토큰 충전<button class="x" dat
 function moneyInfo(){if(ML){sheet(`<h2>💰 내 통장<button class="x" data-close>✕</button></h2><div class="sub">MAKE LIFE 게임 통장과 같은 돈이에요. 음식·한복 대여·꽃다발에 써요.<br><b>지금 ${won(W8.money)}</b></div><button class="btn" style="width:100%" id="goTok">💎 토큰 충전</button>`);$('goTok').onclick=()=>tokShop();return}sheet(`<h2>💰 내 돈<button class="x" data-close>✕</button></h2><div class="sub">MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한복을 빌리고, 꽃을 살 때 써요. <b>지금 ${won(W8.money)}</b></div><div class="sub" style="font-size:12.5px">실제 버전에선 게임 통장과 같은 돈이고, 내 나라 통화로 보여요. 돈이 모자라면 게임에서 더 벌어 오면 돼요.</div><button class="btn" style="width:100%" id="goTok">💎 토큰 상점 가기</button>`);$('goTok').onclick=()=>tokShop()}
 function updTok(){$('tk').textContent='💎 '+W8.tok.toLocaleString();updMoney()}
 /* 돈: 시제품은 원화. 실제 버전은 MAKE LIFE moneyFmt로 내 나라 통화(언어·지역 기준)로 보여요 */
-function won(n){if(window.__MLB)return window.__MLB.won(n);n=Math.round(n);if(n<10000)return n.toLocaleString()+'원';const m=Math.floor(n/10000),r=n%10000;return m.toLocaleString()+'만'+(r?' '+r.toLocaleString()+'원':' 원')}
-function wonS(n){if(window.__MLB)return window.__MLB.won(n);return n<10000?n.toLocaleString()+'원':(+(n/10000).toFixed(n<100000?1:0)).toLocaleString()+'만 원'}
+function won(n){if(window.__MLB)return window.__MLB.won(n);n=Math.round(n);if(LG!=='ko')return '₩'+n.toLocaleString('en');if(n<10000)return n.toLocaleString()+'원';const m=Math.floor(n/10000),r=n%10000;return m.toLocaleString()+'만'+(r?' '+r.toLocaleString()+'원':' 원')}
+function wonS(n){if(window.__MLB)return window.__MLB.won(n);if(LG!=='ko')return '₩'+Math.round(n).toLocaleString('en');return n<10000?n.toLocaleString()+'원':(+(n/10000).toFixed(n<100000?1:0)).toLocaleString()+'만 원'}
 function updMoney(){const e=$('mn');if(e)e.textContent='💰 '+wonS(W8.money)}
+try{updMoney()}catch(e){}
 function pay(n){if(W8.money<n){toast('💰 돈이 부족해요 · 남은 돈 '+won(W8.money));return false}W8.money-=n;updMoney();return true}
 function gain(n,why){W8.tok+=n;updTok();setTimeout(()=>toast(`🎁 ${why} · 💎 +${n}`),400)}
 /* 쇼핑 */
@@ -1970,15 +1977,15 @@ function cardPay(price,name,done){W8.lp=W8.lp||0;const use=CARD_USE?Math.min(W8.
  <div style="margin:4px 0 12px;border-radius:16px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,#3b2a55,#6b4a8f 55%,#c9a45a);box-shadow:0 10px 26px #3b2a5566;position:relative;overflow:hidden">
   <div style="font:800 13px/1 Georgia,serif;letter-spacing:3px;opacity:.95">LUMINA CARD</div>
   <div style="width:34px;height:24px;border-radius:5px;background:linear-gradient(135deg,#f3dd9a,#c9a45a);margin:16px 0 14px"></div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="font-size:13px;opacity:.9">${ME.c.f} ${esc(ME.c.n)}<br><span style="font-size:11px;opacity:.8">💎 토큰 결제 · L.POINT ${W8.lp.toLocaleString()}P</span></div><div style="font-weight:900;font-size:20px">💎 ${cost.toLocaleString()}</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="font-size:13px;opacity:.9">${ME.c.f} ${esc(ME.c.n)}<br><span style="font-size:11px;opacity:.8">💎 토큰 결제 · LUMI 포인트 ${W8.lp.toLocaleString()}P</span></div><div style="font-weight:900;font-size:20px">💎 ${cost.toLocaleString()}</div></div>
   <div style="position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:#ffffff14"></div></div>
  <div class="row"><div class="ic">🛍️</div><div class="t"><b>${esc(name)}</b><small>상품 금액 💎 ${price.toLocaleString()}${use?` · 포인트 −${use.toLocaleString()}`:''}</small></div></div>
- <div class="row"><div class="ic">✨</div><div class="t"><b>L.POINT ${earn}P 적립</b><small>결제 금액의 5% · 다음 쇼핑 때 1P = 💎1로 써요</small></div>${W8.lp?`<button class="go l" id="cpUse">${CARD_USE?'포인트 안 쓰기':'포인트 쓰기'}</button>`:''}</div>
+ <div class="row"><div class="ic">✨</div><div class="t"><b>LUMI 포인트 ${earn}P 적립</b><small>결제 금액의 5% · 다음 쇼핑 때 1P = 💎1로 써요</small></div>${W8.lp?`<button class="go l" id="cpUse">${CARD_USE?'포인트 안 쓰기':'포인트 쓰기'}</button>`:''}</div>
  <div class="sub" style="font-size:12px">지금 💎 ${W8.tok.toLocaleString()} · 카드는 가지고 있는 토큰으로만 결제돼요(외상·할부 없음).</div>
  <button class="btn" style="width:100%" id="cpGo">💳 카드로 결제하기</button>`);
  const u=$('cpUse');if(u)u.onclick=()=>{CARD_USE=!CARD_USE;cardPay(price,name,done)};
  $('cpGo').onclick=()=>{if(W8.tok<cost){tokShop(cost-W8.tok);return}closeSheet();$('fadeT').textContent='💳 삑! 결제하는 중…';$('fade').classList.add('on');
-  setTimeout(()=>{$('fade').classList.remove('on');W8.lp=W8.lp-use+earn;CARD_USE=false;done(cost);updTok();setTimeout(()=>toast(`💳 결제 완료 · L.POINT ${earn}P 적립 (모두 ${W8.lp.toLocaleString()}P)`),1600)},650)}}
+  setTimeout(()=>{$('fade').classList.remove('on');W8.lp=W8.lp-use+earn;CARD_USE=false;done(cost);updTok();setTimeout(()=>toast(`💳 결제 완료 · LUMI 포인트 ${earn}P 적립 (모두 ${W8.lp.toLocaleString()}P)`),1600)},650)}}
 const BAGC={d1:['#5b3a7a','LUMINA'],d2:['#5b3a7a','LUMINA'],boutique:['#b0476a','LUMI'],shoes:['#2e3f57','STEP'],toys:['#e09f3e','TOY'],optical:['#2c2c2c','맑은'],arc:['#c8a27a','']};
 function addBag(){const k=BAGC[ME.sc]||['#c8a27a',''];W8.bags=W8.bags||[];if(W8.bags.length&&W8.bags[W8.bags.length-1][0]===k[0])return;W8.bags.push([k[0],k[1],ME.sc==='arc'?'paper':'shop']);if(W8.bags.length>2)W8.bags.shift()}
 function bagDraw(x,y,b,ang){const s=SC;g.save();g.translate(x,y);g.rotate(ang||0);x=0;y=0;const w=(b[2]==='paper'?11:13)*s,h=(b[2]==='paper'?12:14)*s;g.strokeStyle=b[2]==='paper'?'#8a6a4a':'#2b2340';g.lineWidth=1.3*s;g.beginPath();g.arc(x,y,3.6*s,Math.PI,0);g.stroke();
@@ -2026,7 +2033,7 @@ const GUIDE=`<div class="gd">
  <div class="gs"><i>🤝</i><div><b>친구 사귀기</b><small><b>친구는 🟢 실제로 접속한 사람끼리만</b> 맺어요. 먼저 <b>👋 인사</b>를 하고, 상대가 인사를 받아주면 <b>친구 신청</b>을 해요(상대가 수락·거절). 🤖 AI 주민과는 인사만 나눠요.</small></div></div>
  <div class="gs"><i>🎁</i><div><b>친구 혜택</b><small>실제 친구 3명 💎10 · 5명 💎20 · 10명 💎50 (한 번씩). 친구 집 놀러 가기·방명록, 📣 부르기로 친구를 내 옆에 불러요. 같이 사진도 찍어요.</small></div></div>
  <div class="gs"><i>🛍️</i><div><b>쇼핑</b><small>루미나 백화점 B1 푸드코트 · 1F 화장품·향수·시계·가방 · 2F 패션·신발·포토 스튜디오 · 3F 키즈카페 · B2·B3 주차장. 지하상가·안경점도 있어요. 입어 보고 마음에 들면 사요.</small></div></div>
- <div class="gs"><i>💎</i><div><b>토큰 · 결제</b><small>옷·액세서리·소품은 <b>내 게임 토큰</b>으로 사요. 산 옷은 <b>MAKE LIFE 옷장</b>에 바로 들어가요. 백화점에선 LUMINA 카드로 결제하고 L.POINT 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤 <b>게임 토큰 상점</b>에서 평소처럼 충전해요.</small></div></div>
+ <div class="gs"><i>💎</i><div><b>토큰 · 결제</b><small>옷·액세서리·소품은 <b>내 게임 토큰</b>으로 사요. 산 옷은 <b>MAKE LIFE 옷장</b>에 바로 들어가요. 백화점에선 LUMINA 카드로 결제하고 LUMI 포인트 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤 <b>게임 토큰 상점</b>에서 평소처럼 충전해요.</small></div></div>
  <div class="gs"><i>💰</i><div><b>돈</b><small>카페·식당·노점 음식, 한복 대여, 꽃다발은 게임 통장의 돈으로 내요.</small></div></div>
  <div class="gs"><i>🧺</i><div><b>보관함 · 수집 마일리지</b><small>산 물건은 손에 들고 다니다 「보관함에 넣기」. 입지 않아도 모은 종류 수로 5·10·20·30·50종마다 💎 선물.</small></div></div>
  <div class="gs"><i>🟢</i><div><b>실제 사람 · AI 주민</b><small>이름 앞에 🟢 가 있으면 실제로 접속한 사람이에요. 나머지는 광장을 꾸며 주는 AI 주민이에요. 전 세계 사람과 만나요. 인사말은 상대 화면에서 그 사람 언어로 보여요.</small></div></div></div>`;
