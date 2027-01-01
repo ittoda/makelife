@@ -331,15 +331,16 @@ const GD={
  co_lip:['💄','로즈 립스틱',30],co_cushion:['🪞','쿠션 팩트',40],co_cream:['🧴','수분 크림',35],co_nail:['💅','네일 세트',20],
  pf_cherry:['🌸','벚꽃 오 드 퍼퓸',80],pf_citrus:['🍋','시트러스 코롱',60],pf_night:['🌙','미드나잇 머스크',90],pf_diff:['🕯️','룸 디퓨저',50],
  ty_bear:['🧸','곰인형',30],ty_train:['🚂','기차 세트',45],ty_robot:['🤖','로봇 장난감',40],ty_puzzle:['🧩','1000피스 퍼즐',25],
+ bq_장미:['🌹','장미 꽃다발',0],bq_튤립:['🌷','튤립 꽃다발',0],bq_해바라기:['🌻','해바라기 꽃다발',0],bq_안개꽃:['🤍','안개꽃 꽃다발',0],bq_라벤더:['💜','라벤더 꽃다발',0],
  cl_bear:['🐻','뽑기 곰돌이',0],cl_bunny:['🐰','뽑기 토끼',0],cl_cat:['🐱','뽑기 고양이',0],cl_dino:['🦖','뽑기 공룡',0],cl_duck:['🐥','뽑기 병아리',0]};
 function goodsShop(title,sub,ids){const row=id=>{const g=GD[id],n=(W8.goods||{})[id]||0;return `<div class="row"><div class="ic">${g[0]}</div><div class="t"><b>${g[1]}</b><small>${n?`소장품에 ${n}개 있어요`:'사면 소장품에 들어가요'}</small></div><button class="go" data-gb="${id}">💎${g[2]}</button></div>`};
  sheet(`<h2>${title}<button class="x" data-close>✕</button></h2><div class="sub">${sub} <b>지금 💎 ${W8.tok.toLocaleString()}</b></div>${ids.map(row).join('')}`);
  $('panel').querySelectorAll('[data-gb]').forEach(b=>b.onclick=()=>buyGood(b.dataset.gb,()=>goodsShop(title,sub,ids)))}
-function buyGood(id,after){const g=GD[id];payFor(g[2],g[0]+' '+g[1],cost=>{W8.tok-=cost;addBag();W8.goods=W8.goods||{};W8.goods[id]=(W8.goods[id]||0)+1;updTok();say(ME,g[0]+' ✨',2.4);toast(`${g[0]} ${g[1]}을(를) 샀어요! 소장품에 넣었어요`);
+function buyGood(id,after){const g=GD[id];payFor(g[2],g[0]+' '+g[1],cost=>{W8.tok-=cost;putGood(id,true);updTok();say(ME,g[0]+' ✨',2.4);toast(`${g[0]} ${g[1]}을(를) 샀어요! 손에 들고 있어요 · 보관함에도 담겼어요`);
  PPL.filter(p=>p.follow&&p.sc===ME.sc).forEach((p,i)=>setTimeout(()=>say(p,pick(['😍 예쁘다!','👍 잘 샀어!','✨ 나도 갖고 싶어']),2.4),700+i*400));after&&after()})}
 function clawPlay(){sheet(`<h2>🕹️ 인형뽑기<button class="x" data-close>✕</button></h2><div class="sub">한 판에 💎 10개. 뽑은 인형은 소장품에 들어가요. <b>지금 💎 ${W8.tok.toLocaleString()}</b></div><div style="font-size:40px;text-align:center;letter-spacing:4px;margin:6px 0 12px">🐻🐰🐱🦖🐥</div><button class="btn" style="width:100%" id="clawGo">💎10 한 판 하기</button>`);
  $('clawGo').onclick=()=>{if(W8.tok<10){tokShop(10-W8.tok);return}W8.tok-=10;updTok();closeSheet();say(ME,'🕹️ 가자!',1.6);toast('🕹️ 집게가 내려가요…');
-  setTimeout(()=>{if(Math.random()<.38){const id=pick(['cl_bear','cl_bunny','cl_cat','cl_dino','cl_duck']);W8.goods=W8.goods||{};W8.goods[id]=(W8.goods[id]||0)+1;say(ME,GD[id][0]+' 뽑았다!',3);toast(`🎉 ${GD[id][0]} ${GD[id][1]}을(를) 뽑았어요! 소장품에 넣었어요`);PPL.filter(p=>p.sc===ME.sc&&p!==ME&&Math.hypot(p.x-ME.x,p.y-ME.y)<180).slice(0,3).forEach((p,i)=>setTimeout(()=>say(p,'👏 대박!',2.2),500+i*300))}else{say(ME,'😭 아깝다',2.4);toast('아깝다! 집게에서 미끄러졌어요')}},1500)}}
+  setTimeout(()=>{if(Math.random()<.38){const id=pick(['cl_bear','cl_bunny','cl_cat','cl_dino','cl_duck']);putGood(id,true);say(ME,GD[id][0]+' 뽑았다!',3);toast(`🎉 ${GD[id][0]} ${GD[id][1]}을(를) 뽑았어요! 손에 들고 있어요`);PPL.filter(p=>p.sc===ME.sc&&p!==ME&&Math.hypot(p.x-ME.x,p.y-ME.y)<180).slice(0,3).forEach((p,i)=>setTimeout(()=>say(p,'👏 대박!',2.2),500+i*300))}else{say(ME,'😭 아깝다',2.4);toast('아깝다! 집게에서 미끄러졌어요')}},1500)}}
 
 /* 지하상가 가게: 가게마다 다른 모습 */
 const ARC=[
@@ -416,7 +417,7 @@ function photoStudio(){loadWear(ME.c.id);const fem=!!(DATA.gender||{})[ME.c.id];
  const P=$('panel');P.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.pp);if(PHOTO[s[1]]===s[0])delete PHOTO[s[1]];else{PHOTO[s[1]]=s[0];say(ME,s[2]+' ✨',2)}photoStudio()});
  P.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{PFR=+b.dataset.pf;photoStudio()});
  $('psShot').onclick=()=>{closeSheet();const f=PFRAMES[PFR];setTimeout(()=>photo('루미나 포토 스튜디오 · '+f[0].slice(f[0].indexOf(' ')+1),f[2],f[1]),150)};
- const pb=$('psBuy');if(pb)pb.onclick=()=>{const ids=Object.values(PHOTO).filter(id=>!W8.own[id]);const tot=ids.reduce((a,id)=>a+ITEM(id)[4],0);payFor(tot,'포토 소품 '+ids.length+'개',cost=>{W8.tok-=cost;ids.forEach(id=>{const s=ITEM(id);W8.own[id]=1;W8.eq[s[1]]=id});addBag();updTok();toast(`소품 ${ids.length}개를 샀어요! 소장품에 넣고 바로 썼어요`);photoStudio()})}}
+ const pb=$('psBuy');if(pb)pb.onclick=()=>{const ids=Object.values(PHOTO).filter(id=>!W8.own[id]);const tot=ids.reduce((a,id)=>a+ITEM(id)[4],0);payFor(tot,'포토 소품 '+ids.length+'개',cost=>{W8.tok-=cost;ids.forEach(id=>{const s=ITEM(id);W8.own[id]=1;W8.eq[s[1]]=id});addBag();setTimeout(checkCollect,50);updTok();toast(`소품 ${ids.length}개를 샀어요! 소장품에 넣고 바로 썼어요`);photoStudio()})}}
 const OUTB=[ // 건물
  {name:'세종문화회관',ic:'🎭',x:20,y:520,w:230,h:230,type:'hall',to:'hall'},
  {name:'책방 오늘',ic:'📚',x:750,y:540,w:220,h:190,col:'#20365c',fg:'#f3e3c8',to:'book'},
@@ -1118,10 +1119,10 @@ function pickBook(){sheet(`<h2>📚 책 고르기<button class="x" data-close>�
 const FLOW=[['🌹','장미','사랑한다는 마음',25000],['🌷','튤립','설레는 마음',20000],['🌻','해바라기','언제나 응원해',18000],['🤍','안개꽃','맑은 마음',15000],['💜','라벤더','기다릴게',17000]];
 function bouquet(){sheet(`<h2>💐 꽃다발 만들기<button class="x" data-close>✕</button></h2><div class="sub">꽃을 고르면 예쁘게 포장해 드려요.</div><div class="menu">${FLOW.map(f=>`<button data-f="${f[0]}" data-n="${f[1]}"><i>${f[0]}</i><span style="flex:1"><b>${f[1]} 꽃다발</b><small>꽃말 · ${f[2]}</small></span><b style="font-size:14px;color:var(--lav)">${won(f[3])}</b></button>`).join('')}</div>`);
  $('panel').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const n=b.dataset.n;const fl=FLOW.find(f=>f[1]===n);if(!pay(fl[3]))return;const fst=SCN.flower.staff&&SCN.flower.staff[0];staffSay(fst,'예쁘게 포장해 드렸어요 🎀');const nearFr=PPL.filter(p=>p!==ME&&p.sc===ME.sc&&FR.has(p.c.id));
-  if(!nearFr.length){closeSheet();say(ME,'💐',4);toast(`💐 ${n} 꽃다발 완성! 친구와 같이 오면 선물할 수 있어요`);return}
-  sheet(`<h2>💐 ${n} 꽃다발 완성!<button class="x" data-close>✕</button></h2><div class="sub">누구에게 줄까요?</div>`+nearFr.map(p=>`<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>${p.c.f} ${esc(p.c.n)}</b><small>여기 같이 있어요</small></div><button class="go" data-to="${p.c.id}">💝 선물</button></div>`).join('')+`<button class="btn gh" style="width:100%" id="keep">내가 가질래요</button>`);
-  $('keep').onclick=()=>{closeSheet();say(ME,'💐',4)};
-  $('panel').querySelectorAll('[data-to]').forEach(x=>x.onclick=()=>{closeSheet();const p=PPL.find(q=>q.c.id===x.dataset.to);say(ME,'💝 선물이에요!',2.6);setTimeout(()=>say(p,'💐 고마워요!! 💗',3.2),800);if(p.c.id===LOVE.id)loveUp(20,'꽃을 선물했어요');toast(`💝 ${p.c.n} 님에게 ${n} 꽃다발을 선물했어요`)})})}
+  putGood('bq_'+n,true);if(!nearFr.length){closeSheet();say(ME,'💐',4);toast(`💐 ${n} 꽃다발 완성! 손에 들고 있어요 · 친구를 만나면 선물할 수 있어요`);return}
+  sheet(`<h2>💐 ${n} 꽃다발 완성!<button class="x" data-close>✕</button></h2><div class="sub">누구에게 줄까요?</div>`+nearFr.map(p=>`<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>${p.c.f} ${esc(p.c.n)}</b><small>여기 같이 있어요</small></div><button class="go" data-to="${p.c.id}">💝 선물</button></div>`).join('')+`<button class="btn gh" style="width:100%" id="keep">💐 내가 들고 있을래요</button>`);
+  $('keep').onclick=()=>{closeSheet();say(ME,'💐',3);toast('💐 손에 들고 있어요 · 그만 들려면 「보관함에 넣기」')};
+  $('panel').querySelectorAll('[data-to]').forEach(x=>x.onclick=()=>{closeSheet();giveHeld(PPL.find(q=>q.c.id===x.dataset.to))})})}
 function sing(S){const G=[['💕','발라드','잔잔하게 한 곡'],['🕺','댄스','신나게 뛰어요'],['🎺','트로트','어깨가 들썩'],['⭐','K-POP','떼창 가자!']];
  sheet(`<h2>🎤 노래 부르기<button class="x" data-close>✕</button></h2><div class="sub">장르를 고르면 반주가 나오고, 같이 온 친구들이 호응해요.</div><div class="menu">${G.map(x=>`<button data-g="${x[1]}"><i>${x[0]}</i><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div>`);
  $('panel').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeSheet();S.sing=b.dataset.g+' 반주 중';loveUp(10,'같이 노래했어요');let k=0;const iv=setInterval(()=>{say(ME,['🎤🎵','🎶','🎤✨'][k%3],1.4);k++;if(k>5){clearInterval(iv);S.sing=null;const sc=80+((Math.random()*21)|0);toast(`🎯 ${sc}점! ${sc>=95?'가수 해도 되겠어요':'멋진 무대였어요'}`)}},1200);
@@ -1262,12 +1263,14 @@ function rentHanbok(){const st=HANBOK_ST;
 
 /* 나의 소장품 */
 function openBag(){loadWear(ME.c.id);const owned=SHOP.filter(s=>W8.own[s[0]]);const cats=[['fit','👗 옷'],['feet','👟 신발'],['head','🎩 모자'],['eyes','🕶️ 안경'],['ear','✨ 귀걸이'],['neck','📿 목걸이'],['hand','👜 가방'],['wrist','⌚ 시계'],['ring','💍 반지']];const gds=Object.entries(W8.goods||{}).filter(([k,n])=>n>0&&GD[k]);
- sheet(`<h2>👜 나의 소장품 <span style="font-size:14px;color:var(--soft)">${owned.length}개</span><button class="x" data-close>✕</button></h2>
+ sheet(`<h2>👜 나의 소장품 <span style="font-size:14px;color:var(--soft)">${owned.length+gds.reduce((a,[k,n])=>a+n,0)}개</span><button class="x" data-close>✕</button></h2>
  <div class="pc" style="margin:4px 0 10px"><div class="av"><img src="${meImg()}" alt=""></div><div><div class="nm" style="font-size:18px">${ME.c.f} ${esc(ME.c.n)}</div><div class="tg"><span>💰 ${won(W8.money)}</span><span>💎 ${W8.tok.toLocaleString()}</span></div><div class="sub" style="margin:6px 0 0;font-size:12px">눌러서 입고 벗어요. 실제 버전에선 MAKE LIFE 옷장과 같아요.</div></div></div>
  ${owned.length||gds.length?cats.map(([k,n])=>{const it=owned.filter(s=>s[1]===k);if(!it.length)return '';return `<h3 style="font-size:14px;font-weight:800;margin:10px 2px 6px">${n}</h3><div class="wg">${it.map(s=>`<button data-w="${s[0]}" class="${W8.eq[s[1]]===s[0]?'on':''}"><b>${s[2]} ${s[3]}</b>${W8.eq[s[1]]===s[0]?'✅ 입는 중':'눌러서 입기'}</button>`).join('')}</div>`}).join(''):`<div class="empty">아직 소장품이 없어요.<br>백화점 2층 부티크·신발, 1층 시계·주얼리·가방, 광장 안경점에서 써 보고 살 수 있어요.</div>`}
  <div class="btns" style="margin-top:12px"><button class="btn gh" id="bgShop">🛍️ 쇼핑하러 가기</button>${W8.bags&&W8.bags.length?'<button class="btn gh" id="bgDrop">🧳 쇼핑백 보관함에 맡기기</button>':''}</div>`);
  const bd=$('bgDrop');if(bd)bd.onclick=()=>{W8.bags=[];toast('🧳 쇼핑백을 보관함에 맡겼어요 · 산 물건은 소장품에 그대로 있어요');openBag()};
- if(gds.length)$('panel').querySelector('.btns').insertAdjacentHTML('beforebegin',`<h3 style="font-size:14px;font-weight:800;margin:12px 2px 6px">🎁 모은 소품 ${gds.reduce((a,[k,n])=>a+n,0)}개</h3><div class="wg">${gds.map(([k,n])=>`<button disabled style="opacity:1"><b>${GD[k][0]} ${GD[k][1]}</b>${n}개</button>`).join('')}</div>`);
+ if(gds.length)$('panel').querySelector('.btns').insertAdjacentHTML('beforebegin',`<h3 style="font-size:14px;font-weight:800;margin:12px 2px 6px">🧺 보관함 물건 ${gds.reduce((a,[k,n])=>a+n,0)}개</h3><div class="wg">${gds.map(([k,n])=>`<button data-gh="${k}" class="${W8.hold===k?'on':''}"><b>${GD[k][0]} ${GD[k][1]}</b>${n}개 · ${W8.hold===k?'✅ 들고 있어요':'눌러서 꺼내 들기'}</button>`).join('')}</div>`);
+ $('panel').querySelectorAll('[data-gh]').forEach(b=>b.onclick=()=>{const k=b.dataset.gh;if(W8.hold===k)stowHeld();else holdGood(k);openBag()});
+ {const n=collectN(),nx=COLM.find(([k])=>n<k);$('panel').querySelector('.pc').insertAdjacentHTML('afterend',`<div class="row" style="margin:-2px 0 8px"><div class="ic">🏅</div><div class="t"><b>수집 마일리지 · ${n}종 모았어요</b><small>${nx?`${nx[0]}종이 되면 💎 ${nx[1]} 선물 (앞으로 ${nx[0]-n}종)`:'모든 수집 보상을 받았어요!'} · 입지 않아도 모으면 쌓여요</small></div></div>`)}
  const P=$('panel');P.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.w);if(W8.eq[s[1]]===s[0])delete W8.eq[s[1]];else W8.eq[s[1]]=s[0];openBag()});
  $('bgShop').onclick=()=>{closeSheet();goScene('d2')}}
 
@@ -1370,7 +1373,8 @@ function drawPerson(p,x,y){let ps=poseOf(p);let src=frameImg(p,ps);if(!src){ps=p
    OVL.forEach(s=>{const id=e[s];if(!id||!W[id])return;if((s==='wrist'||s==='ring')&&(ps==='dr'||ps==='sdr'))return;if(s==='feet'){const im=pick2(W[id],[legKey]);if(im)L.push(im);return}
     const im=pick2(W[id],[side?'sd':'fr']);if(im)L.push([im,seated?7*72/90:0])})}}
  if(b0&&b0.complete)g.drawImage(b0,-w/2,-h*.922,w,h);L.forEach(o=>{const im=o.length?o[0]:o,dy=o.length?o[1]*SC:0;g.drawImage(im,-w/2,-h*.922+dy,w,h)});
- if(p===ME&&W8.bags&&W8.bags.length){W8.bags.forEach((b,i)=>{const bx=(seated?(i?-24:24):(side?(i?-3:5):(i?-19:19)))*SC,by=(seated?-15:-27)*SC;bagDraw(bx,by,b)})}
+ if(p===ME&&W8.hold&&GD[W8.hold]&&!p.food){const hx=(seated?16:side?7:20)*SC,hy=(seated?-22:-29)*SC,big=/^(bq_|fl_)/.test(W8.hold);g.save();if(side&&p.dir<0)g.scale(-1,1);g.font=Math.round((big?22:17)*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(GD[W8.hold][0],side&&p.dir<0?-hx:hx,hy);g.restore()}
+ if(p===ME&&W8.bags&&W8.bags.length){W8.bags.forEach((b,i0)=>{const i=W8.hold&&!p.food?1:i0;const bx=(seated?(i?-24:24):(side?(i?-3:5):(i?-19:19)))*SC,by=(seated?-15:-27)*SC;bagDraw(bx,by,b)})}
  if(p.sipT>0&&p.food&&!p.eaten){const hx=-4.5*SC,hy=(seated?-29.6:-35.2)*SC;g.font=Math.round(13*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(p.food,hx,hy);g.textBaseline='alphabetic'}
  g.restore();
  if(LOVE.id&&p.c.id===LOVE.id&&here(p)){g.font=Math.round(12*SC)+'px '+FONT;g.textAlign='center';g.fillText(LOVE.st===3?'💍':'💞',x+22*SC,y-60*SC)}}
@@ -1609,7 +1613,7 @@ function visit(p){if(!p)return;const c=p.c,hi=hashN(c.id)%ROOMS.length,room=ROOM
  const back=()=>{v.classList.remove('on');v.innerHTML=''};$('vBack').onclick=back;$('vx').onclick=back}
 
 /* ───────── 지갑 · 옷장 · 보상 · 연애 (시제품: 가짜 토큰) ───────── */
-const W8={money:300000,tok:1000,heart:0,own:{},eq:{},goods:{},bags:[],lp:0,adult:false,gbWriters:new Set(),got:{},hearts:0};
+const W8={money:300000,tok:1000,heart:0,own:{},eq:{},goods:{},bags:[],lp:0,hold:null,adult:false,gbWriters:new Set(),got:{},hearts:0};
 const SHOP=[['f_tux','fit','🤵','턱시도',120],['f_gown','fit','👗','이브닝 드레스',150],['f_hanbok','fit','🎎','한복',150],['f_fur','fit','🧥','모피 코트',200],['f_track','fit','🏃','디자이너 트레이닝복',90],['f_seq','fit','✨','스팽글 무대 의상',180],
  ['a_s_ox','feet','👞','광택 구두 번쩍이',120],['a_s_heel','feet','👠','또각또각 레드 힐',150,'F'],['a_s_rain','feet','👟','무지개 한정판 스니커즈',180],['a_s_loaf','feet','👞','금장 로퍼',160],
  ['a_top','head','🎩','실크 햇',120],['a_beret','head','🎨','베레모',80],['a_sun','eyes','🕶️','선글라스',80],['a_heart','eyes','💗','하트 안경',60],['a_round','eyes','👓','동그리 안경',60],['a_horn','eyes','👓','뿔테 안경',70],['a_cat','eyes','😼','고양이눈 안경',90],['a_avi','eyes','🕶️','파일럿 선글라스',110],['a_star','eyes','⭐','별 반짝 안경',80],['a_goldr','eyes','🧐','금테 안경',130],['a_mono','eyes','🧐','외알 안경',120],
@@ -1652,9 +1656,20 @@ function shop(slots,title){loadWear(ME.c.id);const fem=!!(DATA.gender||{})[ME.c.
  P.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy,()=>shop(slots,title)));
  P.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.on);if(W8.eq[s[1]]===s[0])delete W8.eq[s[1]];else W8.eq[s[1]]=s[0];shop(slots,title)})}
 function buy(id,after){const s=ITEM(id);if(W8.own[id]){after&&after();return}payFor(s[4],s[2]+' '+s[3],cost=>{
- W8.tok-=cost;addBag();W8.own[id]=1;W8.eq[s[1]]=id;if(TRY&&TRY.id===id)TRY=null;updTok();showTry();say(ME,s[2]+' ✨',2.6);toast(`${s[2]} ${s[3]}를 샀어요! 바로 입었어요`);after&&after()})}
+ W8.tok-=cost;addBag();W8.own[id]=1;setTimeout(checkCollect,50);W8.eq[s[1]]=id;if(TRY&&TRY.id===id)TRY=null;updTok();showTry();say(ME,s[2]+' ✨',2.6);toast(`${s[2]} ${s[3]}를 샀어요! 바로 입었어요`);after&&after()})}
 function reactWear(s){say(ME,s[2]+' 어때?',3);const f=PPL.filter(p=>p.sc===ME.sc&&p!==ME&&(p.follow||Math.hypot(p.x-ME.x,p.y-ME.y)<170)).slice(0,4);f.forEach((p,i)=>setTimeout(()=>say(p,pick(['😍 잘 어울려!','👍 멋져요!','✨ 찰떡이에요','💯 사요 사요!']),2.6),700+i*500));if(f.some(p=>LOVE.id===p.c.id))loveUp(8,'옷을 골라 줬어요')}
-function showTry(){const b=$('tryBar');if(!TRY||W8.rent){b.style.display='none';return}const s=ITEM(TRY.id);b.style.display='flex';b.innerHTML=`<span>${s[2]} ${s[3]} 입어 보는 중</span><button id="tbBuy">💎${s[4]} 사기</button><button id="tbOff" class="b2">벗기</button>`;$('tbBuy').onclick=()=>buy(s[0]);$('tbOff').onclick=()=>{TRY=null;showTry()}}
+function showTry(){const b=$('tryBar');if((!TRY||W8.rent)&&W8.hold&&GD[W8.hold]){const g=GD[W8.hold];b.style.display='flex';b.innerHTML=`<span>${g[0]} ${g[1]} 들고 있어요</span><button id="hbGive">💝 선물</button><button id="hbStow" class="b2">🧺 보관함에 넣기</button>`;$('hbGive').onclick=giveMenu;$('hbStow').onclick=stowHeld;return}if(!TRY||W8.rent){b.style.display='none';return}const s=ITEM(TRY.id);b.style.display='flex';b.innerHTML=`<span>${s[2]} ${s[3]} 입어 보는 중</span><button id="tbBuy">💎${s[4]} 사기</button><button id="tbOff" class="b2">벗기</button>`;$('tbBuy').onclick=()=>buy(s[0]);$('tbOff').onclick=()=>{TRY=null;showTry()}}
+/* ───────── 손에 든 물건 · 보관함 · 수집 마일리지 ───────── */
+function putGood(id,hold){W8.goods=W8.goods||{};W8.goods[id]=(W8.goods[id]||0)+1;if(hold)W8.hold=id;showTry();checkCollect()}
+function holdGood(id){if(!(W8.goods||{})[id])return;W8.hold=id;showTry();say(ME,GD[id][0],2.4)}
+function stowHeld(){if(!W8.hold)return;const g=GD[W8.hold];W8.hold=null;showTry();toast(`🧺 ${g[0]} ${g[1]}을(를) 보관함에 넣었어요`)}
+function giveHeld(p){const id=W8.hold;if(!id||!p)return;const g=GD[id];W8.goods[id]--;if(W8.goods[id]<=0)delete W8.goods[id];W8.hold=null;showTry();say(ME,'💝 선물이에요!',2.6);setTimeout(()=>say(p,g[0]+' 고마워요!! 💗',3.2),800);if(p.c.id===LOVE.id)loveUp(/^bq_/.test(id)?20:10,'선물을 줬어요');toast(`💝 ${p.c.n} 님에게 ${g[0]} ${g[1]}을(를) 선물했어요`)}
+function giveMenu(){const fr=PPL.filter(p=>p!==ME&&p.sc===ME.sc&&(FR.has(p.c.id)||p.follow)&&Math.hypot(p.x-ME.x,p.y-ME.y)<220);if(!fr.length){toast('가까이에 친구가 없어요 · 친구 옆에서 선물할 수 있어요');return}const g=GD[W8.hold];
+ sheet(`<h2>💝 ${g[0]} ${g[1]} 선물하기<button class="x" data-close>✕</button></h2><div class="sub">누구에게 줄까요?</div>`+fr.map(p=>`<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>${p.c.f} ${esc(p.c.n)}</b><small>가까이 있어요</small></div><button class="go" data-to="${p.c.id}">💝 선물</button></div>`).join(''));
+ $('panel').querySelectorAll('[data-to]').forEach(x=>x.onclick=()=>{closeSheet();giveHeld(PPL.find(q=>q.c.id===x.dataset.to))})}
+const COLM=[[5,5],[10,10],[20,20],[30,30],[50,50]];
+function collectN(){return SHOP.filter(s=>W8.own[s[0]]).length+Object.keys(W8.goods||{}).filter(k=>W8.goods[k]>0).length}
+function checkCollect(){const n=collectN();COLM.forEach(([k,v])=>{if(n>=k&&!W8.got['c'+k]){W8.got['c'+k]=1;gain(v,`수집 마일리지 · 소장품 ${k}종 달성`)}})}
 /* ───────── LUMINA 카드 결제 · 쇼핑백 · 식판 반납 ───────── */
 const DEPT=['d1','d2','boutique','shoes','toys'];
 function payFor(price,name,done){if(ME&&DEPT.includes(ME.sc))return cardPay(price,name,done);if(W8.tok<price){tokShop(price-W8.tok);return}done(price)}
@@ -1715,7 +1730,7 @@ $('enter').onclick=()=>{
  toast('화면을 끌면 걸어요 · 가게에 들어가면 친구를 사귈 수 있어요')};
 function tick(){const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 tick();setInterval(tick,20000);
-window.__plaza={returnTray,cardPay,tokShop,photoStudio,goodsShop,clawPlay,blocked,PHOTO:()=>PHOTO,openBag,rentHanbok,W8,cart,LOVE,shop,buy,askDate,propose,wedding,block,loveUp,meImg,w2s:(x,y)=>w2s(x,y),tap:(x,y)=>tap(x,y),incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
+window.__plaza={stowHeld,holdGood,giveMenu,bouquet,returnTray,cardPay,tokShop,photoStudio,goodsShop,clawPlay,blocked,PHOTO:()=>PHOTO,openBag,rentHanbok,W8,cart,LOVE,shop,buy,askDate,propose,wedding,block,loveUp,meImg,w2s:(x,y)=>w2s(x,y),tap:(x,y)=>tap(x,y),incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
 requestAnimationFrame(frame);
 })();
 </script>
