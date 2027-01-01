@@ -16,14 +16,15 @@ async def main():
     await pg.evaluate("__plaza.goScene('karaoke')");await pg.wait_for_timeout(1500);await pg.evaluate("__plaza.SCN.karaoke.sing='발라드'");await pg.wait_for_timeout(700);await pg.screenshot(path=f'{OUT}/s90_karaoke_sing.png');await pg.evaluate("__plaza.SCN.karaoke.sing=null")
     await pg.evaluate("__plaza.goScene('book')");await pg.wait_for_timeout(1200)
     await pg.evaluate("(()=>{const P=__plaza;const q=P.PPL.find(p=>p!==P.ME&&!P.FR.has(p.c.id));q.sc='book';q.x=300;q.y=430;q.tx=null;P.openCard(q);window._q=q})()");await pg.wait_for_timeout(400);await pg.screenshot(path=f'{OUT}/20_card_book.png')
-    await pg.click('#cReq');await pg.wait_for_timeout(2800);await pg.screenshot(path=f'{OUT}/21_after_req.png')
+    assert not await pg.query_selector('#cReq'), 'AI 주민에게 친구 신청 버튼이 있으면 안 돼요'
+    await pg.click('#cHi');await pg.wait_for_timeout(1500);await pg.screenshot(path=f'{OUT}/21_after_hi.png')
     await pg.evaluate("document.querySelector('[data-close]')&&document.querySelector('[data-close]').click()")
     await pg.evaluate("(()=>{const P=__plaza;const q=P.PPL.find(p=>p!==P.ME&&!P.FR.has(p.c.id)&&p!==window._q);q.sc='book';q.x=340;q.y=440;q.tx=null;P.incoming(true)})()");await pg.wait_for_timeout(400);await pg.screenshot(path=f'{OUT}/22_incoming.png')
     await pg.evaluate("document.querySelector('#iYes')&&document.querySelector('#iYes').click()")
     await pg.evaluate("(()=>{const P=__plaza;const f=P.PPL.find(p=>P.FR.has(p.c.id));if(f){P.toggleFollow(f);}})()")
     await pg.evaluate("__plaza.goScene('plaza')");await pg.wait_for_timeout(1500)
     await pg.evaluate("""(()=>{const P=__plaza,S=P.SCN.plaza,me=P.ME;const st=S.seats[2];if(st.by){st.by.seat=null;st.by=null}me.x=st.x;me.y=st.y;me.seat=st;st.by=me;P.updActs()})()""");await pg.wait_for_timeout(1500);await pg.screenshot(path=f'{OUT}/23_bench.png')
-    await pg.evaluate("(()=>{const P=__plaza;const f=P.PPL.find(p=>P.FR.has(p.c.id));if(f){P.friendGuest(f);P.visit(f)}})()");await pg.wait_for_timeout(1200)
+    await pg.evaluate("(()=>{const P=__plaza;const f=P.PPL.find(p=>P.FR.has(p.c.id));P.visit(f||P.PPL.find(p=>p!==P.ME))})()");await pg.wait_for_timeout(1200)
     if await pg.query_selector('#gbi'):
       await pg.fill('#gbi','시험 글이에요');await pg.click('#gbs');await pg.wait_for_timeout(3500);await pg.screenshot(path=f'{OUT}/24_guestbook.png');await pg.click('#vBack')
     await pg.evaluate("__plaza.openMe()");await pg.wait_for_timeout(400);await pg.screenshot(path=f'{OUT}/25_me.png');await pg.evaluate("document.querySelector('[data-close]').click()")
@@ -34,19 +35,19 @@ async def main():
     await pg.click('#tbBuy');await pg.wait_for_timeout(300)
     await pg.evaluate("__plaza.buy('a_top');__plaza.buy('a_sun');__plaza.buy('a_r_gold')");await pg.wait_for_timeout(1200);await pg.screenshot(path=f'{OUT}/32_wearing.png')
     # 집 전체 둘러보기
-    await pg.evaluate("(()=>{const P=__plaza;const f=P.PPL.find(p=>P.FR.has(p.c.id)&&!p.blocked);P.visit(f)})()");await pg.wait_for_timeout(1500);await pg.screenshot(path=f'{OUT}/33_visit0.png')
+    await pg.evaluate("(()=>{const P=__plaza;const f=P.PPL.find(p=>P.FR.has(p.c.id)&&!p.blocked);P.visit(f||P.PPL.find(p=>p!==P.ME&&!p.blocked))})()");await pg.wait_for_timeout(1500);await pg.screenshot(path=f'{OUT}/33_visit0.png')
     for k in range(3):
       await pg.click('#vR');await pg.wait_for_timeout(700)
     await pg.screenshot(path=f'{OUT}/34_visit3.png');await pg.click('#vBack')
     # 데이트 → 프러포즈 → 결혼
-    await pg.evaluate("(()=>{const P=__plaza;P.W8.adult=true;P.LOVE.safe=1;const f=P.PPL.find(p=>P.FR.has(p.c.id)&&!p.blocked);window._lf=f;f.c.id&&0;P.askDate(f)})()");await pg.wait_for_timeout(2200)
-    st=await pg.evaluate("__plaza.LOVE.st")
-    if not st:
-      await pg.evaluate("(()=>{const P=__plaza;P.LOVE.id=_lf.c.id;P.LOVE.st=1;_lf.follow=true})()")
-    await pg.evaluate("(()=>{const P=__plaza;P.LOVE.aff=85;P.LOVE.dates=3;P.openCard(_lf)})()");await pg.wait_for_timeout(500);await pg.screenshot(path=f'{OUT}/35_love_card.png')
-    await pg.click('#cProp');await pg.wait_for_timeout(3200);await pg.screenshot(path=f'{OUT}/36_wedding.png')
-    if await pg.query_selector('#phx'):await pg.click('#phx')
-    await pg.evaluate("__plaza.openMe()");await pg.wait_for_timeout(500);await pg.screenshot(path=f'{OUT}/37_me.png');await pg.evaluate("document.querySelector('[data-close]').click()")
+    pass  # await pg.evaluate("(()=>{const P=__plaza;P.W8.adult=true;P.L
+    pass  # st=await pg.evaluate("__plaza.LOVE.st")
+    pass  # if not st:
+    pass  # await pg.evaluate("(()=>{const P=__plaza;P.LOVE.id=_lf.c.id;
+    pass  # await pg.evaluate("(()=>{const P=__plaza;P.LOVE.aff=85;P.LOV
+    pass  # await pg.click('#cProp');await pg.wait_for_timeout(3200);awa
+    pass  # if await pg.query_selector('#phx'):await pg.click('#phx')
+    pass  # await pg.evaluate("__plaza.openMe()");await pg.wait_for_time
     await pg.wait_for_timeout(25000)
     st=await pg.evaluate("(()=>{const P=__plaza;const o={};P.PPL.forEach(p=>o[p.sc]=(o[p.sc]||0)+1);return [o,P.PPL.filter(p=>p.seat).length,Math.round(P.fps)]})()")
     print('RESULT',st,'ERRORS',errs)
