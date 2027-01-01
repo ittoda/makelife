@@ -154,6 +154,17 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 </div></div>
 <script>
 const DATA=/*DATA*/;
+const LG=(()=>{const m=location.search.match(/[?&]lang=([a-z]{2})/);return m?m[1]:'ko'})();
+const I18=/*I18N*/;
+function TR(s){if(LG==='ko'||typeof s!=='string'||!s)return s;const a=s.match(/^\s*/)[0],z=s.match(/\s*$/)[0];if(a||z){const r=TR0(s.trim());return r===s.trim()?s:a+r+(r&&z?z:z)}return TR0(s)}
+function TR0(s){const f=k=>{const e=I18[k];return e?(e[LG]??(LG==='tw'?e.zh:null)??e.en):null};let r=f(s);if(r!=null)return r;const k=s.trim();if(k!==s){r=f(k);if(r!=null)return s.replace(k,r)}
+ const m=k.match(/^([^가-힣A-Za-z0-9]+\s?)(.+)$/);if(m){r=f(m[2]);if(r!=null)return m[1]+r}
+ if(k.includes(' · ')){const ps=k.split(' · ');const out=ps.map(x=>{const y=f(x);if(y!=null)return y;const mm=x.match(/^([^가-힣A-Za-z0-9]+\s?)(.+)$/);if(mm){const z=f(mm[2]);if(z!=null)return mm[1]+z}return null});if(out.every(x=>x!=null))return out.join(' · ')}
+ return s}
+if(LG!=='ko'){document.documentElement.lang=LG;if(LG==='ar')document.documentElement.dir='ltr';
+ const tx=n=>{if(n.nodeType===3){const v=n.nodeValue;if(v&&/[가-힣]/.test(v)){const r=TR(v);if(r!==v)n.nodeValue=r}}else if(n.nodeType===1){if(n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.placeholder&&/[가-힣]/.test(n.placeholder))n.placeholder=TR(n.placeholder);n.childNodes.forEach(tx)}};
+ const go=()=>{tx(document.body);new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')tx(m.target);else m.addedNodes.forEach(tx)})).observe(document.body,{childList:true,subtree:true,characterData:true})};
+ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
 (()=>{
 'use strict';
 const CH=DATA.ch, ROOMS=DATA.rooms;
@@ -163,7 +174,7 @@ CH.forEach(c=>{const a=new Image();a.src=c.fr;const b=new Image();b.src=c.sd;IMG
 const HELLO={'🇰🇷':'안녕하세요!','🇯🇵':'こんにちは!','🇫🇷':'Bonjour !','🇷🇺':'Привет!','🇺🇸':'Hello!','🇬🇧':'Hello!','🇨🇦':'Hi there!','🇦🇺':"G'day!",'🇳🇿':'Kia ora!','🇸🇦':'مرحبا!','🇦🇪':'مرحبا!','🇪🇬':'أهلاً!','🇨🇳':'你好!','🇹🇼':'你好!','🇭🇰':'你好!','🇸🇬':'Hello!','🇩🇪':'Hallo!','🇮🇹':'Ciao!','🇪🇸':'¡Hola!','🇲🇽':'¡Hola!','🇦🇷':'¡Hola!','🇨🇱':'¡Hola!','🇨🇴':'¡Hola!','🇵🇪':'¡Hola!','🇧🇷':'Olá!','🇵🇹':'Olá!','🇮🇳':'नमस्ते!','🇹🇭':'สวัสดี!','🇻🇳':'Xin chào!','🇮🇩':'Halo!','🇲🇾':'Hai!','🇵🇭':'Kumusta!','🇹🇷':'Merhaba!','🇵🇱':'Cześć!','🇳🇱':'Hallo!','🇬🇷':'Γεια σου!','🇰🇿':'Сәлем!','🇺🇿':'Salom!','🇲🇳':'Сайн уу!'};
 const hello=c=>HELLO[c.f]||'Hello!';
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-function toast(t){const e=$('toast');if(typeof t==='string'&&t.length>24&&!t.includes('\n')&&t.includes(' · ')){const ps=[...t.matchAll(/ · /g)].map(q=>q.index);const k=ps.reduce((a,b)=>Math.abs(b-t.length/2)<Math.abs(a-t.length/2)?b:a);t=t.slice(0,k)+'\n'+t.slice(k+3)}e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
+function toast(t){t=TR(t);const e=$('toast');if(typeof t==='string'&&t.length>24&&!t.includes('\n')&&t.includes(' · ')){const ps=[...t.matchAll(/ · /g)].map(q=>q.index);const k=ps.reduce((a,b)=>Math.abs(b-t.length/2)<Math.abs(a-t.length/2)?b:a);t=t.slice(0,k)+'\n'+t.slice(k+3)}e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[(Math.random()*a.length)|0];
 const hashN=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
@@ -171,7 +182,7 @@ const FONT='-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR
 const Q=2;
 function cache(w,h,fn){const c=document.createElement('canvas');c.width=Math.ceil(w*Q);c.height=Math.ceil(h*Q);const g=c.getContext('2d');g.scale(Q,Q);fn(g);return c}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function txt(g,t,x,y,size,col,w=800,al='center'){g.font=w+' '+size+'px '+FONT;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)}
+function txt(g,t,x,y,size,col,w=800,al='center'){t=TR(t);g.font=w+' '+size+'px '+FONT;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)}
 
 /* ───────── 장면(장소) ───────── */
 const SCN={};
@@ -1593,11 +1604,11 @@ function drawPerson(p,x,y){let ps=poseOf(p);let src=frameImg(p,ps);if(!src){ps=p
  if(p.sipT>0&&p.food&&!p.eaten){const hx=-4.5*SC,hy=(seated?-29.6:-35.2)*SC;g.font=Math.round(13*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(p.food,hx,hy);g.textBaseline='alphabetic'}
  g.restore();if(p.clapT>0)clapDraw(p,x,y,seated,side);famDraw(p,x,y);
  if(LOVE.id&&p.c.id===LOVE.id&&here(p)){g.font=Math.round(12*SC)+'px '+FONT;g.textAlign='center';g.fillText(LOVE.st===3?'💍':'💞',x+22*SC,y-60*SC)}}
-const LBL=[];function label(p,x,y,me){const fr=FR.has(p.c.id);const t=(me?'나 · ':p.real?'🟢 ':'')+p.c.f+' '+p.c.n;g.font='700 '+Math.round(11.5*SC)+'px '+FONT;const tw=g.measureText(t).width+(fr?16*SC:0);const yy=y-78*SC+(p.seat?8*SC:0);
+const LBL=[];function label(p,x,y,me){const fr=FR.has(p.c.id);const t=(me?TR('나')+' · ':p.real?'🟢 ':'')+p.c.f+' '+p.c.n;g.font='700 '+Math.round(11.5*SC)+'px '+FONT;const tw=g.measureText(t).width+(fr?16*SC:0);const yy=y-78*SC+(p.seat?8*SC:0);
  let Y=yy;const hit=rc=>LBL.some(r=>rc[0]<r[0]+r[2]&&rc[0]+rc[2]>r[0]&&rc[1]<r[1]+r[3]&&rc[1]+rc[3]>r[1]);let rc=[x-tw/2-7*SC,Y-13*SC,tw+14*SC,18*SC];if(!me&&hit(rc)){if(!p.real)return false;for(let k=0;k<3&&hit(rc);k++){Y-=20*SC;rc=[x-tw/2-7*SC,Y-13*SC,tw+14*SC,18*SC]}}LBL.push(rc);
  g.fillStyle=me?'#7b5cffee':fr?'#ff5d8fee':p.real?'#e9fbef':'#ffffffe6';rr(g,rc[0],rc[1],rc[2],rc[3],9*SC);g.fill();if(p.real&&!me&&!fr){g.strokeStyle='#2fae5f';g.lineWidth=1.4*SC;rr(g,rc[0],rc[1],rc[2],rc[3],9*SC);g.stroke()}
  g.fillStyle=me||fr?'#fff':'#2b2340';g.textAlign='center';g.textBaseline='middle';g.fillText((fr?(p.follow?'🚶 ':'💗 '):'')+t,x,Y-4*SC);g.textBaseline='alphabetic'}
-function bubble(p,x,y,lab){const t=p.bub;const big=[...t].length<=2;g.font=(big?Math.round(20*SC)+'px ':'700 '+Math.round(13*SC)+'px ')+FONT;const tw=g.measureText(t).width;const bw=tw+18*SC,bh=(big?30:26)*SC,yy=y-(lab?102:84)*SC+(p.seat?6*SC:0);
+function bubble(p,x,y,lab){const t=TR(p.bub);const big=[...t].length<=2;g.font=(big?Math.round(20*SC)+'px ':'700 '+Math.round(13*SC)+'px ')+FONT;const tw=g.measureText(t).width;const bw=tw+18*SC,bh=(big?30:26)*SC,yy=y-(lab?102:84)*SC+(p.seat?6*SC:0);
  const bx=Math.max(bw/2+6,Math.min(W-bw/2-6,x));g.globalAlpha=Math.min(1,p.bubT*3);g.fillStyle='#fff';rr(g,bx-bw/2,yy-bh,bw,bh,12*SC);g.fill();g.beginPath();g.moveTo(x-5*SC,yy-1);g.lineTo(x+5*SC,yy-1);g.lineTo(x,yy+7*SC);g.fill();
  g.fillStyle='#2b2340';g.textAlign='center';g.textBaseline='middle';g.fillText(t,bx,yy-bh/2+1);g.textBaseline='alphabetic';g.globalAlpha=1}
 let T0=performance.now(),clock=0,fps=60,uiT=0;
@@ -1646,7 +1657,7 @@ function frameBody(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fp
   const nb=vis.filter(([p])=>p.c&&p!==ME&&!p.real&&!FR.has(p.c.id)&&!p.follow&&near(p)).sort((a,b)=>Math.hypot(a[0].x-ME.x,a[0].y-ME.y)-Math.hypot(b[0].x-ME.x,b[0].y-ME.y)).slice(0,5).map(v=>v[0]);
   const labd=new Set();LBL.length=0;const meV=vis.find(v=>v[0]===ME);if(meV){label(ME,meV[1],meV[2],true);labd.add(ME)}
   vis.filter(([p])=>p.real&&p!==ME).concat(vis.filter(([p])=>p.c&&p!==ME&&!p.real&&FR.has(p.c.id)&&!p.follow)).concat(vis.filter(([p])=>nb.includes(p))).forEach(([p,sx,sy])=>{if(label(p,sx,sy,false)!==false)labd.add(p)});
-  vis.forEach(([p,sx,sy])=>{if(p.key&&!p.nolbl){const nearS=Math.hypot(p.x-ME.x,p.y-ME.y)<200;if(nearS||p.bubT>0){g.font='700 '+Math.round(10.5*SC)+'px '+FONT;const t2=p.name;const tw=g.measureText(t2).width;const yy=sy-78*SC;const rc=[sx-tw/2-6*SC,yy-12*SC,tw+12*SC,16*SC];if(!LBL.some(r=>rc[0]<r[0]+r[2]&&rc[0]+rc[2]>r[0]&&rc[1]<r[1]+r[3]&&rc[1]+rc[3]>r[1])){LBL.push(rc);g.fillStyle='#2b2340cc';rr(g,rc[0],rc[1],rc[2],rc[3],8*SC);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t2,sx,yy-4*SC);g.textBaseline='alphabetic';labd.add(p)}}}if(p.bub&&p.bubT>0)bubble(p,sx,sy,labd.has(p))});
+  vis.forEach(([p,sx,sy])=>{if(p.key&&!p.nolbl){const nearS=Math.hypot(p.x-ME.x,p.y-ME.y)<200;if(nearS||p.bubT>0){g.font='700 '+Math.round(10.5*SC)+'px '+FONT;const t2=TR(p.name);const tw=g.measureText(t2).width;const yy=sy-78*SC;const rc=[sx-tw/2-6*SC,yy-12*SC,tw+12*SC,16*SC];if(!LBL.some(r=>rc[0]<r[0]+r[2]&&rc[0]+rc[2]>r[0]&&rc[1]<r[1]+r[3]&&rc[1]+rc[3]>r[1])){LBL.push(rc);g.fillStyle='#2b2340cc';rr(g,rc[0],rc[1],rc[2],rc[3],8*SC);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t2,sx,yy-4*SC);g.textBaseline='alphabetic';labd.add(p)}}}if(p.bub&&p.bubT>0)bubble(p,sx,sy,labd.has(p))});
   if(ME.tx!=null){const [tx,ty]=w2s(ME.tx,ME.ty);g.strokeStyle='#7b5cffaa';g.lineWidth=2.5;g.beginPath();g.ellipse(tx,ty,(12+3*Math.sin(clock*6))*SC,5*SC,0,0,7);g.stroke()}}}
 
 /* ───────── 근처 할 일 버튼 ───────── */
@@ -2017,9 +2028,15 @@ const GUIDE=`<div class="gd">
  <div class="gs"><i>💎</i><div><b>토큰 · 결제</b><small>옷·액세서리·소품은 <b>내 게임 토큰</b>으로 사요. 산 옷은 <b>MAKE LIFE 옷장</b>에 바로 들어가요. 백화점에선 LUMINA 카드로 결제하고 L.POINT 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤 <b>게임 토큰 상점</b>에서 평소처럼 충전해요.</small></div></div>
  <div class="gs"><i>💰</i><div><b>돈</b><small>카페·식당·노점 음식, 한복 대여, 꽃다발은 게임 통장의 돈으로 내요.</small></div></div>
  <div class="gs"><i>🧺</i><div><b>보관함 · 수집 마일리지</b><small>산 물건은 손에 들고 다니다 「보관함에 넣기」. 입지 않아도 모은 종류 수로 5·10·20·30·50종마다 💎 선물.</small></div></div>
- <div class="gs"><i>💞</i><div><b>데이트 (성인만)</b><small>게임 나이 19세 이상이면 친구와 데이트·프러포즈·결혼까지. 언제든 헤어지기·신고·차단할 수 있어요.</small></div></div>
- <div class="gs"><i>🤖</i><div><b>지금은 베타</b><small>지금 보이는 사람들은 AI 주민이에요. 진짜 플레이어끼리 만나는 기능은 곧 열려요.</small></div></div></div>`;
-function guideSheet(){sheet(`<h2>📖 광장 안내<button class="x" data-close>✕</button></h2>${GUIDE}`)}
+ <div class="gs"><i>🟢</i><div><b>실제 사람 · AI 주민</b><small>이름 앞에 🟢 가 있으면 실제로 접속한 사람이에요. 나머지는 광장을 꾸며 주는 AI 주민이에요. 전 세계 사람과 만나요. 인사말은 상대 화면에서 그 사람 언어로 보여요.</small></div></div></div>`;
+const GUIDE_EN=`<div class="gd">
+ <div class="gs"><i>🏛️</i><div><b>Explore</b><small>Drag the screen to walk. Visit Gwanghwamun, Gyeongbokgung Palace, the department store, the underground mall, cafés, the bookshop, karaoke and the florist. Use 📍 Places to jump anywhere.</small></div></div>
+ <div class="gs"><i>🤝</i><div><b>Make friends</b><small>You can only befriend <b>🟢 real players</b>. Say <b>👋 hi</b> first — if they say hi back, send a friend request. 🤖 AI residents just say hi.</small></div></div>
+ <div class="gs"><i>🌏</i><div><b>Every language</b><small>Players from all over the world meet here. Greetings and guestbook messages show up in each player's own language.</small></div></div>
+ <div class="gs"><i>🎁</i><div><b>Friend rewards</b><small>3 real friends 💎10 · 5 friends 💎20 · 10 friends 💎50 (once each). Visit friends' homes, leave guestbook messages and 📣 call them over.</small></div></div>
+ <div class="gs"><i>💎</i><div><b>Tokens & money</b><small>Clothes and accessories use your <b>game tokens</b> and go straight to your MAKE LIFE wardrobe. Food and rentals use your game money. If you're short on tokens, you'll see a confirmation first, then the usual token shop.</small></div></div>
+ <div class="gs"><i>🈶</i><div><b>Translations</b><small>Some signs and menus are still in Korean. More translations are on the way!</small></div></div></div>`;
+function guideSheet(){sheet(`<h2>📖 ${LG==='ko'?'광장 안내':'Plaza guide'}<button class="x" data-close>✕</button></h2>${LG==='ko'?GUIDE:GUIDE_EN}`)}
 let ML=null,MLZ=null;const MLS={money:0,tok:0};
 const MLQ=/[?&]ml=1/.test(location.search)&&window.parent!==window;
 // 정식 주소에서 게임 밖으로 바로 열면: 연습 모드(가짜 토큰·결제 흉내) 대신 게임에서 들어오라고 안내
@@ -2034,7 +2051,7 @@ function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz|
  const me=d.me,c=CH.find(x=>x.id===(me&&me.id)||x.id===d.ch);if(c){if(me&&me.fr&&me.sd){const o0={fr:c.fr,sd:c.sd,im:IMG[c.id]};let fb=0;const back=()=>{if(fb++)return;c.fr=o0.fr;c.sd=o0.sd;IMG[c.id]=o0.im;delete ANIM[c.id];loadAnim(c.id);MP.look=null};c.fr=me.fr;c.sd=me.sd;const a=new Image(),b=new Image();[a,b].forEach(im=>{im.onerror=back;im.onload=()=>{if(!im.naturalWidth)back()}});a.src=me.fr;b.src=me.sd;IMG[c.id]={fr:a,sd:b};ANIM[c.id]={};for(const k in me.anim){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=me.anim[k];ANIM[c.id][k]=im}}if(d.name)c.n=d.name;pickId=c.id}
  document.title='MAKE LIFE · 만남의 광장';$('proto').textContent='🏛️ 이름 앞 🟢 는 실제 접속한 사람 · 나머지는 AI 주민이에요';$('proto').style.opacity='0';try{const sd=$('here').closest('.s');sd.innerHTML='<span>🟢 지금 광장 접속 <b id="livn">'+(MLS.pop||1)+'</b>명 <b style="opacity:.5">›</b></span><b id="here" style="display:none"></b><span id="on" style="display:none"></span>'}catch(e){}$('proto').style.top='calc(108px + env(safe-area-inset-top))';
  const bar=document.createElement('div');bar.id='mlBar';bar.innerHTML='<button id="mlHome">🏠 집으로</button><button id="mlGuide">📖 안내</button>';document.body.appendChild(bar);$('mlHome').onclick=()=>{mlSync(1);mlPost({t:'close'})};$('mlGuide').onclick=guideSheet;
- const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.';const pg=$('pickg');if(pg)pg.outerHTML=GUIDE;$('enter').disabled=false;$('enter').textContent='🏛️ 광장 들어가기';
+ const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';if(LG==='ko'){h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.'}else{k.textContent='MAKE LIFE · Meeting Plaza';h.textContent=`Welcome to the plaza, ${c?c.f+' '+c.n:''}!`;p.innerHTML='You enter as your own character. Money, tokens and wardrobe work just like in the game.'}const pg=$('pickg');if(pg)pg.outerHTML=LG==='ko'?GUIDE:GUIDE_EN;$('enter').disabled=false;$('enter').textContent='🏛️ 광장 들어가기';
  updTok();setInterval(()=>mlSync(),2500);mpStart(d);try{const pl=document.querySelector('#top .pl');pl.style.cursor='pointer';pl.style.pointerEvents='auto';pl.style.position='relative';pl.style.zIndex='5';let lt=0;const go=e=>{e.preventDefault();e.stopPropagation();const n=Date.now();if(n-lt<600)return;lt=n;if(ME)openLive()};pl.addEventListener('touchend',go,{passive:false});pl.addEventListener('click',go);pl.addEventListener('pointerdown',e=>e.stopPropagation())}catch(e){}}
 let MLJ='',MLEQ=null;function mlSync(force){if(!ML)return;{const ej=JSON.stringify(W8.eq||{});if(MLEQ===null)MLEQ=ej;else if(ej!==MLEQ){MLEQ=ej;setTimeout(()=>mlPost({t:'rerender'}),300)}}try{MLZ.fr=[...FR].filter(id=>/^u_/.test(id))}catch(e){}const j=JSON.stringify([MLZ,W8.own,W8.eq]);if(force||j!==MLJ){MLJ=j;mlPost({t:'sync',plz:MLZ,own:W8.own,eq:W8.eq})}}
 if(MLQ){const e0=$('enter');e0.disabled=true;e0.textContent='불러오는 중…';
