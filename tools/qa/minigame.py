@@ -20,7 +20,7 @@ res={}
 with sync_playwright() as p:
     br=p.chromium.launch()
     for lg in LANGS:
-        c=br.new_context(viewport={'width':W,'height':780},device_scale_factor=1.5);c.add_init_script(f"localStorage.setItem('ml_lang','{lg}')")
+        c=br.new_context(viewport={'width':W,'height':780},device_scale_factor=1.5);c.add_init_script(f"localStorage.setItem('ml_lang','{lg}');localStorage.setItem('ml_plz_ann','1')")
         pg=c.new_page();errs=[];pg.on('pageerror',lambda x:errs.append(str(x)[:200]))
         pg.goto(IDX);pg.wait_for_timeout(4500)
         pg.evaluate("(()=>{const x=document.querySelector('#pick .ch');x&&x.click()})()");pg.locator('#go').click();pg.wait_for_timeout(2500)

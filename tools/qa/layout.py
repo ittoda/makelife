@@ -15,7 +15,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     for lg in LANGS:
       for W in WS:
-        c=b.new_context(viewport={'width':W,'height':800},device_scale_factor=1.5 if SHOT else 1);c.add_init_script(f"localStorage.setItem('ml_lang','{lg}')")
+        c=b.new_context(viewport={'width':W,'height':800},device_scale_factor=1.5 if SHOT else 1);c.add_init_script(f"localStorage.setItem('ml_lang','{lg}');localStorage.setItem('ml_plz_ann','1')")
         pg=c.new_page();errs=[];pg.on('pageerror',lambda x:errs.append(str(x)[:150]));pg.route(re.compile(r'https://.*'),lambda r:r.abort());pg.goto(URL);pg.wait_for_timeout(3500)
         rep={'pick':pg.evaluate(JS,'#pick')}
         if SHOT: pg.screenshot(path=f'/tmp/qa/lay/{lg}_{W}_pick.png')

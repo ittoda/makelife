@@ -14,7 +14,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     for lg,ch,tag,setup in CASES:
         if sel and tag not in sel: continue
-        c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=1.5);c.add_init_script(f"localStorage.setItem('ml_lang','{lg}')")
+        c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=1.5);c.add_init_script(f"localStorage.setItem('ml_lang','{lg}');localStorage.setItem('ml_plz_ann','1')")
         pg=c.new_page();errs=[];pg.on('pageerror',lambda x:errs.append(str(x)[:200]))
         pg.goto('file://'+__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'../../index.html')));pg.wait_for_timeout(5200)
         ok=pg.evaluate(f"(()=>{{const x=[...document.querySelectorAll('#pick .ch')].find(x=>x.dataset.ch==='{ch}'||x.dataset.c==='{ch}'||x.outerHTML.includes('\"{ch}\"'));if(x)x.click();return !!x}})()")

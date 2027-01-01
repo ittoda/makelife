@@ -13,7 +13,7 @@ JS=r"""()=>{const o=[];document.querySelectorAll('#list .card .info').forEach(in
 with sync_playwright() as p:
     b=p.chromium.launch()
     for lg in LANGS:
-        c=b.new_context(viewport={'width':W,'height':800});c.add_init_script(f"localStorage.setItem('ml_lang','{lg}')")
+        c=b.new_context(viewport={'width':W,'height':800});c.add_init_script(f"localStorage.setItem('ml_lang','{lg}');localStorage.setItem('ml_plz_ann','1')")
         pg=c.new_page();pg.route(re.compile(r'https://.*'),lambda r:r.abort());pg.goto(URL);pg.wait_for_timeout(4000)
         pg.evaluate("[...document.querySelectorAll('#pick .ch')].find(x=>x.outerHTML.includes('\"jakub\"'))?.click()");pg.evaluate("$('go').click()");pg.wait_for_timeout(2300)
         pg.evaluate("['cine','modal'].forEach(i=>{const x=$(i);if(x)x.style.display='none'});S.tut=99;fireEvent=()=>{};S.round=2;S.house=4;S.money=4e9;S.tok=3000;S.jobs={sig:8};applyNation();render()")
