@@ -132,7 +132,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 </head>
 <body>
 <canvas id="cv" aria-label="만남의 광장. 화면을 끌면 걷고, 사람을 누르면 친구 신청을 할 수 있어요."></canvas>
-<div id="top"><div class="pl"><h1 id="ttl">🇰🇷 서울 · 광화문광장</h1><div class="s"><span>🟢 여기 <b id="here">0</b>명</span><span>전체 <span id="on">0</span>명 접속</span><span id="clk"></span></div></div><div class="chip" id="fc" style="display:none">🤝 0</div><div class="chip" id="mn">💰 30만 원</div><div class="chip" id="tk">💎 1,000</div></div>
+<div id="top"><div class="pl"><h1 id="ttl">🇰🇷 서울 · 광화문광장</h1><div class="s"><span>🟢 여기 <b id="here">0</b>명</span><span>전체 <span id="on">0</span>명 접속</span><span id="clk"></span></div></div><div class="chip" id="fc" style="display:none">🤝 0</div><div class="chip" id="mn" style="pointer-events:auto;cursor:pointer">💰 30만 원</div><div class="chip" id="tk" style="pointer-events:auto;cursor:pointer">💎 1,000</div></div>
 <div id="proto">시제품 · 지금 보이는 사람들은 연습용 가상 접속자예요</div>
 <div id="fol"></div>
 <div id="acts"></div><div id="tryBar"></div>
@@ -1028,7 +1028,7 @@ function leafTreeCv(c1,c2,c3){return cache(100,130,g=>{g.fillStyle='rgba(0,0,0,.
  const b=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};[[50,48,34,c1],[26,60,20,c1],[74,60,20,c1],[36,36,22,c2],[64,34,22,c2],[50,22,18,c2],[42,30,10,c3],[60,46,8,c3],[30,52,7,c3]].forEach(([x,y,r,c])=>b(x,y,r,c))})}
 function wallV(h){return cache(34,h,g=>{g.fillStyle='#d6cdb6';g.fillRect(6,0,22,h);for(let y=10;y<h;y+=36){g.fillStyle=DC.red;g.fillRect(8,y,18,4)}g.fillStyle=DC.roof;g.fillRect(0,0,34,8);g.fillStyle=DC.roof;g.fillRect(2,0,30,h*0+6)})}
 (()=>{const W=1400,H=2700;const S=scene('palace',{name:'경복궁',ic:'🏯',kind:'palace',W,H,wallH:240,title:'🏯 경복궁',meet:true,cap:12,moods:['📸','😍','🏯','✨','👘']});
- const CX=700;const Y={hung:2340,stream:2110,geunjeongmun:1900,court0:1180,hall:1450,sajeong:1070,gangnyeong:820,pond:[60,560,600,1120],hyang:[820,240,1230,600]};
+ const CX=700;const Y={hung:2340,stream:2110,geunjeongmun:1900,court0:1180,hall:1450,sajeong:1070,gangnyeong:820,pond:[100,560,500,1120],hyang:[880,310,1240,610]};
  groundOf(S,1,g=>{const gr=g.createLinearGradient(0,0,0,240);gr.addColorStop(0,'#8ec5f0');gr.addColorStop(1,'#dcefff');g.fillStyle=gr;g.fillRect(0,0,W,260);
   g.fillStyle='#9bb8a2';g.beginPath();g.moveTo(0,190);g.bezierCurveTo(300,100,520,30,760,30);g.bezierCurveTo(960,30,1150,110,1400,150);g.lineTo(1400,260);g.lineTo(0,260);g.fill();g.fillStyle='#86a68f';for(let i=0;i<40;i++){g.beginPath();g.arc(i*36,170+Math.sin(i)*14+Math.abs(i-20)*2.4,15,0,7);g.fill()}
   // 마당 흙·박석
@@ -1394,7 +1394,7 @@ function openFriends(){const list=[...FR].map(id=>PPL.find(p=>p.c.id===id)).filt
 const PL_LIST=[['plaza','광화문광장','🏛️'],['hall','세종문화회관 대극장','🎭'],['book','책방 오늘','📚'],['cafe','달빛 로스터리','☕'],['rest','소담 한식당','🍚'],['cvs','편의점 루미24','🏪'],['palace','경복궁 근정전','🏯'],['flower','꽃다방 플라워','💐'],['optical','맑은안경','👓'],['d1','루미나 백화점 1층','🛍️'],['d2','백화점 2층 패션','👗'],['boutique','LUMI 부티크 (2층)','👗'],['shoes','스텝 슈즈 (2층)','👟'],['toys','토이 아일랜드 (2층)','🧸'],['b1','백화점 B1 푸드코트','🍜'],['cafe2','구름 커피','☕'],['chick','바삭바삭 치킨','🍗'],['karaoke','노래방 별빛','🎤'],['bakery','밀담 베이커리','🥐'],['arc','광화문 지하상가','🚇']];
 function openPlaces(){sheet(`<h2>📍 갈 수 있는 곳<button class="x" data-close>✕</button></h2><div class="sub">누르면 바로 가요. 같이 다니는 친구도 함께 와요. 🤝 표시가 있는 곳에서 친구 신청을 할 수 있어요.</div>`+PL_LIST.map(([id,n,ic])=>`<div class="row"><div class="ic">${ic}</div><div class="t"><b>${n}${ME.sc===id?' · 지금 여기':''}</b><small>${SCN[id].meet?'🤝 친구 만들기 · ':''}${scenePop(id)}명 있어요${[...FR].some(f=>{const p=PPL.find(q=>q.c.id===f);return p&&p.sc===id})?' · 💗 친구 있음':''}</small></div><button class="go" data-g="${id}">가기</button></div>`).join(''));
  $('panel').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeSheet();if(b.dataset.g!==ME.sc)goScene(b.dataset.g)})}
-$('bF').onclick=openFriends;$('bBag').onclick=()=>openBag();$('bP').onclick=openPlaces;$('bMe').onclick=()=>openMe();
+$('bF').onclick=openFriends;$('tk').onclick=()=>tokShop();$('mn').onclick=()=>moneyInfo();$('bBag').onclick=()=>openBag();$('bP').onclick=openPlaces;$('bMe').onclick=()=>openMe();
 $('bW').onclick=()=>{say(ME,'👋 안녕하세요!',2.4);let n=0;PPL.forEach(p=>{if(p!==ME&&here(p)&&Math.hypot(p.x-ME.x,p.y-ME.y)<190){n++;setTimeout(()=>{say(p,hello(p.c),2.6);if(!p.seat&&!p.follow){p.meet=ME;p.wait=2.6;p.dir=ME.x>p.x?1:-1;p.side=true}},300+Math.random()*900)}});if(!n)toast('주변에 사람이 없어요. 조금 더 걸어가 볼까요?')};
 
 /* ───────── 방명록 ───────── */
@@ -1476,6 +1476,12 @@ function wearLayers(p,side){const e=eqNow(p);const W=WEAR[p.c.id];if(!e||!W)retu
 const MEIMG={};
 function meImg(){const e=eqNow(ME);if(!e||!WEAR[ME.c.id])return ME.c.fr;const key=ME.c.id+JSON.stringify(e);if(MEIMG[key])return MEIMG[key];
  const c=document.createElement('canvas');c.width=180;c.height=202;const x=c.getContext('2d');const w=wearLayers(ME,false);try{x.drawImage(w.base||IMG[ME.c.id].fr,0,0,180,202);w.L.forEach(im=>x.drawImage(im,0,0,180,202));MEIMG[key]=c.toDataURL('image/png')}catch(err){return ME.c.fr}return MEIMG[key]}
+const TPACK=[['💎 토큰 한 줌',100,'₩1,100',''],['💎 토큰 주머니',550,'₩5,500','+10% 보너스'],['💎 토큰 상자',3300,'₩29,000','+25% 보너스'],['💎 토큰 금고',6600,'₩55,000','+30% 보너스 · 최고 가치']];
+function tokShop(need){sheet(`<h2>💎 토큰 상점<button class="x" data-close>✕</button></h2><div class="sub">${need?`💎 ${need.toLocaleString()}개가 더 필요해요. `:''}지금 💎 <b>${W8.tok.toLocaleString()}</b>개 · 옷·신발·액세서리·한복 사기에 써요.</div>
+ <div class="menu">${TPACK.map((p,i)=>`<button data-tp="${i}" style="${i===3?'border-color:#d4a04a;box-shadow:0 0 0 2px #f4d58a':''}"><i>${['💎','👛','🎁','🏦'][i]}</i><span style="flex:1"><b>${p[0]} · ${p[1].toLocaleString()}개</b><small>${p[3]||'가볍게 시작하기'}</small></span><b style="background:var(--pink);color:#fff;border-radius:12px;padding:8px 11px;font-size:13.5px">${p[2]}</b></button>`).join('')}</div>
+ <div class="sub" style="margin-top:10px;font-size:12px;line-height:1.6">실제 버전에선 MAKE LIFE와 똑같이 앱스토어·구글플레이 결제로 바로 충전되고, 광장과 게임에서 같은 토큰을 써요. 시제품이라 지금은 가짜로 충전돼요.</div>`);
+ $('panel').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const p=TPACK[+b.dataset.tp];$('fadeT').textContent='💳 결제하는 중…';$('fade').classList.add('on');setTimeout(()=>{$('fade').classList.remove('on');W8.tok+=p[1];updTok();closeSheet();toast(`💎 ${p[1].toLocaleString()}개 충전 완료! (시제품)`);say(ME,'💎✨',2)},800)})}
+function moneyInfo(){sheet(`<h2>💰 내 돈<button class="x" data-close>✕</button></h2><div class="sub">MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한복을 빌리고, 꽃을 살 때 써요. <b>지금 ${won(W8.money)}</b></div><div class="sub" style="font-size:12.5px">실제 버전에선 게임 통장과 같은 돈이고, 내 나라 통화로 보여요. 돈이 모자라면 게임에서 더 벌어 오면 돼요.</div><button class="btn" style="width:100%" id="goTok">💎 토큰 상점 가기</button>`);$('goTok').onclick=()=>tokShop()}
 function updTok(){$('tk').textContent='💎 '+W8.tok.toLocaleString();updMoney()}
 /* 돈: 시제품은 원화. 실제 버전은 MAKE LIFE moneyFmt로 내 나라 통화(언어·지역 기준)로 보여요 */
 function won(n){n=Math.round(n);if(n<10000)return n.toLocaleString()+'원';const m=Math.floor(n/10000),r=n%10000;return m.toLocaleString()+'만'+(r?' '+r.toLocaleString()+'원':' 원')}
@@ -1493,7 +1499,7 @@ function shop(slots,title){loadWear(ME.c.id);const fem=!!(DATA.gender||{})[ME.c.
  P.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.try);TRY={id:s[0],slot:s[1]};closeSheet();showTry();reactWear(s)});
  P.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy,()=>shop(slots,title)));
  P.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.on);if(W8.eq[s[1]]===s[0])delete W8.eq[s[1]];else W8.eq[s[1]]=s[0];shop(slots,title)})}
-function buy(id,after){const s=ITEM(id);if(W8.own[id]){after&&after();return}if(W8.tok<s[4]){toast('💎 토큰이 부족해요 (시제품)');return}
+function buy(id,after){const s=ITEM(id);if(W8.own[id]){after&&after();return}if(W8.tok<s[4]){tokShop(s[4]-W8.tok);return}
  W8.tok-=s[4];W8.own[id]=1;W8.eq[s[1]]=id;if(TRY&&TRY.id===id)TRY=null;updTok();showTry();say(ME,s[2]+' ✨',2.6);toast(`${s[2]} ${s[3]}를 샀어요! 바로 입었어요`);after&&after()}
 function reactWear(s){say(ME,s[2]+' 어때?',3);const f=PPL.filter(p=>p.sc===ME.sc&&p!==ME&&(p.follow||Math.hypot(p.x-ME.x,p.y-ME.y)<170)).slice(0,4);f.forEach((p,i)=>setTimeout(()=>say(p,pick(['😍 잘 어울려!','👍 멋져요!','✨ 찰떡이에요','💯 사요 사요!']),2.6),700+i*500));if(f.some(p=>LOVE.id===p.c.id))loveUp(8,'옷을 골라 줬어요')}
 function showTry(){const b=$('tryBar');if(!TRY||W8.rent){b.style.display='none';return}const s=ITEM(TRY.id);b.style.display='flex';b.innerHTML=`<span>${s[2]} ${s[3]} 입어 보는 중</span><button id="tbBuy">💎${s[4]} 사기</button><button id="tbOff" class="b2">벗기</button>`;$('tbBuy').onclick=()=>buy(s[0]);$('tbOff').onclick=()=>{TRY=null;showTry()}}
@@ -1532,7 +1538,7 @@ $('enter').onclick=()=>{
  toast('화면을 끌면 걸어요 · 가게에 들어가면 친구를 사귈 수 있어요')};
 function tick(){const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 tick();setInterval(tick,20000);
-window.__plaza={openBag,rentHanbok,W8,cart,LOVE,shop,buy,askDate,propose,wedding,block,loveUp,meImg,w2s:(x,y)=>w2s(x,y),tap:(x,y)=>tap(x,y),incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
+window.__plaza={tokShop,openBag,rentHanbok,W8,cart,LOVE,shop,buy,askDate,propose,wedding,block,loveUp,meImg,w2s:(x,y)=>w2s(x,y),tap:(x,y)=>tap(x,y),incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
 requestAnimationFrame(frame);
 })();
 </script>
