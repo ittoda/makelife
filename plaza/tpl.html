@@ -1521,7 +1521,11 @@ function bubble(p,x,y,lab){const t=p.bub;const big=[...t].length<=2;g.font=(big?
  const bx=Math.max(bw/2+6,Math.min(W-bw/2-6,x));g.globalAlpha=Math.min(1,p.bubT*3);g.fillStyle='#fff';rr(g,bx-bw/2,yy-bh,bw,bh,12*SC);g.fill();g.beginPath();g.moveTo(x-5*SC,yy-1);g.lineTo(x+5*SC,yy-1);g.lineTo(x,yy+7*SC);g.fill();
  g.fillStyle='#2b2340';g.textAlign='center';g.textBaseline='middle';g.fillText(t,bx,yy-bh/2+1);g.textBaseline='alphabetic';g.globalAlpha=1}
 let T0=performance.now(),clock=0,fps=60,uiT=0;
-function frame(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fps*.95+(1/Math.max(dt,.001))*.05;
+/* 기기마다 그림이 덜 준비돼도 멈추지 않게: 깨진 그림·빈 캔버스는 건너뛰어요 */
+(()=>{const P=CanvasRenderingContext2D.prototype,_di=P.drawImage;P.drawImage=function(im){try{if(!im)return;if(im instanceof HTMLImageElement&&(!im.complete||!im.naturalWidth))return;if(im instanceof HTMLCanvasElement&&(!im.width||!im.height))return;return _di.apply(this,arguments)}catch(e){FERR(e)}}})();
+let FERRN=0;function FERR(e){if(FERRN++)return;const m=String((e&&e.message)||e).slice(0,140);try{if(window.parent!==window)window.parent.postMessage({plz:1,t:'err',m:'draw: '+m},'*')}catch(x){}console.warn('plaza draw',m)}
+function frame(now){requestAnimationFrame(frame);try{frameBody(now)}catch(e){FERR(e)}}
+function frameBody(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fps*.95+(1/Math.max(dt,.001))*.05;
  const S=CUR();
  if(ME&&!busy){let mx=JOY.x,my=JOY.y;
   if(!drag&&ME.tx!=null&&!ME.seat){const dx=ME.tx-ME.x,dy=ME.ty-ME.y,d=Math.hypot(dx,dy);
@@ -1555,7 +1559,7 @@ function frame(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fp
    if(p.sipT>0){if(p.tray&&p.seat&&p.seat.tbl){const tb=p.seat.tbl,fx=p.seat.x+(tb[0]-p.seat.x)*.42,fy=tb[1]-3;L.push({y:tb[1]+15,f:()=>{const [a,b]=w2s(fx,fy);foodDraw(a,b,'',1,1)}})}}else if(p.seat&&p.seat.tbl){const tb=p.seat.tbl,fx=p.seat.x+(tb[0]-p.seat.x)*.42,fy=tb[1]-3;L.push({y:tb[1]+15,f:()=>{const [a,b]=w2s(fx,fy);foodDraw(a,b,FD,1,p.tray)}})}
    else L.push({y:p.y+.01,f:()=>{const bob=Math.abs(Math.sin(p.ph))*2.4*p.walk;p.tray?foodDraw(sx,sy-26*SC-bob*SC,FD,0,1):foodDraw(sx+(p.dir<0&&p.walk>.2&&p.side?-19:19)*SC,sy-24*SC-bob*SC,FD,0)}})}});
  (S.bots||[]).forEach(bt=>{const r=bt.pos(clock);const [sx,sy]=w2s(r[0],r[1]);if(sx<-80||sx>W+80||sy<-40||sy>H+120)return;L.push({y:r[1],f:()=>bt.kind[0]==='k'?kidDraw(bt.kind.slice(2),sx,sy,clock,r[3]||0,r[2]<0):robotDraw(bt.kind,sx,sy,clock)})});
- L.sort((a,b)=>a.y-b.y);L.forEach(o=>o.f());
+ L.sort((a,b)=>a.y-b.y);L.forEach(o=>{try{o.f()}catch(e){FERR(e)}});
  if(S.fxTop)S.fxTop(g,clock);
  if(S.kind!=='out'&&S.vg){g.fillStyle=S.vg;g.fillRect(0,0,W,H)}
  if(ME){const near=p=>Math.hypot(p.x-ME.x,p.y-ME.y)<170;
@@ -1563,8 +1567,7 @@ function frame(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fp
   const labd=new Set();LBL.length=0;const meV=vis.find(v=>v[0]===ME);if(meV){label(ME,meV[1],meV[2],true);labd.add(ME)}
   vis.filter(([p])=>p.c&&p!==ME&&FR.has(p.c.id)&&!p.follow).concat(vis.filter(([p])=>nb.includes(p))).forEach(([p,sx,sy])=>{if(label(p,sx,sy,false)!==false)labd.add(p)});
   vis.forEach(([p,sx,sy])=>{if(p.key&&!p.nolbl){const nearS=Math.hypot(p.x-ME.x,p.y-ME.y)<200;if(nearS||p.bubT>0){g.font='700 '+Math.round(10.5*SC)+'px '+FONT;const t2=p.name;const tw=g.measureText(t2).width;const yy=sy-78*SC;const rc=[sx-tw/2-6*SC,yy-12*SC,tw+12*SC,16*SC];if(!LBL.some(r=>rc[0]<r[0]+r[2]&&rc[0]+rc[2]>r[0]&&rc[1]<r[1]+r[3]&&rc[1]+rc[3]>r[1])){LBL.push(rc);g.fillStyle='#2b2340cc';rr(g,rc[0],rc[1],rc[2],rc[3],8*SC);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t2,sx,yy-4*SC);g.textBaseline='alphabetic';labd.add(p)}}}if(p.bub&&p.bubT>0)bubble(p,sx,sy,labd.has(p))});
-  if(ME.tx!=null){const [tx,ty]=w2s(ME.tx,ME.ty);g.strokeStyle='#7b5cffaa';g.lineWidth=2.5;g.beginPath();g.ellipse(tx,ty,(12+3*Math.sin(clock*6))*SC,5*SC,0,0,7);g.stroke()}}
- requestAnimationFrame(frame)}
+  if(ME.tx!=null){const [tx,ty]=w2s(ME.tx,ME.ty);g.strokeStyle='#7b5cffaa';g.lineWidth=2.5;g.beginPath();g.ellipse(tx,ty,(12+3*Math.sin(clock*6))*SC,5*SC,0,0,7);g.stroke()}}}
 
 /* ───────── 근처 할 일 버튼 ───────── */
 let actKey='#';
@@ -1941,11 +1944,11 @@ function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz|
  Object.defineProperty(W8,'tok',{get:()=>MLS.tok,set:v=>{const dt=v-MLS.tok;MLS.tok=v;if(dt)mlPost({t:'d',dt})}});
  ['goods','lp','bags','hold','got'].forEach(k=>Object.defineProperty(W8,k,{get:()=>MLZ[k],set:v=>{MLZ[k]=v}}));
  W8.own=d.own||{};W8.eq=d.eq||{};W8.adult=(d.age||0)>=19;window.__MLB={won:wonKR};
- const me=d.me,c=CH.find(x=>x.id===(me&&me.id)||x.id===d.ch);if(c){if(me){c.fr=me.fr;c.sd=me.sd;const a=new Image();a.src=me.fr;const b=new Image();b.src=me.sd;IMG[c.id]={fr:a,sd:b};ANIM[c.id]={};for(const k in me.anim){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=me.anim[k];ANIM[c.id][k]=im}}if(d.name)c.n=d.name;pickId=c.id}
+ const me=d.me,c=CH.find(x=>x.id===(me&&me.id)||x.id===d.ch);if(c){if(me&&me.fr&&me.sd){const o0={fr:c.fr,sd:c.sd,im:IMG[c.id]};let fb=0;const back=()=>{if(fb++)return;c.fr=o0.fr;c.sd=o0.sd;IMG[c.id]=o0.im;delete ANIM[c.id];loadAnim(c.id);MP.look=null};c.fr=me.fr;c.sd=me.sd;const a=new Image(),b=new Image();[a,b].forEach(im=>{im.onerror=back;im.onload=()=>{if(!im.naturalWidth)back()}});a.src=me.fr;b.src=me.sd;IMG[c.id]={fr:a,sd:b};ANIM[c.id]={};for(const k in me.anim){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=me.anim[k];ANIM[c.id][k]=im}}if(d.name)c.n=d.name;pickId=c.id}
  document.title='MAKE LIFE · 만남의 광장';$('proto').textContent='🏛️ 이름 앞 🟢 는 실제 접속한 사람 · 나머지는 AI 주민이에요';try{const sd=$('here').closest('.s');sd.innerHTML='<span>🟢 지금 광장 접속 <b id="livn">'+(MLS.pop||1)+'</b>명 <b style="opacity:.5">›</b></span><b id="here" style="display:none"></b><span id="on" style="display:none"></span>'}catch(e){}$('proto').style.top='calc(108px + env(safe-area-inset-top))';
  const bar=document.createElement('div');bar.id='mlBar';bar.innerHTML='<button id="mlHome">🏠 집으로</button><button id="mlGuide">📖 안내</button>';document.body.appendChild(bar);$('mlHome').onclick=()=>{mlSync(1);mlPost({t:'close'})};$('mlGuide').onclick=guideSheet;
  const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.';const pg=$('pickg');if(pg)pg.outerHTML=GUIDE;$('enter').disabled=false;$('enter').textContent='🏛️ 광장 들어가기';
- updTok();setInterval(()=>mlSync(),2500);mpStart(d);try{const pl=document.querySelector('#top .pl');pl.style.cursor='pointer';pl.addEventListener('click',()=>{if(ME)openLive()})}catch(e){}}
+ updTok();setInterval(()=>mlSync(),2500);mpStart(d);try{const pl=document.querySelector('#top .pl');pl.style.cursor='pointer';pl.style.pointerEvents='auto';pl.addEventListener('click',()=>{if(ME)openLive()})}catch(e){}}
 let MLJ='';function mlSync(force){if(!ML)return;try{MLZ.fr=[...FR].filter(id=>!ME||id!==ME.c.id)}catch(e){}const j=JSON.stringify([MLZ,W8.own,W8.eq]);if(force||j!==MLJ){MLJ=j;mlPost({t:'sync',plz:MLZ,own:W8.own,eq:W8.eq})}}
 if(MLQ){const e0=$('enter');e0.disabled=true;e0.textContent='불러오는 중…';
  window.addEventListener('message',e=>{const d=e.data;if(!d||!d.plz)return;if(d.t==='init')mlInit(d);else if(d.t==='pop'){if(MP.on&&MP.n)return;MLS.pop=Math.max(1,+d.n||1);const l=document.getElementById('livn');if(l)l.textContent=MLS.pop.toLocaleString()}else if(d.t==='state'||d.t==='back'){MLS.money=d.money;MLS.tok=d.tok;updTok();if(d.t==='back')toast(`💎 지금 토큰 ${MLS.tok.toLocaleString()}개`)}});
@@ -1955,9 +1958,9 @@ if(MLQ){const e0=$('enter');e0.disabled=true;e0.textContent='불러오는 중…
 const MP={ws:null,rid:null,P:new Map(),last:'',lt:0,tries:0,on:false};
 function mpUrl(){const q=location.search.match(/[?&]ws=([^&]+)/);return q?decodeURIComponent(q[1]):'wss://matgo-online.onrender.com/ws/plaza'}
 function mpSend(o){try{if(MP.ws&&MP.ws.readyState===1)MP.ws.send(JSON.stringify(o))}catch(e){}}
-function mpStart(d){if(!ML||!d.did||!d.me)return;MP.did=d.did;MP.look={fr:d.me.fr,sd:d.me.sd,anim:d.me.anim||{}};mpConnect()}
+function mpStart(d){if(!ML||!d.did)return;MP.did=d.did;MP.look=d.me&&d.me.fr?{fr:d.me.fr,sd:d.me.sd,anim:d.me.anim||{}}:null;setTimeout(mpConnect,1200)}
 function mpConnect(){if(!ME){setTimeout(mpConnect,800);return}let ws;try{ws=new WebSocket(mpUrl())}catch(e){return}MP.ws=ws;
- ws.onopen=()=>{MP.tries=0;MP.on=true;mpSend({t:'join',did:MP.did,n:ME.c.n,f:ME.c.f,look:MP.look,sc:ME.sc,x:ME.x,y:ME.y,dir:ME.dir})};
+ ws.onopen=()=>{MP.tries=0;MP.on=true;const lk=MP.look||{fr:ME.c.fr,sd:ME.c.sd,anim:{}};mpSend({t:'join',did:MP.did,n:ME.c.n,f:ME.c.f,look:lk,sc:ME.sc,x:ME.x,y:ME.y,dir:ME.dir})};
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}mpOn(m)};
  ws.onclose=()=>{MP.on=false;for(const rid of [...MP.P.keys()])mpLeave(rid);MP.tries++;setTimeout(mpConnect,Math.min(30000,1500*MP.tries))}}
 function mpLook(id,look){const a=new Image();a.src=look.fr;const b=new Image();b.src=look.sd;IMG[id]={fr:a,sd:b};ANIM[id]={};for(const k in (look.anim||{})){const im=new Image();im.src=look.anim[k];ANIM[id][k]=im}}
