@@ -1374,7 +1374,7 @@ function drawPerson(p,x,y){let ps=poseOf(p);let src=frameImg(p,ps);if(!src){ps=p
     const im=pick2(W[id],[side?'sd':'fr']);if(im)L.push([im,seated?7*72/90:0])})}}
  if(b0&&b0.complete)g.drawImage(b0,-w/2,-h*.922,w,h);L.forEach(o=>{const im=o.length?o[0]:o,dy=o.length?o[1]*SC:0;g.drawImage(im,-w/2,-h*.922+dy,w,h)});
  if(p===ME&&W8.hold&&GD[W8.hold]&&!p.food){const hx=(seated?16:side?7:20)*SC,hy=(seated?-22:-29)*SC,big=/^(bq_|fl_)/.test(W8.hold);g.save();if(side&&p.dir<0)g.scale(-1,1);g.font=Math.round((big?22:17)*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(GD[W8.hold][0],side&&p.dir<0?-hx:hx,hy);g.restore()}
- if(p===ME&&W8.bags&&W8.bags.length){W8.bags.forEach((b,i0)=>{const i=W8.hold&&!p.food?1:i0;const bx=(seated?(i?-24:24):(side?(i?-2:4):(i?-18.5:18.5)))*SC,by=(seated?-9:-21.5)*SC;const sw=seated?0:Math.sin(p.ph*2+i*1.3)*.32*Math.min(1,p.walk)+Math.sin(clock*1.7+i)*.04;bagDraw(bx,by,b,sw)})}
+ if(p===ME&&W8.bags&&W8.bags.length){W8.bags.forEach((b,i0)=>{const i=W8.hold&&!p.food?1:i0;const bx=(seated?(i?-24:24):(side?(i?-2:4):(i?-18.5:18.5)))*SC,by=(seated?-7:-16)*SC;const sw=seated?0:Math.sin(p.ph*2+i*1.3)*.32*Math.min(1,p.walk)+Math.sin(clock*1.7+i)*.04;bagDraw(bx,by,b,sw)})}
  if(p.sipT>0&&p.food&&!p.eaten){const hx=-4.5*SC,hy=(seated?-29.6:-35.2)*SC;g.font=Math.round(13*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(p.food,hx,hy);g.textBaseline='alphabetic'}
  g.restore();
  if(LOVE.id&&p.c.id===LOVE.id&&here(p)){g.font=Math.round(12*SC)+'px '+FONT;g.textAlign='center';g.fillText(LOVE.st===3?'💍':'💞',x+22*SC,y-60*SC)}}
