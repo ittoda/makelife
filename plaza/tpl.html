@@ -138,7 +138,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
  <h1>누구로 광장에 나갈까요?</h1>
  <p>광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 같은 곳에 들어온 사람끼리 친구 신청을 하고(수락·거절), 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집에 놀러 가 방명록을 남겨요.</p>
  <div class="grid" id="pickg"></div>
- <button class="btn" id="enter">광장으로 나가기</button>
+ <button class="btn" id="enter">🏛️ 광장 들어가기</button>
 </div></div>
 <script>
 const DATA=/*DATA*/;
@@ -212,7 +212,7 @@ function sideWalls(S,wallH){solid(S,0,0,S.W,wallH);solid(S,0,0,12,S.H);solid(S,S
 function sideWallDraw(g,W,H,col){g.fillStyle=col;g.fillRect(0,0,10,H);g.fillRect(W-10,0,10,H);g.fillRect(0,H-8,W,8)}
 function doorMat(g,x,y,label){g.fillStyle='#8a6a4a';rr(g,x-34,y-16,68,22,4);g.fill();g.fillStyle='#fff8';g.font='700 10px '+FONT;g.textAlign='center';g.fillText(label||'출입구',x,y-1)}
 function tableSet(S,x,y,col,round,stool){const t=tableCv(col,round),s=stoolCv(stool||'#a8744f');
- prop(S,s,x-33,y-36,26,30,y-11);prop(S,s,x+7,y-36,26,30,y-11);seat(S,x-20,y-9,-18);seat(S,x+20,y-9,-18);
+ prop(S,s,x-37,y-36,26,30,y-11);prop(S,s,x+11,y-36,26,30,y-11);seat(S,x-24,y-9,-18);seat(S,x+24,y-9,-18);
  prop(S,t,x-38,y-14,76,44,y+14);solid(S,x-32,y-2,64,22)}
 function winDeco(g,x,y,w,h){g.fillStyle='#bfe0f5';g.fillRect(x,y,w,h);g.fillStyle='#ffffff77';g.fillRect(x+6,y,10,h);g.strokeStyle='#ffffff';g.lineWidth=4;g.strokeRect(x,y,w,h);g.beginPath();g.moveTo(x+w/2,y);g.lineTo(x+w/2,y+h);g.stroke()}
 function menuBoard(g,x,y,w,h,title,lines){g.fillStyle='#2b2b2b';rr(g,x,y,w,h,6);g.fill();g.strokeStyle='#8a6a4a';g.lineWidth=4;g.stroke();txt(g,title,x+w/2,y+20,13,'#f3e3c8');lines.forEach((l,i)=>txt(g,l,x+12,y+40+i*17,11.5,'#fff',600,'left'))}
@@ -260,11 +260,11 @@ OUTB.forEach(b=>{if(b.to)b.door={x:b.x+b.w/2,y:b.y+b.h}});
 const TREES=[],BENCH=[],LAMPS=[];
 for(let y=430;y<1860;y+=110){if(y>880&&y<1160)continue;TREES.push([300,y]);TREES.push([700,y])}
 [[300,1000],[300,1080],[700,1000],[700,1080]].forEach(p=>TREES.push(p));
-for(let y=480;y<1850;y+=220){BENCH.push([378,y+50,1]);BENCH.push([622,y+50,-1])}
-for(let y=520;y<1850;y+=220){LAMPS.push([445,y]);LAMPS.push([555,y])}
+{let k=0;for(let y=480;y<1850;y+=220,k++){const by=y+50;if(Math.abs(by-780)<90||Math.abs(by-1380)<80){BENCH.push([380,by,2]);BENCH.push([620,by,2]);continue}BENCH.push([392,by,[2,3,4][k%3]]);BENCH.push([608,by,[4,2,3][k%3]])}}
+for(let y=630;y<1850;y+=220){LAMPS.push([445,y]);LAMPS.push([555,y])}
 for(let x=60;x<1000;x+=130){if(x>380&&x<640)continue;TREES.push([x,2540])}
 for(let x=60;x<1000;x+=110)TREES.push([x,2960]);
-[[300,2880],[700,2880]].forEach(([x,y])=>BENCH.push([x,y,1]));
+[[300,2880,4],[700,2880,3]].forEach(b=>BENCH.push(b));
 groundOf(P,1.25,g=>{
  let gr=g.createLinearGradient(0,0,0,240);gr.addColorStop(0,'#8ec5f0');gr.addColorStop(1,'#d7ecfb');g.fillStyle=gr;g.fillRect(0,0,P.W,260);
  g.fillStyle='#7f9f86';g.beginPath();g.moveTo(0,200);g.bezierCurveTo(150,120,260,60,420,40);g.bezierCurveTo(520,28,600,70,700,90);g.bezierCurveTo(820,110,920,150,1000,170);g.lineTo(1000,260);g.lineTo(0,260);g.fill();
@@ -336,7 +336,7 @@ prop(P,SEJONG,SEJ.x-65,SEJ.y-140,130,160,SEJ.y+14);solid(P,SEJ.x-52,SEJ.y-46,104
 prop(P,YISUN,YI.x-45,YI.y-212,90,230,YI.y+14);solid(P,YI.x-34,YI.y-30,68,44);solid(P,YI.x-120,YI.y+40,240,22);
 TREES.forEach(([x,y])=>{prop(P,TREE,x-35,y-92,70,96,y);solid(P,x-9,y-6,18,10)});
 LAMPS.forEach(([x,y])=>prop(P,LAMP,x-10,y-88,20,90,y));
-BENCH.forEach(([x,y])=>benchSeats(P,x-35,y,70,2,'#a8835c'));
+BENCH.forEach(([x,y,n])=>{const w=n*46+8;benchSeats(P,x-w/2,y,w,n,'#a8835c')});
 const NYT=treeNY();prop(P,NYT,455,2420,90,150,2566);solid(P,470,2540,60,26);
 prop(P,cartCv('떡볶이','#d94b3b','🍢'),620,2460,90,90,2548);solid(P,626,2520,78,28);act(P,{x:665,y:2570,label:'🍢 떡볶이 사 먹기',fn:()=>{eat('🍢','떡볶이')}});
 prop(P,cartCv('붕어빵','#e09f3e','🐟'),290,2460,90,90,2548);solid(P,296,2520,78,28);act(P,{x:335,y:2570,label:'🐟 붕어빵 사 먹기',fn:()=>{eat('🐟','붕어빵')}});
@@ -419,7 +419,7 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
   drawStairs(g,1240,180,140,110,'up','⬆️ 광장으로');g.fillStyle='#3a3f46';g.fillRect(0,250,14,120);g.fillStyle='#5b3a7a';rr(g,18,270,130,26,8);g.fill();txt(g,'← 🛍️ 백화점 B1',83,288,12,'#fff')});
  solid(S,0,0,S.W,170);solid(S,0,S.H-10,S.W,10);solid(S,S.W-10,0,10,S.H);solid(S,0,0,10,250);solid(S,0,370,10,70);solid(S,1240,170,6,60);
  [['🥐','빵집'],['📒','문구점'],['🧦','양말가게'],['📱','폰케이스'],['💐','꽃집'],['🎮','오락실']].forEach(([ic,n],i)=>act(S,{x:225+i*180,y:200,r:46,label:ic+' '+n+' 구경하기',fn:()=>browse(n,ic)}));
- [[300,330],[660,330],[1020,330]].forEach(([x,y])=>benchSeats(S,x-20,y,80,2,'#8a6a4a'));
+ [[300,330,2],[660,330,3],[1020,330,2]].forEach(([x,y,n])=>{const w=n*46+8;benchSeats(S,x-w/2+20,y,w,n,'#8a6a4a')});
  portal(S,{x:1310,y:300,to:'plaza',tx:500,ty:2760,label:'⬆️ 광장 거리로 올라가기',kind:'up'});
  portal(S,{x:40,y:310,to:'b1',tx:60,ty:620,label:'🛍️ 백화점 지하로 가기',kind:'door'});S.spawn=[1300,330]})();
 
@@ -666,11 +666,13 @@ cv.addEventListener('pointerdown',e=>{if(!ME)return;drag={id:e.pointerId,x:e.cli
 cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,d=Math.hypot(dx,dy);if(d>12)drag.mv=true;if(drag.mv){if(ME.seat)standUp(ME);const k=Math.min(1,d/60);JOY.x=dx/d*k;JOY.y=dy/d*k;ME.tx=null}});
 const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.mv&&performance.now()-drag.t<500)tap(e.clientX,e.clientY);drag=null;JOY.x=JOY.y=0};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
-function hitPerson(sx,sy){let best=null,bd=1e9;for(const p of PPL){if(!here(p))continue;const [x,y]=w2s(p.x,p.y);const hw=30*SC,hh=74*SC;if(sx>x-hw&&sx<x+hw&&sy>y-hh&&sy<y+6*SC){const d=Math.abs(sy-(y-36*SC))+Math.abs(sx-x);if(d<bd){bd=d;best=p}}}return best}
+function hitPerson(sx,sy){let best=null,bd=1e9;for(const p of PPL){if(!here(p)||p===ME)continue;const [x,y]=w2s(p.x,p.y);const hw=30*SC,hh=74*SC;if(sx>x-hw&&sx<x+hw&&sy>y-hh&&sy<y+6*SC){const d=Math.abs(sy-(y-36*SC))+Math.abs(sx-x);if(d<bd){bd=d;best=p}}}return best}
 function tap(sx,sy){const p=hitPerson(sx,sy);if(p){openCard(p);return}
  const S=CUR(),[wx,wy]=s2w(sx,sy);
  for(const t of S.taps)if(wx>t.x&&wx<t.x+t.w&&wy>t.y&&wy<t.y+t.h){standUp(ME);ME.tx=t.go[0];ME.ty=t.go[1];return}
- for(const st of S.seats){if(!st.by&&Math.hypot(wx-st.x,wy-st.y+20)<28){standUp(ME);ME.tx=st.x;ME.ty=st.ay;ME.wantSeat=st;return}}
+ {let best=null,bd=38,full=false;for(const st of S.seats){const d=Math.hypot(wx-st.x,wy-st.y+6);if(d<bd){if(st.by&&st.by!==ME){full=true;continue}bd=d;best=st}}
+  if(best){standUp(ME);ME.tx=best.x;ME.ty=best.ay;ME.wantSeat=best;return}
+  if(full){const free=S.seats.filter(s=>!s.by&&Math.hypot(wx-s.x,wy-s.y)<110).sort((a,b)=>Math.hypot(wx-a.x,wy-a.y)-Math.hypot(wx-b.x,wy-b.y))[0];if(free){standUp(ME);ME.tx=free.x;ME.ty=free.ay;ME.wantSeat=free}else toast('🪑 자리가 다 찼어요. 다른 의자를 찾아볼까요?');return}}
  standUp(ME);ME.wantSeat=null;ME.tx=Math.max(16,Math.min(S.W-16,wx));ME.ty=Math.max((S.wallH||340)+6,Math.min(S.H-16,wy))}
 
 /* ───────── 움직임 ───────── */
@@ -723,7 +725,8 @@ function frame(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fp
  const S=CUR();
  if(ME&&!busy){let mx=JOY.x,my=JOY.y;
   if(!drag&&ME.tx!=null&&!ME.seat){const dx=ME.tx-ME.x,dy=ME.ty-ME.y,d=Math.hypot(dx,dy);
-   if(ME.wantSeat&&Math.hypot(ME.x-ME.wantSeat.x,ME.y-ME.wantSeat.y)<44&&!ME.wantSeat.by){sitDown(ME,ME.wantSeat);ME.wantSeat=null;mx=my=0}
+   if(ME.wantSeat&&ME.wantSeat.by&&ME.wantSeat.by!==ME){ME.wantSeat=null;ME.tx=null;toast('🪑 그 자리에 먼저 누가 앉았어요')}
+   else if(ME.wantSeat&&Math.hypot(ME.x-ME.wantSeat.x,ME.y-ME.wantSeat.y)<44&&!ME.wantSeat.by){sitDown(ME,ME.wantSeat);ME.wantSeat=null;mx=my=0}
    else if(d<6){ME.tx=null}else{mx=dx/Math.max(d,24);my=dy/Math.max(d,24)}}
   if(!ME.seat){const ox=ME.x,oy=ME.y;step(ME,dt,118,mx,my);if(ME.tx!=null&&Math.hypot(ME.x-ox,ME.y-oy)<dt*10&&Math.hypot(mx,my)>.3){ME.stk=(ME.stk||0)+dt;if(ME.stk>.6){ME.tx=null;ME.stk=0;ME.wantSeat=null}}else ME.stk=0}else ME.walk=0;
   if(ME.bubT>0)ME.bubT-=dt;
@@ -914,10 +917,10 @@ $('enter').onclick=()=>{
  const nm=PPL.find(p=>p.c.id===pickId);if(nm.follow){nm.follow=false}standUp(nm);ME=nm;ME.meet=null;ME.tx=null;ME.bub=null;FR.delete(pickId);updFr();updFol();
  moveTo(ME,'plaza',500,600);cam.x=500;cam.y=600;camTo(P,500,600,1);$('on').textContent=CH.length;updTop();
  setTimeout(()=>{$('proto').style.opacity='0'},6000);
- toast('화면을 끌면 걷고, 사람을 누르면 친구 신청을 할 수 있어요')};
+ toast('화면을 끌면 걸어요 · 가게에 들어가면 친구를 사귈 수 있어요')};
 function tick(){const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 tick();setInterval(tick,20000);
-window.__plaza={incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
+window.__plaza={w2s:(x,y)=>w2s(x,y),tap:(x,y)=>tap(x,y),incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
 requestAnimationFrame(frame);
 })();
 </script>
