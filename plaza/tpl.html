@@ -29,6 +29,14 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 #acts button{background:var(--lav);color:#fff;font-weight:800;font-size:14.5px;padding:12px 15px;border-radius:99px;box-shadow:0 8px 24px #7b5cff66;white-space:nowrap;animation:pop .25s}
 #acts button.b2{background:#fff;color:var(--ink);box-shadow:0 6px 18px #2b234033}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
+#tryBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom));display:none;align-items:center;gap:6px;background:#fffffff5;border-radius:99px;padding:6px 6px 6px 14px;box-shadow:0 8px 24px #2b234033;z-index:4;font-size:13px;font-weight:700;white-space:nowrap}
+#tryBar button{background:var(--pink);color:#fff;border-radius:99px;padding:8px 12px;font-weight:800;font-size:13px}#tryBar button.b2{background:#efe6da;color:var(--ink)}
+#visit .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#fffffff0;box-shadow:0 4px 12px #0003;font-size:18px;font-weight:900;color:var(--lav)}#visit .nav:disabled{opacity:.35}
+#visit .rname{position:absolute;left:10px;bottom:10px;background:#2b2340d9;color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+#visit .dots{display:flex;gap:5px;justify-content:center;margin:8px 0 0}#visit .dots i{width:7px;height:7px;border-radius:50%;background:#d9cfe9}#visit .dots i.on{background:var(--lav);width:18px;border-radius:99px}
+.wg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.wg button{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px;text-align:start;font-size:13px}.wg button b{display:block;font-size:14px}.wg button.on{border-color:var(--lav);box-shadow:0 0 0 2px var(--lav)}
+.tgl{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;margin:8px 0}.tgl button{background:#d9d2e6;color:#fff;border-radius:99px;padding:6px 12px;font-weight:800}.tgl button.on{background:#1d9a5b}
+.lovebar{height:8px;background:#ffe0ec;border-radius:99px;overflow:hidden;margin-top:6px}.lovebar i{display:block;height:100%;background:linear-gradient(90deg,#ff9fb8,#ff5d8f)}
 #toast{position:fixed;left:50%;top:calc(112px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-8px);background:#2b2340f0;color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:16px;z-index:9;opacity:0;transition:.3s;pointer-events:none;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 #fade{position:fixed;inset:0;background:#1d1630;z-index:8;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .28s}
@@ -123,10 +131,10 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 </head>
 <body>
 <canvas id="cv" aria-label="만남의 광장. 화면을 끌면 걷고, 사람을 누르면 친구 신청을 할 수 있어요."></canvas>
-<div id="top"><div class="pl"><h1 id="ttl">🇰🇷 서울 · 광화문광장</h1><div class="s"><span>🟢 여기 <b id="here">0</b>명</span><span>전체 <span id="on">0</span>명 접속</span><span id="clk"></span></div></div><div class="chip" id="fc">🤝 0</div></div>
+<div id="top"><div class="pl"><h1 id="ttl">🇰🇷 서울 · 광화문광장</h1><div class="s"><span>🟢 여기 <b id="here">0</b>명</span><span>전체 <span id="on">0</span>명 접속</span><span id="clk"></span></div></div><div class="chip" id="fc">🤝 0</div><div class="chip" id="tk">💎 1,000</div></div>
 <div id="proto">시제품 · 지금 보이는 사람들은 연습용 가상 접속자예요</div>
 <div id="fol"></div>
-<div id="acts"></div>
+<div id="acts"></div><div id="tryBar"></div>
 <div id="toast"></div>
 <div id="fade"><span id="fadeT"></span></div>
 <nav id="dock"><button id="bF"><b>🤝</b>친구<span class="n" id="fn" style="display:none">0</span></button><button id="bW"><b>👋</b>인사</button><button id="bP"><b>📍</b>장소</button><button id="bMe"><b>🙂</b>나<span class="n" id="gn" style="display:none">0</span></button></nav>
@@ -136,7 +144,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="intro"><div class="in">
  <div class="k">MAKE LIFE · 만남의 광장 시제품</div>
  <h1>누구로 광장에 나갈까요?</h1>
- <p>광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 같은 곳에 들어온 사람끼리 친구 신청을 하고(수락·거절), 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집에 놀러 가 방명록을 남겨요.</p>
+ <p>광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 같은 곳에 들어온 사람끼리 친구 신청을 하고(수락·거절), 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 백화점에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.</p>
  <div class="grid" id="pickg"></div>
  <button class="btn" id="enter">🏛️ 광장 들어가기</button>
 </div></div>
@@ -376,8 +384,8 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
   drawEsc(g,720,60,120,150,'⬆️ 2층 패션');drawStairs(g,60,60,120,150,'down','⬇️ B1 푸드코트');doorMat(g,450,S.H-14,'정문');
   g.fillStyle='#e3d6ee';g.beginPath();g.ellipse(450,420,120,50,0,0,7);g.fill()});
  sideWalls(S,140);solid(S,0,0,S.W,60);
- [['💄','화장품','#d9487a',220,300],['🌸','향수','#9a6ad0',600,300],['⌚','시계','#2f4a6a',220,540],['👜','가방','#b07a3a',600,540]].forEach(([ic,n,c,x,y])=>{prop(S,boothCv(170,c,n,ic),x-85,y-96,170,96,y);solid(S,x-85,y-56,170,52);
-  act(S,{x,y:y+26,label:ic+' '+n+' 구경하기',fn:()=>browse(n,ic)})});
+ [['💄','화장품','#d9487a',220,300],['🌸','향수','#9a6ad0',600,300],['⌚','시계·주얼리','#2f4a6a',220,540],['👜','가방','#b07a3a',600,540]].forEach(([ic,n,c,x,y])=>{prop(S,boothCv(170,c,n,ic),x-85,y-96,170,96,y);solid(S,x-85,y-56,170,52);
+  act(S,{x,y:y+26,label:ic+' '+n+(n==='시계·주얼리'||n==='가방'?' 고르기':' 구경하기'),fn:()=>n==='시계·주얼리'?shop(['wrist','ring','neck'],'⌚ 시계·주얼리'):n==='가방'?shop(['hand'],'👜 가방'):browse(n,ic)})});
  prop(S,NYT,405,300,90,150,446);solid(S,420,420,60,26);
  benchSeats(S,370,500,140,3,'#5b3a7a',true);benchSeats(S,330,650,100,2,'#8a6aa8');benchSeats(S,470,650,100,2,'#8a6aa8');
  tableSet(S,90,650,'#fff',true,'#5b3a7a');tableSet(S,200,650,'#fff',true,'#5b3a7a');
@@ -572,7 +580,7 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
   solid(S,x0,y-26,w,12);for(let i=0;i<n;i++)seat(S,x0+(i+.5)*w/n,y)})});
  S.fxTop=(g2,t)=>{const M=['🎻','🎹','🎺','🥁','🎷','🎸'];M.forEach((m,i)=>{const [x,y]=w2s(140+i*108,690);if(y>H+40)return;g2.font=Math.round(30*SC)+'px '+FONT;g2.textAlign='center';g2.fillText(m,x,y-Math.abs(Math.sin(t*3+i))*6*SC);g2.font=Math.round(14*SC)+'px '+FONT;g2.globalAlpha=.8;g2.fillText(['♪','♫','♬'][i%3],x+14*SC,y-34*SC-((t*24+i*9)%30)*SC);g2.globalAlpha=1});
   const [lx,ly]=w2s(S.W/2,560);const gr=g2.createRadialGradient(lx,ly+100*SC,10,lx,ly+100*SC,300*SC);gr.addColorStop(0,'rgba(255,230,160,.22)');gr.addColorStop(1,'rgba(255,230,160,0)');g2.fillStyle=gr;g2.fillRect(0,0,W,H)};
- S.seatAct={label:'👏 박수 치기',fn:()=>{say(ME,'👏👏',2.6);PPL.filter(p=>p.sc==='hall'&&p!==ME&&p.seat).forEach((p,i)=>setTimeout(()=>say(p,'👏',2.2),200+Math.random()*1200));toast('🎶 브라보! 객석에서 박수가 쏟아져요')}};
+ S.seatAct={label:'👏 박수 치기',fn:()=>{say(ME,'👏👏',2.6);loveUp(8,'같이 공연을 봤어요');PPL.filter(p=>p.sc==='hall'&&p!==ME&&p.seat).forEach((p,i)=>setTimeout(()=>say(p,'👏',2.2),200+Math.random()*1200));toast('🎶 브라보! 객석에서 박수가 쏟아져요')}};
  portal(S,{x:75,y:160,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});S.spawn=[130,200]})();
 
 /* ───────── 백화점 2층 가게 ───────── */
@@ -581,9 +589,9 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
   [[330,'피팅룸 1'],[450,'피팅룸 2']].forEach(([x,n])=>{g.fillStyle='#e7d3da';g.fillRect(x,20,100,140);g.fillStyle='#c9577c';for(let i=0;i<8;i++){g.fillRect(x+6+i*11,30,8,126)}g.fillStyle='#b0476a';g.fillRect(x,20,100,10);txt(g,n,x+50,16,10,'#b0476a')});
   g.fillStyle='#fff';rr(g,40,60,240,70,8);g.fill();txt(g,'NEW SEASON · 2027 SS',160,100,13,'#b0476a');g.fillStyle='#d4a04a';g.fillRect(0,150,S.W,4)});sideWallDraw(g,S.W,S.H,'#f3dbe3');doorMat(g,330,S.H-14,'출입구');
   g.fillStyle='#f6dfe6';rr(g,380,380,250,120,14);g.fill()});
- sideWalls(S,160);act(S,{x:430,y:190,r:70,label:'👗 피팅룸에서 입어보기',fn:()=>tryOn()});
+ sideWalls(S,160);act(S,{x:430,y:190,r:70,label:'👗 피팅룸에서 입어보기',fn:()=>shop(['fit'],'👗 피팅룸 · 옷 입어보기')});
  prop(S,rackCv(150),40,190,150,80,270);solid(S,40,260,150,12);prop(S,rackCv(150),40,300,150,80,380);solid(S,40,370,150,12);
- act(S,{x:115,y:300,r:80,label:'👚 옷 구경하기',fn:()=>browse('옷','👗')});
+ act(S,{x:115,y:300,r:80,label:'👗 옷·모자·안경 고르기',fn:()=>shop(['fit','head','eyes'],'👗 LUMI 부티크')});
  prop(S,mannequinCv('#ff9fb8','#2b2340'),230,250,40,110,360);solid(S,232,348,36,12);prop(S,mannequinCv('#2b2340','#d4a04a'),280,250,40,110,360);solid(S,282,348,36,12);
  prop(S,foldTableCv(),200,420,110,56,476);solid(S,202,444,106,30);
  prop(S,mirrorCv(),590,200,50,110,310);solid(S,592,296,46,14);
@@ -594,11 +602,11 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
 (()=>{const S=scene('shoes',{name:'스텝 슈즈',ic:'👟',kind:'shop',W:620,H:540,wallH:170,title:'👟 루미나 2층 · 스텝 슈즈',meet:true,cap:6,moods:['👟','👠','🥾','😊'],food:['👟','✨']});
  groundOf(S,2,g=>{floorPat(g,S.W,S.H,'wood');backWall(g,S.W,170,'#e9eef4',g=>{g.fillStyle='#3d5a80';g.fillRect(0,0,S.W,26);txt(g,'STEP SHOES · 신발',S.W/2,18,13,'#fff');for(let r=0;r<4;r++){g.fillStyle='#c9d3de';g.fillRect(20,54+r*30,S.W-40,4);for(let i=0;i<Math.floor((S.W-40)/30);i++)shoeDraw(g,26+i*30,54+r*30,['#2b2340','#e84a5f','#fff','#e09f3e','#5b8cff','#7bd389','#8a5a3c'][(i+r*2)%7],i+r)}});
   sideWallDraw(g,S.W,S.H,'#d7dfe8');doorMat(g,310,S.H-14,'출입구')});
- sideWalls(S,170);act(S,{x:310,y:200,r:90,label:'👟 신발 구경하기',fn:()=>browse('신발','👟')});
+ sideWalls(S,170);act(S,{x:310,y:200,r:90,label:'👟 신발 고르기',fn:()=>shop(['feet'],'👟 스텝 슈즈')});
  prop(S,shoeIslandCv(),90,240,120,60,300);solid(S,92,264,116,32);prop(S,shoeIslandCv(),400,240,120,60,300);solid(S,402,264,116,32);
  benchSeats(S,60,390,160,2,'#3d5a80');benchSeats(S,260,390,100,2,'#e09f3e');benchSeats(S,400,390,160,2,'#3d5a80');
  prop(S,mirrorCv(),280,430,50,110,540);
- S.seatAct={label:'👟 앉아서 신어 보기',fn:()=>{browse('신발','👟')}};
+ S.seatAct={label:'👟 신어 보기',fn:()=>shop(['feet'],'👟 스텝 슈즈 · 신어 보기')};
  portal(S,{x:310,y:S.H-30,to:'d2',tx:450,ty:460,label:'🚪 2층 복도로',kind:'exit',r:28});S.spawn=[310,S.H-60]})();
 (()=>{const S=scene('toys',{name:'토이 아일랜드',ic:'🧸',kind:'shop',W:640,H:560,wallH:160,title:'🧸 루미나 2층 · 토이 아일랜드',meet:true,cap:6,moods:['🧸','🚂','🤖','🎈'],food:['🧸','🎈']});
  groundOf(S,2,g=>{for(let y=0;y<S.H;y+=40)for(let x=0;x<S.W;x+=40){g.fillStyle=['#ffe1e1','#e1f0ff','#fff4cc','#e3f7e3'][((x+y)/40)%4];g.fillRect(x,y,40,40)}
@@ -622,10 +630,10 @@ function bouquet(){sheet(`<h2>💐 꽃다발 만들기<button class="x" data-clo
   if(!nearFr.length){closeSheet();say(ME,'💐',4);toast(`💐 ${n} 꽃다발 완성! 친구와 같이 오면 선물할 수 있어요`);return}
   sheet(`<h2>💐 ${n} 꽃다발 완성!<button class="x" data-close>✕</button></h2><div class="sub">누구에게 줄까요?</div>`+nearFr.map(p=>`<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>${p.c.f} ${esc(p.c.n)}</b><small>여기 같이 있어요</small></div><button class="go" data-to="${p.c.id}">💝 선물</button></div>`).join('')+`<button class="btn gh" style="width:100%" id="keep">내가 가질래요</button>`);
   $('keep').onclick=()=>{closeSheet();say(ME,'💐',4)};
-  $('panel').querySelectorAll('[data-to]').forEach(x=>x.onclick=()=>{closeSheet();const p=PPL.find(q=>q.c.id===x.dataset.to);say(ME,'💝 선물이에요!',2.6);setTimeout(()=>say(p,'💐 고마워요!! 💗',3.2),800);toast(`💝 ${p.c.n} 님에게 ${n} 꽃다발을 선물했어요`)})})}
+  $('panel').querySelectorAll('[data-to]').forEach(x=>x.onclick=()=>{closeSheet();const p=PPL.find(q=>q.c.id===x.dataset.to);say(ME,'💝 선물이에요!',2.6);setTimeout(()=>say(p,'💐 고마워요!! 💗',3.2),800);if(p.c.id===LOVE.id)loveUp(20,'꽃을 선물했어요');toast(`💝 ${p.c.n} 님에게 ${n} 꽃다발을 선물했어요`)})})}
 function sing(S){const G=[['💕','발라드','잔잔하게 한 곡'],['🕺','댄스','신나게 뛰어요'],['🎺','트로트','어깨가 들썩'],['⭐','K-POP','떼창 가자!']];
  sheet(`<h2>🎤 노래 부르기<button class="x" data-close>✕</button></h2><div class="sub">장르를 고르면 반주가 나오고, 같이 온 친구들이 호응해요.</div><div class="menu">${G.map(x=>`<button data-g="${x[1]}"><i>${x[0]}</i><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div>`);
- $('panel').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeSheet();S.sing=b.dataset.g+' 반주 중';let k=0;const iv=setInterval(()=>{say(ME,['🎤🎵','🎶','🎤✨'][k%3],1.4);k++;if(k>5){clearInterval(iv);S.sing=null;const sc=80+((Math.random()*21)|0);toast(`🎯 ${sc}점! ${sc>=95?'가수 해도 되겠어요':'멋진 무대였어요'}`)}},1200);
+ $('panel').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeSheet();S.sing=b.dataset.g+' 반주 중';loveUp(10,'같이 노래했어요');let k=0;const iv=setInterval(()=>{say(ME,['🎤🎵','🎶','🎤✨'][k%3],1.4);k++;if(k>5){clearInterval(iv);S.sing=null;const sc=80+((Math.random()*21)|0);toast(`🎯 ${sc}점! ${sc>=95?'가수 해도 되겠어요':'멋진 무대였어요'}`)}},1200);
   PPL.filter(p=>p.sc==='karaoke'&&p!==ME).forEach((p,i)=>{setTimeout(()=>say(p,pick(['👏','🎉 최고!','🪇','🥳']),2.2),1500+i*700);setTimeout(()=>say(p,'👏👏',2),5000+i*500)})})}
 function tryOn(){const O=[['👗','플라워 원피스'],['🧥','체크 코트'],['👔','셔츠와 니트'],['👘','개량 한복']];
  sheet(`<h2>👗 피팅룸<button class="x" data-close>✕</button></h2><div class="sub">골라서 입어 보면 같이 온 친구가 평가해 줘요. 실제 버전에선 내 캐릭터 옷이 바뀌어요.</div><div class="menu">${O.map(x=>`<button data-o="${x[0]}" data-n="${x[1]}"><i>${x[0]}</i><span><b>${x[1]}</b><small>입어 보기</small></span></button>`).join('')}</div>`);
@@ -641,7 +649,7 @@ function freeSpot(S){for(let k=0;k<80;k++){const x=rnd(30,S.W-30),y=rnd((S.wallH
 let ME=null;const PPL=[];const FR=new Set(),REQ=new Set();
 function mk(c,sc,x,y){return{c,sc,x,y,tx:null,ty:null,dir:1,walk:0,ph:Math.random()*6,wait:rnd(0,3),bub:null,bubT:0,seat:null,go:null,follow:false}}
 function say(p,t,s=2.6){p.bub=t;p.bubT=s}
-const here=p=>p.sc===ME.sc;
+const here=p=>p.sc===ME.sc&&!p.blocked;
 function sitDown(p,st){if(st.by&&st.by!==p)return false;if(p.seat)p.seat.by=null;p.seat=st;st.by=p;p.x=st.x;p.y=st.y;p.tx=null;p.walk=0;p.side=false;return true}
 function standUp(p){if(!p.seat)return;p.y+=p.seat.off;p.seat.by=null;p.seat=null}
 function moveTo(p,sc,x,y){standUp(p);p.sc=sc;p.x=x;p.y=y;p.tx=null;p.go=null;p.wait=rnd(.5,2)}
@@ -712,7 +720,8 @@ function npcAI(p,dt){const S=SCN[p.sc];
 function drawPerson(p,x,y){const im=IMG[p.c.id];const useSide=p.walk>.2&&p.side;const src=useSide?im.sd:im.fr;
  const bob=Math.abs(Math.sin(p.ph))*2.4*p.walk,rot=Math.sin(p.ph)*.05*p.walk,w=64*SC,h=72*SC;
  if(!p.seat){g.fillStyle='#00000026';g.beginPath();g.ellipse(x,y,17*SC,5.5*SC,0,0,7);g.fill()}
- g.save();g.translate(x,y-bob*SC+(p.seat?6*SC:0));g.rotate(rot);if(useSide&&p.dir<0)g.scale(-1,1);if(src.complete)g.drawImage(src,-w/2,-h*.922,w,h);g.restore()}
+ g.save();g.translate(x,y-bob*SC+(p.seat?6*SC:0));g.rotate(rot);if(useSide&&p.dir<0)g.scale(-1,1);const wl=p===ME?wearLayers(p,useSide):null;const b0=wl&&wl.base&&wl.base.complete?wl.base:src;if(b0.complete)g.drawImage(b0,-w/2,-h*.922,w,h);if(wl)wl.L.forEach(im=>{if(im.complete)g.drawImage(im,-w/2,-h*.922,w,h)});g.restore();
+ if(LOVE.id&&p.c.id===LOVE.id&&here(p)){g.font=Math.round(12*SC)+'px '+FONT;g.textAlign='center';g.fillText(LOVE.st===3?'💍':'💞',x+22*SC,y-60*SC)}}
 const LBL=[];function label(p,x,y,me){const fr=FR.has(p.c.id);const t=(me?'나 · ':'')+p.c.f+' '+p.c.n;g.font='700 '+Math.round(11.5*SC)+'px '+FONT;const tw=g.measureText(t).width+(fr?16*SC:0);const yy=y-78*SC+(p.seat?6*SC:0);
  const rc=[x-tw/2-7*SC,yy-13*SC,tw+14*SC,18*SC];if(!me&&LBL.some(r=>rc[0]<r[0]+r[2]&&rc[0]+rc[2]>r[0]&&rc[1]<r[1]+r[3]&&rc[1]+rc[3]>r[1]))return false;LBL.push(rc);
  g.fillStyle=me?'#7b5cffee':fr?'#ff5d8fee':'#ffffffe6';rr(g,x-tw/2-7*SC,yy-13*SC,tw+14*SC,18*SC,9*SC);g.fill();
@@ -748,7 +757,7 @@ function frame(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fp
  const L=[];const vw=W/SC,vh=H/SC;
  S.props.forEach(o=>{if(o.x>cam.x+vw/2+20||o.x+o.w<cam.x-vw/2-20||o.y>cam.y+vh*.44+40||o.y+o.h<cam.y-vh*.56-40)return;L.push({y:o.base,f:()=>{const [sx,sy]=w2s(o.x,o.y);g.drawImage(o.cv,sx,sy,o.w*SC,o.h*SC)}})});
  const vis=[];
- PPL.forEach(p=>{if(ME&&!here(p))return;const [sx,sy]=w2s(p.x,p.y);if(sx<-60||sx>W+60||sy<-20||sy>H+100)return;vis.push([p,sx,sy]);L.push({y:p.y,f:()=>drawPerson(p,sx,sy)})});
+ PPL.forEach(p=>{if(p.blocked||(ME&&!here(p)))return;const [sx,sy]=w2s(p.x,p.y);if(sx<-60||sx>W+60||sy<-20||sy>H+100)return;vis.push([p,sx,sy]);L.push({y:p.y,f:()=>drawPerson(p,sx,sy)})});
  L.sort((a,b)=>a.y-b.y);L.forEach(o=>o.f());
  if(S.fxTop)S.fxTop(g,clock);
  if(S.kind!=='out'&&S.vg){g.fillStyle=S.vg;g.fillRect(0,0,W,H)}
@@ -779,7 +788,7 @@ function goScene(to,x,y){if(busy)return;busy=true;const T=SCN[to];$('fadeT').tex
   PPL.forEach((p,i)=>{if(p.follow){moveTo(p,to,x+FOFF[i%5][0]*.6,y+14+Math.abs(FOFF[i%5][1])*.4)}});
   const S=CUR();const vw=W/SC,vh=H/SC;cam.x=ME.x;cam.y=ME.y;camTo(S,ME.x,ME.y,1);updTop();actKey='#';updActs();
   if(to==='hall'){camFocus={x:T.W/2,y:680,t:1.8};cam.x=T.W/2;cam.y=680}
-  setTimeout(()=>{$('fade').classList.remove('on');busy=false;if(to==='hall')setTimeout(()=>toast('🎶 새해 음악회가 한창이에요 · 빈자리에 앉아 보세요'),400);const f=PPL.filter(p=>p.follow).length;if(f)toast(`🚶 친구 ${f}명과 함께 ${T.name}에 왔어요`)},120)},300)}
+  setTimeout(()=>{$('fade').classList.remove('on');busy=false;if(to==='hall')setTimeout(()=>toast('🎶 새해 음악회가 한창이에요 · 빈자리에 앉아 보세요'),400);const f=PPL.filter(p=>p.follow).length;if(f)toast(`🚶 친구 ${f}명과 함께 ${T.name}에 왔어요`);loveEnter(to)},120)},300)}
 function usePortal(o){goScene(o.to,o.tx,o.ty)}
 function updTop(){const S=CUR();$('ttl').textContent=S.title;$('here').textContent=scenePop(S.id)}
 setInterval(()=>{if(ME)updTop()},1000);
@@ -790,7 +799,7 @@ const MENUS={cafe:[['☕','아메리카노','고소하고 깔끔하게'],['🥛'
 function order(S){const m=S.menu||MENUS[S.kind];const fol=PPL.filter(p=>p.follow);
  sheet(`<h2>${S.ic} ${esc(S.name)}<button class="x" data-close>✕</button></h2><div class="sub">${ME.seat?'자리에 앉아서 주문해요.':'빈 자리(연보라 동그라미)에 앉으면 같이 온 친구도 옆에 앉아요.'}${fol.length?` 같이 온 친구 ${fol.length}명도 함께 먹어요.`:''}</div><div class="menu">${m.map(x=>`<button data-food="${x[0]}" data-fn="${esc(x[1])}"><i>${x[0]}</i><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div>`);
  $('panel').querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{closeSheet();eat(b.dataset.food,b.dataset.fn)})}
-function eat(ic,name){say(ME,ic,4);const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);fol.forEach((p,i)=>setTimeout(()=>say(p,ic+' 맛있다!',3),700+i*500));toast(fol.length?`${ic} ${name} · 친구 ${fol.length}명과 같이 먹어요 😋`:`${ic} ${name} 맛있게 드세요 😋`)}
+function eat(ic,name){say(ME,ic,4);loveUp(10,'같이 먹었어요');const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);fol.forEach((p,i)=>setTimeout(()=>say(p,ic+' 맛있다!',3),700+i*500));toast(fol.length?`${ic} ${name} · 친구 ${fol.length}명과 같이 먹어요 😋`:`${ic} ${name} 맛있게 드세요 😋`)}
 const GOODS={'꽃':['🌹 장미 한 송이','🌷 튤립 다발','🌻 해바라기'],'화장품':['💄 립스틱','🧴 로션','🪞 손거울'],'향수':['🌸 벚꽃 향수','🍋 시트러스 향수','🌙 밤하늘 향수'],'시계':['⌚ 가죽 시계','⏱️ 스포츠 시계','🕰️ 탁상시계'],'가방':['👜 숄더백','🎒 백팩','👛 지갑'],'옷':['👗 원피스','🧥 코트','👕 티셔츠'],'신발':['👟 운동화','👠 구두','🥾 부츠'],'장난감':['🧸 곰인형','🚂 기차 세트','🧩 퍼즐'],'모자·액세서리':['🎩 모자','🧣 목도리','🕶️ 선글라스']};
 function browse(n,ic){const it=GOODS[n]||[ic+' 인기 상품',ic+' 신상품',ic+' 선물 세트'];
  sheet(`<h2>${ic} ${esc(n)}<button class="x" data-close>✕</button></h2><div class="sub">시제품이라 구경만 돼요. 실제 버전에선 게임 속 옷장·집 꾸미기와 이어져요.</div><div class="menu">${it.map(x=>`<button data-it="${esc(x)}"><i>${[...x][0]}</i><span><b>${esc(x.slice(x.indexOf(' ')+1))}</b><small>친구에게 보여 주기</small></span></button>`).join('')}</div>`);
@@ -798,10 +807,10 @@ function browse(n,ic){const it=GOODS[n]||[ic+' 인기 상품',ic+' 신상품',ic
 
 /* ───────── 사진 ───────── */
 function photo(place,lm,bgc){const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);const nearF=PPL.filter(p=>p!==ME&&!p.follow&&p.sc===ME.sc&&FR.has(p.c.id)&&Math.hypot(p.x-ME.x,p.y-ME.y)<200);const grp=[...fol,...nearF].slice(0,4);
- const arr=[...grp.slice(0,Math.ceil(grp.length/2)),ME,...grp.slice(Math.ceil(grp.length/2))];const d=new Date();
- const v=$('photo');v.innerHTML=`<div class="pf"><div class="pic" style="background:${bgc}"><div class="lm">${lm}</div><div class="ppl">${arr.map(p=>`<img src="${p.c.fr}" alt="">`).join('')}</div></div><div class="cap">${esc(place)}<small>${arr.map(p=>p.c.f+' '+esc(p.c.n)).join(' · ')}<br>${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</small></div></div>
+ const arr=[...grp.slice(0,Math.ceil(grp.length/2)),ME,...grp.slice(Math.ceil(grp.length/2))];const srcOf=p=>p===ME?meImg():p.c.fr;const d=new Date();
+ const v=$('photo');v.innerHTML=`<div class="pf"><div class="pic" style="background:${bgc}"><div class="lm">${lm}</div><div class="ppl">${arr.map(p=>`<img src="${srcOf(p)}" alt="">`).join('')}</div></div><div class="cap">${esc(place)}<small>${arr.map(p=>p.c.f+' '+esc(p.c.n)).join(' · ')}<br>${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</small></div></div>
  ${grp.length?'':'<div style="color:#fff;font-size:13.5px;text-align:center;line-height:1.5">친구에게 「같이 다니기」를 누르면<br>같이 사진에 나와요</div>'}<button class="btn gh" style="width:min(340px,88vw);flex:none" id="phx">닫기</button>`;
- v.classList.add('on');$('phx').onclick=()=>v.classList.remove('on');grp.forEach(p=>say(p,'✌️',2))}
+ v.classList.add('on');$('phx').onclick=()=>v.classList.remove('on');grp.forEach(p=>say(p,'✌️',2));loveUp(12,'같이 사진을 찍었어요')}
 
 /* ───────── 시트 ───────── */
 function sheet(h){$('panel').innerHTML=h;$('sheet').classList.add('on');$('panel').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet)}
@@ -817,14 +826,15 @@ function openCard(p){if(p===ME){openMe();return}
  const c=p.c,fr=FR.has(c.id),rq=REQ.has(c.id),room=roomOf(c),S=SCN[p.sc],dn=DECL[c.id]||0,ok=canReq(p);
  if(!p.seat&&!p.follow){p.meet=ME;p.wait=4;p.dir=ME.x>p.x?1:-1;p.side=true}
  let btn,note;
- if(fr){btn=`<button class="btn ${p.follow?'on':''}" id="cFol">${p.follow?'✅ 같이 다니는 중':'🚶 같이 다니기'}</button><button class="btn pk" id="cVisit">🏠 놀러 가기</button>`;note=p.follow?'나를 따라다니며 가게에도 같이 들어가고, 같이 앉아 먹어요. 한 번 더 누르면 그만 따라와요.':'「같이 다니기」를 누르면 나를 따라와요. 카페·식당·백화점에 같이 갈 수 있어요.'}
+ if(fr){btn=`<button class="btn ${p.follow?'on':''}" id="cFol">${p.follow?'✅ 같이 다님':'🚶 같이 다니기'}</button><button class="btn pk" id="cVisit">🏠 놀러 가기</button>`;note=p.follow?'나를 따라다니며 가게에도 같이 들어가고, 같이 앉아 먹어요. 한 번 더 누르면 그만 따라와요.':'「같이 다니기」를 누르면 나를 따라와요. 카페·식당·백화점에 같이 갈 수 있어요.'}
  else if(dn>=3){btn='';note='🙅 친구 신청을 3번 거절당해서 이 사람에게는 더 이상 신청할 수 없어요. 인사는 할 수 있어요.'}
  else if(ok){btn=`<button class="btn" id="cReq" ${rq?'disabled':''}>${rq?'⏳ 답을 기다리는 중…':'🤝 친구 신청'}</button>`;note=(!S.meet&&p.talked?'🪑 나란히 앉아 이야기를 나눴어요.':`${S.ic} ${esc(S.name)}에서 만났어요.`)+` 상대가 수락하거나 거절할 수 있어요.`+(dn?` <b style="color:var(--pink)">남은 기회 ${3-dn}번</b>`:' 3번 거절당하면 더 이상 신청할 수 없어요.')}
  else{btn='';note=S.noChat?'🚶 광장에서는 인사만 해요. 카페·가게처럼 안에 들어간 곳에서 만나면 친구 신청을 할 수 있어요.':'🪑 여기(복도)에서는 인사만 해요. 가게 안에서 만나거나, 의자에 나란히 앉아 「말 걸기」를 하면 친구 신청을 할 수 있어요.'}
  sheet(`<h2><span>${fr?'💗 친구':'여기서 만난 사람'}</span><button class="x" data-close>✕</button></h2>
  <div class="pc"><div class="av"><img src="${c.fr}" alt=""></div><div><div class="nm">${c.f} ${esc(c.n)}</div><div class="tg"><span>📍 ${esc(c.city)}</span><span>${esc(c.life)}</span>${c.job?`<span>${esc(c.job)}</span>`:''}${fr?`<span>🏠 ${esc(room.n)}</span>`:''}</div></div></div>
  <div class="btns">${btn}<button class="btn gh" id="cHi" style="flex:${btn?'.6':'1'}">👋 인사</button></div>
- <div class="sub" style="margin:10px 2px 0">${note}</div>`);
+ <div class="sub" style="margin:10px 2px 0">${note}</div>${loveRow(p)}<div style="text-align:center;margin-top:10px"><button id="cBlk" style="color:var(--soft);font-size:12.5px;text-decoration:underline">🚫 신고·차단</button></div>`);
+ bindLove(p);$('cBlk').onclick=()=>block(p);
  $('cHi').onclick=()=>{closeSheet();say(ME,'👋 안녕하세요!',2.4);setTimeout(()=>say(p,hello(c),2.6),600)};
  const rb=$('cReq');if(rb)rb.onclick=()=>{REQ.add(c.id);rb.disabled=true;rb.textContent='⏳ 답을 기다리는 중…';say(ME,'🤝',2);
   setTimeout(()=>{REQ.delete(c.id);const yes=Math.random()<(p.talked?.8:.6);
@@ -833,9 +843,15 @@ function openCard(p){if(p===ME){openMe();return}
    if($('sheet').classList.contains('on')&&$('cReq'))openCard(p)},rnd(1300,2400))};
  const fb=$('cFol');if(fb)fb.onclick=()=>{toggleFollow(p);openCard(p)};
  const vb=$('cVisit');if(vb)vb.onclick=()=>{closeSheet();visit(p)}}
+function loveRow(p){const c=p.c;if(!FR.has(c.id))return '';const mine=LOVE.id===c.id;
+ if(mine){const can=LOVE.aff>=60&&LOVE.dates>=3&&LOVE.st===1;return `<div style="background:#fff7fa;border:1.5px solid #ffd3e1;border-radius:16px;padding:10px 12px;margin-top:10px"><b style="font-size:14px">${LOVE.st===3?'💍 부부예요':'💞 데이트 중'}</b><div style="font-size:12.5px;color:var(--soft);margin-top:2px">호감 ${LOVE.aff}/100 · 데이트 장소 ${LOVE.dates}곳${LOVE.st===1?' · 프러포즈: 호감 60 + 데이트 3곳 + 반지':''}</div><div class="lovebar"><i style="width:${LOVE.aff}%"></i></div>
+  <div class="btns" style="margin-top:8px">${LOVE.st===1?`<button class="btn pk" id="cProp" ${can?'':'disabled'} style="min-height:42px">💍 프러포즈</button>`:''}<button class="btn gh" id="cBrk" style="min-height:42px">💔 헤어지기</button></div></div>`}
+ if(LOVE.id||!W8.adult||!npcAdult(c)||(LOVE.ldecl[c.id]||0)>=3)return W8.adult||LOVE.id?'':'<div class="sub" style="margin:8px 2px 0;font-size:12.5px">💞 데이트는 「나」에서 성인 인증을 켜면 할 수 있어요 (성인끼리만)</div>';
+ return `<button class="btn" id="cDate" style="width:100%;margin-top:10px;background:linear-gradient(90deg,#ff9fb8,#ff5d8f)">💞 데이트 신청</button>`}
+function bindLove(p){const d=$('cDate');if(d)d.onclick=()=>askDate(p);const pr=$('cProp');if(pr)pr.onclick=()=>propose(p);const b=$('cBrk');if(b)b.onclick=()=>{closeSheet();breakUp(p)}}
 /* 다른 사람이 나에게 보내는 친구 신청 */
 function incoming(force){if(!ME||busy)return;const S=CUR();if(!S.meet&&!force)return;if($('sheet').classList.contains('on')||$('visit').classList.contains('on')||$('photo').classList.contains('on'))return;
- const cand=PPL.filter(p=>p!==ME&&p.sc===ME.sc&&!FR.has(p.c.id)&&(INDECL[p.c.id]||0)<3&&(DECL[p.c.id]||0)<3&&!p.follow);if(!cand.length)return;
+ const cand=PPL.filter(p=>p!==ME&&!p.blocked&&p.sc===ME.sc&&!FR.has(p.c.id)&&(INDECL[p.c.id]||0)<3&&(DECL[p.c.id]||0)<3&&!p.follow);if(!cand.length)return;
  cand.sort((a,b)=>Math.hypot(a.x-ME.x,a.y-ME.y)-Math.hypot(b.x-ME.x,b.y-ME.y));const p=cand[0],c=p.c,n=INDECL[c.id]||0;say(p,'🤝 친구 할래요?',3);
  sheet(`<h2><span>💌 친구 신청이 왔어요</span><button class="x" data-close>✕</button></h2>
  <div class="pc"><div class="av"><img src="${c.fr}" alt=""></div><div><div class="nm">${c.f} ${esc(c.n)}</div><div class="tg"><span>📍 ${esc(c.city)}</span><span>${esc(c.life)}</span><span>${S.ic} ${esc(S.name)}에서</span></div></div></div>
@@ -847,7 +863,7 @@ setInterval(()=>{if(Math.random()<.5)incoming()},28000);
 function toggleFollow(p){if(p.follow){p.follow=false;p.tx=null;p.wait=rnd(1,3);toast(`${p.c.n} 님이 이제 따라오지 않아요`)}else{if(PPL.filter(q=>q.follow).length>=4){toast('같이 다니기는 4명까지 돼요');return}p.follow=true;p.meet=null;p.go=null;p.wantSeat=null;say(p,'🚶 같이 가요!',2.4)}updFol()}
 function callFriend(p){if(p.sc!==ME.sc){moveTo(p,ME.sc,ME.x+40,ME.y+60)}p.follow=true;p.meet=null;say(p,'🏃 왔어요!',2.6);toast(`📣 ${p.c.n} 님이 달려왔어요`);updFol()}
 function updFol(){const f=PPL.filter(p=>p.follow);const e=$('fol');if(!f.length){e.style.display='none';return}e.style.display='flex';e.innerHTML=f.map(p=>`<img src="${p.c.fr}" alt="">`).join('')+`<span>같이 다니는 중 ${f.length}</span>`}
-function updFr(){const n=FR.size;$('fc').textContent='🤝 '+n;const e=$('fn');e.textContent=n;e.style.display=n?'':'none'}
+function updFr(){const n=FR.size;$('fc').textContent='🤝 '+n;const e=$('fn');e.textContent=n;e.style.display=n?'':'none';rewardFriends()}
 function openFriends(){const list=[...FR].map(id=>PPL.find(p=>p.c.id===id)).filter(Boolean);
  sheet(`<h2>🤝 내 친구 ${list.length}명<button class="x" data-close>✕</button></h2><div class="sub">다른 곳에 있는 친구는 「부르기」로 내 옆으로 불러요.</div>`+(list.length?list.map(p=>`<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>${p.c.f} ${esc(p.c.n)}</b><small>${p.follow?'🚶 같이 다니는 중':esc(placeOf(p))}</small></div>${p.follow?'':`<button class="go l" data-c="${p.c.id}">📣 부르기</button>`}<button class="go" data-v="${p.c.id}">🏠 집</button></div>`).join(''):`<div class="empty">아직 친구가 없어요.<br>사람을 눌러 친구 신청을 해 보세요.</div>`));
  $('panel').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{closeSheet();visit(PPL.find(p=>p.c.id===b.dataset.v))});
@@ -866,35 +882,51 @@ const ago=t=>{const s=(Date.now()-t)/1000|0;return s<60?'방금':s<3600?((s/60)|
 const REPLY=['고마워요! 또 놀러 와요 😊','와 반가워요 💗','다음엔 같이 카페 가요 ☕','방 칭찬 고마워요 ✨','우리 광장에서 또 만나요!'];
 const GUESTMSG=['놀러 왔다 가요! 방 너무 예뻐요 😊','어제 광장에서 반가웠어요 👋','다음에 같이 치킨 먹으러 가요 🍗','새해 복 많이 받아요 🎉','푸드코트에서 또 만나요 🍜'];
 function gbItem(e){const c=e.who;return `<div class="gbi${e.re?' re':''}"><img src="${c.fr}" alt=""><div class="m"><b>${c.f} ${esc(c.n)}</b><small>${ago(e.t)}</small><br>${esc(e.txt)}</div></div>`}
-function friendGuest(p){if(!FR.has(p.c.id))return;MYGB.unshift({who:p.c,txt:pick(GUESTMSG),t:Date.now(),id:Math.random()});unread++;updGn();toast(`📒 ${p.c.n} 님이 내 방명록에 글을 남겼어요`)}
+function friendGuest(p){if(!FR.has(p.c.id)||p.blocked)return;setTimeout(()=>rewardGB(p.c),2600);MYGB.unshift({who:p.c,txt:pick(GUESTMSG),t:Date.now(),id:Math.random()});unread++;updGn();toast(`📒 ${p.c.n} 님이 내 방명록에 글을 남겼어요`)}
 function updGn(){const e=$('gn');e.textContent=unread;e.style.display=unread?'':'none'}
-function openMe(){unread=0;updGn();const room=roomOf(ME.c);
- sheet(`<h2>🙂 나<button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${ME.c.fr}" alt=""></div><div><div class="nm">${ME.c.f} ${esc(ME.c.n)}</div><div class="tg"><span>📍 ${esc(ME.c.city)}</span><span>🏠 ${esc(room.n)}</span><span>🤝 친구 ${FR.size}명</span></div></div></div>
- <h3 style="font-size:15.5px;font-weight:800">📒 내 집 방명록 ${MYGB.length?MYGB.length+'개':''}</h3>
- <div class="gbl">${MYGB.length?MYGB.map(e=>gbItem(e)+(e.reply?gbItem({who:ME.c,txt:e.reply,t:e.rt,re:1}):`<div class="gbw" style="margin-left:26px"><input data-r="${e.id}" maxlength="60" placeholder="답글 쓰기"><button data-rb="${e.id}">답글</button></div>`)).join(''):'<div class="empty" style="padding:12px">아직 남긴 글이 없어요.<br>친구가 생기면 가끔 글을 남겨 줘요.</div>'}</div>
+function openMe(){unread=0;updGn();const room=roomOf(ME.c);loadWear(ME.c.id);const owned=SHOP.filter(s=>W8.own[s[0]]);const lp=loveP();
+ sheet(`<h2>🙂 나<button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${meImg()}" alt=""></div><div><div class="nm">${ME.c.f} ${esc(ME.c.n)}</div><div class="tg"><span>💎 ${W8.tok.toLocaleString()}</span><span>🏠 ${esc(room.n)}</span><span>🤝 친구 ${FR.size}명</span>${lp?`<span>${LOVE.st===3?'💍 ':'💞 '}${esc(lp.c.n)}</span>`:''}</div></div></div>
+ <h3 style="font-size:15px;font-weight:800">👗 내 옷장 ${owned.length?owned.length+'개':''}</h3>
+ ${owned.length?`<div class="wg" style="margin:8px 0">${owned.map(s=>`<button data-w="${s[0]}" class="${W8.eq[s[1]]===s[0]?'on':''}"><b>${s[2]} ${s[3]}</b>${W8.eq[s[1]]===s[0]?'✅ 입는 중 · 눌러서 벗기':'눌러서 입기'}</button>`).join('')}</div>`:'<div class="sub">아직 산 옷이 없어요. 백화점 2층 LUMI 부티크·스텝 슈즈, 1층 시계·주얼리·가방에서 입어 보고 살 수 있어요.</div>'}
+ <div class="tgl"><span>🔞 성인 인증 <small style="color:var(--soft);font-weight:600">(시제품: 켜면 인증했다고 가정)</small></span><button id="adT" class="${W8.adult?'on':''}">${W8.adult?'켜짐':'꺼짐'}</button></div>
+ <div class="sub" style="font-size:12.5px;line-height:1.6;margin-top:0">🎁 보상: 친구 3·5·10명 달성 💎10·20·50 / 내 방명록에 친구 3·10명 방문 💎10·30 (한 번씩)</div>
+ <h3 style="font-size:15px;font-weight:800">📒 내 집 방명록 ${MYGB.length?MYGB.length+'개':''}</h3>
+ <div class="gbl">${MYGB.length?MYGB.map(e=>gbItem(e)+(e.reply?gbItem({who:{...ME.c,fr:meImg()},txt:e.reply,t:e.rt,re:1}):`<div class="gbw" style="margin-left:26px"><input data-r="${e.id}" maxlength="60" placeholder="답글 쓰기"><button data-rb="${e.id}">답글</button></div>`)).join(''):'<div class="empty" style="padding:12px">아직 남긴 글이 없어요.<br>친구가 생기면 가끔 글을 남겨 줘요.</div>'}</div>
  <button class="btn gh" style="width:100%;margin-top:6px" id="chg">다른 캐릭터로 바꾸기</button>`);
- $('panel').querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{const id=+b.dataset.rb;const inp=$('panel').querySelector(`[data-r="${id}"]`);const v=inp.value.trim();if(!v){inp.focus();return}const e=MYGB.find(x=>x.id===id);e.reply=v;e.rt=Date.now();openMe();toast('답글을 남겼어요')});
+ const P=$('panel');P.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.w);if(W8.eq[s[1]]===s[0])delete W8.eq[s[1]];else W8.eq[s[1]]=s[0];openMe()});
+ $('adT').onclick=()=>{W8.adult=!W8.adult;if(!W8.adult&&LOVE.id)breakUp(loveP());openMe()};
+ P.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{const id=+b.dataset.rb;const inp=P.querySelector(`[data-r="${id}"]`);const v=inp.value.trim();if(!v){inp.focus();return}const e=MYGB.find(x=>x.id===id);e.reply=v;e.rt=Date.now();openMe();toast('답글을 남겼어요')});
  $('chg').onclick=()=>{closeSheet();$('intro').style.display='flex'}}
 
 /* ───────── 놀러 가기 ───────── */
-function visit(p){if(!p)return;const c=p.c,room=roomOf(c),v=$('visit');const list=GB[c.id]||(GB[c.id]=[]);
+let RMETA=null;fetch('assets/rooms.json').then(r=>r.json()).then(j=>{RMETA=j}).catch(()=>{});
+const HOSTSAY=n=>/부엌/.test(n)?'🍳 여기서 요리해요':/아이/.test(n)?'🧒 우리 아이들이에요!':/침실/.test(n)?'🛏️ 푹 쉬는 곳이에요':/작업실/.test(n)?'💻 여기서 일해요':/서재|공부/.test(n)?'📚 책 읽는 곳이에요':/옷방/.test(n)?'👗 제 옷방이에요!':/거실/.test(n)?'🛋️ 거실에서 쉬어 가요':/수영장/.test(n)?'🏊 수영장도 있어요!':/명소|탑|강|상|피라미드|분수|타워/.test(n)?'📸 우리 집 명소예요!':'😊 편하게 둘러봐요';
+function visit(p){if(!p)return;const c=p.c,hi=hashN(c.id)%ROOMS.length,room=ROOMS[hi],v=$('visit');const list=GB[c.id]||(GB[c.id]=[]);
+ const meta=RMETA&&RMETA[hi]?RMETA[hi]:{n:room.n,rooms:['🏠 큰방']};const N=meta.rooms.length;let ri=0;
+ const srcOf=i=>RMETA?`assets/rooms/h${hi}_${i}.webp`:room.img;
  const QUICK=['방 너무 예뻐요! 😍','놀러 왔다 가요 👋','또 만나요! 💗','새해 복 많이 받아요 🎉'];
- v.innerHTML=`<div class="hd"><div class="t"><b>${c.f} ${esc(c.n)} 님의 집</b><small>🏠 ${esc(room.n)} · 📍 ${esc(c.city)}</small></div><button class="x" id="vx">✕</button></div>
- <div class="stage"><img class="bg" src="${room.img}" alt=""><div class="tag">🏠 ${esc(room.n)}</div>
-  <div class="who" id="vFr" style="left:64%"><img src="${c.fr}" alt=""></div><div class="who" id="vMe" style="left:-12%"><img src="${ME.c.fr}" alt=""></div>
-  <div class="bub" id="vbFr" style="left:64%;top:40%"></div><div class="bub" id="vbMe" style="left:32%;top:22%"></div></div>
+ v.innerHTML=`<div class="hd"><div class="t"><b>${c.f} ${esc(c.n)} 님의 집</b><small>🏠 ${esc(meta.n)} · 방 ${N}개 · 📍 ${esc(c.city)}</small></div><button class="x" id="vx">✕</button></div>
+ <div class="stage"><img class="bg" id="vBg" src="${srcOf(0)}" alt=""><div class="rname" id="vRn"></div>
+  <div class="who" id="vFr" style="left:64%"><img src="${c.fr}" alt=""></div><div class="who" id="vMe" style="left:-12%"><img src="${meImg()}" alt=""></div>
+  <div class="bub" id="vbFr" style="left:64%;top:40%"></div><div class="bub" id="vbMe" style="left:32%;top:22%"></div>
+  <button class="nav" id="vL" style="left:8px">◀</button><button class="nav" id="vR" style="right:8px">▶</button></div>
+ <div class="dots" id="vDots"></div>
  <div class="body">
   <div class="btns"><button class="btn gh" id="vHi">👋 인사하기</button><button class="btn gh" id="vGift">🎁 선물하기</button></div>
   <div class="gb"><h3>📒 ${esc(c.n)} 님의 방명록</h3><div class="gbl" id="gbl"></div>
    <div class="gbw"><input id="gbi" maxlength="60" placeholder="한마디 남기기 (60자)"><button id="gbs">남기기</button></div>
    <div class="chips">${QUICK.map(q=>`<button data-q="${esc(q)}">${q}</button>`).join('')}</div></div>
   <button class="btn pk" id="vBack">🏙️ 돌아가기</button>
-  <div class="sub" style="text-align:center">시제품이라 집 안 모습은 그 친구의 집 단계로 보여 줘요.</div>
+  <div class="sub" style="text-align:center">◀ ▶ 로 방을 넘겨 집 전체를 둘러봐요. 가족·아이·반려동물도 만나요.</div>
  </div>`;
  v.classList.add('on');
  const bub=(id,t,ms=2400)=>{const e=$(id);if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('on'),ms)};
+ const show=i=>{ri=Math.max(0,Math.min(N-1,i));const bg=$('vBg');bg.style.opacity=.2;const im=new Image();im.onload=()=>{bg.src=im.src;bg.style.transition='opacity .25s';bg.style.opacity=1};im.onerror=()=>{bg.style.opacity=1};im.src=srcOf(ri);
+  $('vRn').textContent=meta.rooms[ri]+` (${ri+1}/${N})`;$('vL').disabled=ri<=0;$('vR').disabled=ri>=N-1;$('vDots').innerHTML=meta.rooms.map((_,k)=>`<i class="${k===ri?'on':''}"></i>`).join('');if(ri>0)bub('vbFr',HOSTSAY(meta.rooms[ri]),2200)};
+ $('vL').onclick=()=>show(ri-1);$('vR').onclick=()=>show(ri+1);show(0);
+ {let sx=null;const st=v.querySelector('.stage');st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(ri+(dx<0?1:-1));sx=null})}
  const draw=()=>{$('gbl').innerHTML=list.length?list.map(e=>gbItem(e)+(e.reply?gbItem({who:c,txt:e.reply,t:e.rt,re:1}):'')).join(''):'<div class="sub" style="margin:2px 0">아직 남긴 글이 없어요. 첫 글을 남겨 보세요!</div>'};draw();
- const post=t=>{t=t.trim();if(!t)return;const e={who:ME.c,txt:t,t:Date.now()};list.unshift(e);draw();$('gbi').value='';bub('vbMe','✍️ '+t.slice(0,14)+(t.length>14?'…':''));toast('방명록을 남겼어요');
+ const post=t=>{t=t.trim();if(!t)return;const e={who:{...ME.c,fr:meImg()},txt:t,t:Date.now()};list.unshift(e);draw();$('gbi').value='';bub('vbMe','✍️ '+t.slice(0,14)+(t.length>14?'…':''));toast('방명록을 남겼어요');if(LOVE.id===c.id)loveUp(6,'방명록을 남겼어요');
   setTimeout(()=>{e.reply=pick(REPLY);e.rt=Date.now();if(v.classList.contains('on')&&$('gbl')){draw();bub('vbFr','💬 답글을 달았어요!')}},rnd(1800,3200))};
  $('gbs').onclick=()=>post($('gbi').value);$('gbi').onkeydown=e=>{if(e.key==='Enter')post($('gbi').value)};
  v.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>post(b.dataset.q));
@@ -905,6 +937,57 @@ function visit(p){if(!p)return;const c=p.c,room=roomOf(c),v=$('visit');const lis
  $('vGift').onclick=()=>toast('🎁 선물하기는 다음 단계에서 붙여요 (시제품)');
  const back=()=>{v.classList.remove('on');v.innerHTML=''};$('vBack').onclick=back;$('vx').onclick=back}
 
+/* ───────── 지갑 · 옷장 · 보상 · 연애 (시제품: 가짜 토큰) ───────── */
+const W8={tok:1000,heart:0,own:{},eq:{},adult:false,gbWriters:new Set(),got:{},hearts:0};
+const SHOP=[['f_tux','fit','🤵','턱시도',120],['f_gown','fit','👗','이브닝 드레스',150],['f_hanbok','fit','🎎','한복',150],['f_fur','fit','🧥','모피 코트',200],['f_track','fit','🏃','디자이너 트레이닝복',90],['f_seq','fit','✨','스팽글 무대 의상',180],
+ ['a_s_ox','feet','👞','광택 구두 번쩍이',120],['a_s_heel','feet','👠','또각또각 레드 힐',150,'F'],['a_s_rain','feet','👟','무지개 한정판 스니커즈',180],['a_s_loaf','feet','👞','금장 로퍼',160],
+ ['a_top','head','🎩','실크 햇',120],['a_beret','head','🎨','베레모',80],['a_sun','eyes','🕶️','선글라스',80],['a_heart','eyes','💗','하트 안경',60],
+ ['a_bag','hand','👜','명품 가방',300],['a_watch','wrist','⌚','명품 시계',250],['a_pearl','neck','⚪','진주 목걸이',200],['a_chain','neck','📿','금목걸이',150],['a_r_gold','ring','💍','반짝이네 금반지',200],['a_r_dia','ring','💍','다이아몬드 왕왕 반지',500]];
+const ITEM=id=>SHOP.find(s=>s[0]===id);
+const OVL=['feet','neck','hand','wrist','ring','eyes','head'];
+const WEAR={},WEARP={};
+function loadWear(id){if(WEAR[id]||WEARP[id])return WEARP[id];WEARP[id]=fetch('assets/wear/'+id+'.json').then(r=>r.json()).then(j=>{const o={};for(const k in j){o[k]={};for(const v in j[k]){const im=new Image();im.src=j[k][v];o[k][v]=im}}WEAR[id]=o;return o}).catch(()=>{WEAR[id]={};return WEAR[id]});return WEARP[id]}
+let TRY=null;
+function eqNow(p){if(p!==ME)return null;const e={...W8.eq};if(TRY)e[TRY.slot]=TRY.id;return Object.keys(e).length?e:null}
+function wearLayers(p,side){const e=eqNow(p);const W=WEAR[p.c.id];if(!e||!W)return null;const k=side?'sd':'fr';const L=[];const base=e.fit&&W[e.fit]&&W[e.fit][k]?W[e.fit][k]:null;OVL.forEach(s=>{const id=e[s];if(id&&W[id]&&W[id][k])L.push(W[id][k])});return{base,L}}
+const MEIMG={};
+function meImg(){const e=eqNow(ME);if(!e||!WEAR[ME.c.id])return ME.c.fr;const key=ME.c.id+JSON.stringify(e);if(MEIMG[key])return MEIMG[key];
+ const c=document.createElement('canvas');c.width=180;c.height=202;const x=c.getContext('2d');const w=wearLayers(ME,false);try{x.drawImage(w.base||IMG[ME.c.id].fr,0,0,180,202);w.L.forEach(im=>x.drawImage(im,0,0,180,202));MEIMG[key]=c.toDataURL('image/png')}catch(err){return ME.c.fr}return MEIMG[key]}
+function updTok(){$('tk').textContent='💎 '+W8.tok.toLocaleString()}
+function gain(n,why){W8.tok+=n;updTok();setTimeout(()=>toast(`🎁 ${why} · 💎 +${n}`),400)}
+/* 쇼핑 */
+const SHOPNAME={fit:'👗 옷',feet:'👟 신발',head:'🎩 모자',eyes:'🕶️ 안경',hand:'👜 가방',wrist:'⌚ 시계',neck:'📿 목걸이',ring:'💍 반지'};
+function shop(slots,title){loadWear(ME.c.id);const fem=!!(DATA.gender||{})[ME.c.id];const list=SHOP.filter(s=>slots.includes(s[1])&&(!s[5]||fem));
+ const row=s=>{const own=W8.own[s[0]],on=W8.eq[s[1]]===s[0],tr=TRY&&TRY.id===s[0];return `<div class="row"><div class="ic">${s[2]}</div><div class="t"><b>${s[3]}</b><small>${SHOPNAME[s[1]]} · ${own?(on?'✅ 입는 중':'옷장에 있어요'):'💎 '+s[4]}</small></div>${own?`<button class="go l" data-on="${s[0]}">${on?'벗기':'입기'}</button>`:`<button class="go l" data-try="${s[0]}">${tr?'입는 중':'입어보기'}</button><button class="go" data-buy="${s[0]}">💎${s[4]}</button>`}</div>`};
+ sheet(`<h2>${title}<button class="x" data-close>✕</button></h2><div class="sub">입어 보고 마음에 들면 토큰으로 사요. 산 것은 옷장에 들어가고, 실제 버전에선 MAKE LIFE 캐릭터 옷장과 같아요. <b>지금 💎 ${W8.tok.toLocaleString()}</b> (시제품용 가짜 토큰)</div>${list.map(row).join('')}`);
+ const P=$('panel');
+ P.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.try);TRY={id:s[0],slot:s[1]};closeSheet();showTry();reactWear(s)});
+ P.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy,()=>shop(slots,title)));
+ P.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.on);if(W8.eq[s[1]]===s[0])delete W8.eq[s[1]];else W8.eq[s[1]]=s[0];shop(slots,title)})}
+function buy(id,after){const s=ITEM(id);if(W8.own[id]){after&&after();return}if(W8.tok<s[4]){toast('💎 토큰이 부족해요 (시제품)');return}
+ W8.tok-=s[4];W8.own[id]=1;W8.eq[s[1]]=id;if(TRY&&TRY.id===id)TRY=null;updTok();showTry();say(ME,s[2]+' ✨',2.6);toast(`${s[2]} ${s[3]}를 샀어요! 바로 입었어요`);after&&after()}
+function reactWear(s){say(ME,s[2]+' 어때?',3);const f=PPL.filter(p=>p.sc===ME.sc&&p!==ME&&(p.follow||Math.hypot(p.x-ME.x,p.y-ME.y)<170)).slice(0,4);f.forEach((p,i)=>setTimeout(()=>say(p,pick(['😍 잘 어울려!','👍 멋져요!','✨ 찰떡이에요','💯 사요 사요!']),2.6),700+i*500));if(f.some(p=>LOVE.id===p.c.id))loveUp(8,'옷을 골라 줬어요')}
+function showTry(){const b=$('tryBar');if(!TRY){b.style.display='none';return}const s=ITEM(TRY.id);b.style.display='flex';b.innerHTML=`<span>${s[2]} ${s[3]} 입어 보는 중</span><button id="tbBuy">💎${s[4]} 사기</button><button id="tbOff" class="b2">벗기</button>`;$('tbBuy').onclick=()=>buy(s[0]);$('tbOff').onclick=()=>{TRY=null;showTry()}}
+/* 보상 */
+function rewardFriends(){const n=FR.size;[[3,10],[5,20],[10,50]].forEach(([k,v])=>{if(n>=k&&!W8.got['f'+k]){W8.got['f'+k]=1;gain(v,`친구 ${k}명 달성!`)}})}
+function rewardGB(c){W8.gbWriters.add(c.id);const n=W8.gbWriters.size;[[3,10],[10,30]].forEach(([k,v])=>{if(n>=k&&!W8.got['g'+k]){W8.got['g'+k]=1;gain(v,`내 방명록에 친구 ${k}명이 다녀갔어요`)}})}
+/* 연애 · 결혼 (성인끼리만) */
+const LOVE={id:null,aff:0,dates:0,st:0,seen:new Set(),ldecl:{}};
+const npcAdult=c=>hashN(c.id)%10<8;
+const loveP=()=>LOVE.id?PPL.find(p=>p.c.id===LOVE.id):null;
+function loveUp(n,why){if(!LOVE.id)return;const p=loveP();if(!p||p.sc!==ME.sc)return;LOVE.aff=Math.min(100,LOVE.aff+n);say(p,'💗',2);if(why)setTimeout(()=>toast(`💗 호감 +${n} · ${why} (${LOVE.aff}/100)`),900)}
+function loveEnter(sc){if(!LOVE.id||LOVE.st<1)return;const p=loveP();if(!p||!p.follow)return;if(['cafe','cafe2','flower','hall','karaoke','bakery','rest','chick','book','b1','boutique'].includes(sc)&&!LOVE.seen.has(sc)){LOVE.seen.add(sc);LOVE.dates++;setTimeout(()=>{say(p,'💞 여기 좋다!',2.6);toast(`💞 ${SCN[sc].name} 데이트 · ${LOVE.dates}번째 데이트 장소`)},900)}}
+function safetySheet(then){sheet(`<h2>💞 데이트 안내<button class="x" data-close>✕</button></h2><div class="sub" style="line-height:1.7">• 성인 인증을 한 사람끼리만 데이트·결혼할 수 있어요.<br>• 대화는 정해진 문구로만 해요. 연락처·사진은 주고받을 수 없어요.<br>• 불편하면 언제든 「헤어지기」, 「신고·차단」을 할 수 있어요.<br>• 실제 버전에선 데이트하면 각자의 MAKE LIFE 인생에도 연인으로, 결혼하면 가족 탭에 배우자로 이어져요.</div><button class="btn" style="width:100%" id="sOk">알겠어요</button>`);$('sOk').onclick=()=>{LOVE.safe=1;then()}}
+function askDate(p){if(!LOVE.safe){safetySheet(()=>askDate(p));return}closeSheet();say(ME,'💞 같이 데이트할래요?',3);
+ setTimeout(()=>{const yes=Math.random()<.72;if(yes){LOVE.id=p.c.id;LOVE.aff=15;LOVE.dates=0;LOVE.st=1;LOVE.seen=new Set();if(!p.follow){if(PPL.filter(q=>q.follow).length>=4){const o=PPL.find(q=>q.follow&&q!==p);if(o)o.follow=false}p.follow=true}updFol();say(p,'💞 좋아요!',3);toast(`💞 ${p.c.n} 님과 데이트를 시작해요! 카페·꽃집·공연장·노래방에 같이 가 보세요`)}
+  else{LOVE.ldecl[p.c.id]=(LOVE.ldecl[p.c.id]||0)+1;say(p,'🙏 우린 친구가 좋아요',2.8);toast(`${p.c.n} 님은 친구로 지내고 싶대요`)}},1500)}
+function propose(p){const ring=W8.own.a_r_dia?'a_r_dia':W8.own.a_r_gold?'a_r_gold':null;if(!ring){toast('💍 반지가 필요해요 · 백화점 1층 「시계·주얼리」에서 살 수 있어요');return}closeSheet();
+ $('fadeT').textContent='💍 무릎을 꿇고…';$('fade').classList.add('on');setTimeout(()=>{$('fade').classList.remove('on');say(ME,'💍 나와 결혼해 줄래요?',3.2);
+  setTimeout(()=>{const yes=LOVE.aff>=80||Math.random()<.8;if(!yes){say(p,'🥺 조금만 더 시간을 줘요',3);LOVE.aff=Math.max(40,LOVE.aff-10);return}LOVE.st=3;say(p,'💍 네!! 좋아요 💗',3.4);W8.eq.ring=ring;wedding(p)},1700)},700)}
+function wedding(p){const v=$('photo');const d=new Date();v.innerHTML=`<div class="pf" style="transform:none"><div class="pic" style="background:linear-gradient(#fff3f7,#ffe0ec)"><div class="lm">💒</div><div style="position:absolute;inset:0;pointer-events:none;font-size:22px">${Array.from('🌸💗🌸✨'.repeat(4)).map((e,i)=>`<span style="position:absolute;left:${(i*37)%95}%;top:${(i*53)%80}%">${e}</span>`).join('')}</div><div class="ppl"><img src="${meImg()}" alt=""><img src="${p.c.fr}" alt=""></div></div><div class="cap">💍 결혼을 축하해요!<small>${ME.c.f} ${esc(ME.c.n)} ♥ ${p.c.f} ${esc(p.c.n)}<br>${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · 광화문 만남의 광장</small></div></div><div style="color:#fff;font-size:13.5px;text-align:center;line-height:1.6;max-width:340px">실제 버전에선 두 사람의 MAKE LIFE 가족 탭에<br>서로 배우자로 들어가요.</div><button class="btn gh" style="width:min(340px,88vw);flex:none" id="phx">닫기</button>`;v.classList.add('on');$('phx').onclick=()=>v.classList.remove('on')}
+function breakUp(p){const wasM=LOVE.st===3;LOVE.id=null;LOVE.st=0;LOVE.aff=0;if(p){p.follow=false;p.tx=null;p.wait=2;say(p,'🙏 고마웠어요',2.6)}updFol();toast(wasM?'💔 헤어졌어요. 친구로는 그대로 남아요':'💔 데이트를 끝냈어요. 친구로는 그대로 남아요')}
+function block(p){p.blocked=true;p.follow=false;if(p.seat)standUp(p);FR.delete(p.c.id);if(LOVE.id===p.c.id)breakUp(null);updFr();updFol();closeSheet();toast('🚫 신고·차단했어요. 이 사람은 더 이상 보이지 않아요')}
+
 /* ───────── 시작 ───────── */
 let pickId=CH[hashN(String(Date.now()))%CH.length].id;
 function drawPick(){$('pickg').innerHTML=CH.map(c=>`<button data-p="${c.id}" class="${c.id===pickId?'on':''}"><img src="${c.fr}" alt=""><span>${c.f} ${esc(c.n)}</span></button>`).join('');$('pickg').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickId=b.dataset.p;drawPick()})}
@@ -914,13 +997,13 @@ $('enter').onclick=()=>{
  $('intro').style.display='none';
  if(!PPL.length){let k=0;START.forEach(([id,n])=>{for(let i=0;i<n&&k<CH.length;i++,k++){const S=SCN[id];const [x,y]=freeSpot(S);const p=mk(CH[k],id,x,y);PPL.push(p);if(S.kind!=='out'&&Math.random()<.6){const fs=S.seats.filter(s=>!s.by);if(fs.length){sitDown(p,pick(fs));p.wait=rnd(6,20)}}}});while(k<CH.length){const [x,y]=freeSpot(P);PPL.push(mk(CH[k++],'plaza',x,y))}}
  if(ME){ME.follow=false}
- const nm=PPL.find(p=>p.c.id===pickId);if(nm.follow){nm.follow=false}standUp(nm);ME=nm;ME.meet=null;ME.tx=null;ME.bub=null;FR.delete(pickId);updFr();updFol();
+ loadWear(pickId);updTok();const nm=PPL.find(p=>p.c.id===pickId);if(nm.follow){nm.follow=false}standUp(nm);ME=nm;ME.meet=null;ME.tx=null;ME.bub=null;FR.delete(pickId);updFr();updFol();
  moveTo(ME,'plaza',500,600);cam.x=500;cam.y=600;camTo(P,500,600,1);$('on').textContent=CH.length;updTop();
  setTimeout(()=>{$('proto').style.opacity='0'},6000);
  toast('화면을 끌면 걸어요 · 가게에 들어가면 친구를 사귈 수 있어요')};
 function tick(){const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 tick();setInterval(tick,20000);
-window.__plaza={w2s:(x,y)=>w2s(x,y),tap:(x,y)=>tap(x,y),incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
+window.__plaza={W8,LOVE,shop,buy,askDate,propose,wedding,block,loveUp,meImg,w2s:(x,y)=>w2s(x,y),tap:(x,y)=>tap(x,y),incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
 requestAnimationFrame(frame);
 })();
 </script>
