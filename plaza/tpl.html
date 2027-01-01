@@ -993,6 +993,23 @@ function gateHall(w,h,name,opt){opt=opt||{};return cache(w,h,g=>{const cx=w/2;co
  else hanokRoof(g,cx,by-22-ph-10-(opt.rh||36),pw,opt.rh||36,26,7,opt.noRidge);
  if(name){g.fillStyle='#15120f';rr(g,cx-26,by-22-ph-4+ (opt.two?-64:0),52,15,2);g.fill();g.strokeStyle='#c7a44a';g.lineWidth=1;rr(g,cx-24,by-22-ph-2+(opt.two?-64:0),48,11,1);g.stroke();g.save();g.font='700 9px '+FONT_SERIF;g.fillStyle='#e9d29a';g.textAlign='center';g.fillText(name,cx,by-22-ph+7+(opt.two?-64:0));g.restore()}})}
 function corridor2(w){return cache(w,70,g=>{g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,62,w,8);g.fillStyle='#d6cdb6';g.fillRect(0,26,w,38);for(let x=6;x<w;x+=34){g.fillStyle=DC.red;g.fillRect(x,26,5,36)}g.fillStyle=DC.green;g.fillRect(0,22,w,5);g.fillStyle=DC.roof;g.beginPath();g.moveTo(-4,24);g.lineTo(w+4,24);g.lineTo(w,6);g.lineTo(0,6);g.fill();g.fillStyle=DC.roofL;g.fillRect(0,4,w,4);g.strokeStyle='rgba(255,255,255,.07)';for(let x=0;x<w;x+=5){g.beginPath();g.moveTo(x,8);g.lineTo(x,24);g.stroke()}})}
+function wallV2(h,side){return cache(80,h,g=>{const x0=side?10:0;
+ g.fillStyle='rgba(0,0,0,.14)';g.fillRect(side?0:70,0,10,h);
+ g.fillStyle=gradH(g,x0,x0+70,[[0,'#bdb4a0'],[.5,'#d6cdb8'],[1,'#b3aa96']]);g.fillRect(x0,0,70,h);
+ for(let y=0,r=0;y<h;y+=16,r++){for(let x=x0+(r%2?0:12);x<x0+70;x+=24){const s=((x*3+y*7)%5);g.fillStyle=s<2?'#c9c0ab':s<4?'#d2c9b4':'#bfb6a1';rr(g,x+1,y+1,22,14,3);g.fill()}}
+ g.fillStyle='#ece6d8';g.fillRect(x0+8,0,54,h);for(let y=0;y<h;y+=24){g.fillStyle='rgba(0,0,0,.05)';g.fillRect(x0+8,y,54,1)}
+ g.fillStyle='#4a4a4f';g.fillRect(x0+18,0,34,h);g.fillStyle='#5e5e64';g.fillRect(x0+22,0,26,h);g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;for(let y=0;y<h;y+=7){g.beginPath();g.moveTo(x0+18,y);g.lineTo(x0+52,y);g.stroke()}
+ g.fillStyle='#3b3b40';g.fillRect(x0+33,0,4,h);g.fillStyle='rgba(255,255,255,.9)';g.fillRect(x0+16,0,2,h);g.fillRect(x0+52,0,2,h)})}
+function wallH2(w){return cache(w,70,g=>{g.fillStyle='rgba(0,0,0,.14)';g.fillRect(0,62,w,8);g.fillStyle=gradV(g,24,64,'#d6cdb8','#b3aa96');g.fillRect(0,24,w,40);
+ for(let y=28,r=0;y<62;y+=12,r++)for(let x=(r%2?0:14);x<w;x+=28){const s=((x*3+y*7)%5);g.fillStyle=s<2?'#c9c0ab':s<4?'#d2c9b4':'#bfb6a1';rr(g,x+1,y+1,26,10,3);g.fill()}
+ g.fillStyle='#ece6d8';g.fillRect(0,14,w,12);g.fillStyle='#4a4a4f';g.beginPath();g.moveTo(-4,16);g.lineTo(w+4,16);g.lineTo(w,4);g.lineTo(0,4);g.fill();g.fillStyle='#5e5e64';g.fillRect(0,2,w,4);g.strokeStyle='rgba(255,255,255,.1)';for(let x=0;x<w;x+=6){g.beginPath();g.moveTo(x,6);g.lineTo(x,16);g.stroke()}})}
+function pineCv(s){return cache(110,150,g=>{g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(55,146,30,5,0,0,7);g.fill();
+ g.strokeStyle='#8a4f32';g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(55,146);g.bezierCurveTo(48,118,66,98,52,70);g.stroke();g.strokeStyle='#a9633f';g.lineWidth=3;g.beginPath();g.moveTo(53,142);g.bezierCurveTo(47,118,64,98,50,72);g.stroke();
+ g.strokeStyle='#7a452b';g.lineWidth=4;[[55,104,82,92],[52,88,26,76],[52,74,74,58],[51,70,34,50]].forEach(([a,b,c,d])=>{g.beginPath();g.moveTo(a,b);g.quadraticCurveTo((a+c)/2,b-6,c,d);g.stroke()});
+ const cl=(x,y,rx,ry)=>{g.fillStyle='#2f5e3a';g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill();g.fillStyle='#3f7a4a';g.beginPath();g.ellipse(x-2,y-3,rx*.8,ry*.6,0,0,7);g.fill();g.fillStyle='#5a9a5e';g.beginPath();g.ellipse(x-4,y-5,rx*.45,ry*.3,0,0,7);g.fill()};
+ cl(86,88,20,9);cl(24,72,20,9);cl(76,54,22,10);cl(32,46,20,9);cl(54,30,26,12);cl(56,14,16,8)})}
+function leafTreeCv(c1,c2,c3){return cache(100,130,g=>{g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(50,126,28,5,0,0,7);g.fill();g.fillStyle='#6b4a32';g.beginPath();g.moveTo(44,126);g.lineTo(47,70);g.lineTo(53,70);g.lineTo(56,126);g.fill();g.strokeStyle='#6b4a32';g.lineWidth=3;g.beginPath();g.moveTo(50,86);g.lineTo(34,66);g.moveTo(50,80);g.lineTo(68,62);g.stroke();
+ const b=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};[[50,48,34,c1],[26,60,20,c1],[74,60,20,c1],[36,36,22,c2],[64,34,22,c2],[50,22,18,c2],[42,30,10,c3],[60,46,8,c3],[30,52,7,c3]].forEach(([x,y,r,c])=>b(x,y,r,c))})}
 function wallV(h){return cache(34,h,g=>{g.fillStyle='#d6cdb6';g.fillRect(6,0,22,h);for(let y=10;y<h;y+=36){g.fillStyle=DC.red;g.fillRect(8,y,18,4)}g.fillStyle=DC.roof;g.fillRect(0,0,34,8);g.fillStyle=DC.roof;g.fillRect(2,0,30,h*0+6)})}
 (()=>{const W=1400,H=2700;const S=scene('palace',{name:'경복궁',ic:'🏯',kind:'palace',W,H,wallH:240,title:'🏯 경복궁',meet:true,cap:12,moods:['📸','😍','🏯','✨','👘']});
  const CX=700;const Y={hung:2340,stream:2110,geunjeongmun:1900,court0:1180,hall:1450,sajeong:1070,gangnyeong:820,pond:[60,560,600,1120],hyang:[820,240,1230,600]};
@@ -1025,17 +1042,17 @@ function wallV(h){return cache(34,h,g=>{g.fillStyle='#d6cdb6';g.fillRect(6,0,22,
   // 출구
   g.fillStyle='#bfb6a3';g.fillRect(CX-80,H-34,160,34);txt(g,'광화문 (광장으로)',CX,H-14,11,'#5a4e3c',800)});
  // 바깥 담
- solid(S,0,0,W,250);solid(S,0,0,40,H);solid(S,W-40,0,40,H);solid(S,0,H-8,CX-80,8);solid(S,CX+80,H-8,W,8);
- S.props.push({cv:wallV(H-250),x:6,y:250,w:34,h:H-250,base:255},{cv:wallV(H-250),x:W-40,y:250,w:34,h:H-250,base:255});
+ solid(S,0,0,W,250);solid(S,0,0,74,H);solid(S,W-74,0,74,H);solid(S,0,H-8,CX-80,8);solid(S,CX+80,H-8,W,8);
+ S.props.push({cv:wallV2(H-250,0),x:0,y:250,w:80,h:H-250,base:252},{cv:wallV2(H-250,1),x:W-80,y:250,w:80,h:H-250,base:252},{cv:wallH2(W),x:0,y:192,w:W,h:70,base:252});
  // 흥례문 + 좌우 행각
  const gate=(y,name,opt)=>{const gw=opt&&opt.w||300;S.props.push({cv:gateHall(gw,170,name,Object.assign({open:60},opt)),x:CX-gw/2,y:y-170,w:gw,h:170,base:y});solid(S,CX-gw/2,y-50,gw/2-34,46);solid(S,CX+34,y-50,gw/2-34,46);
-  const cw=CX-gw/2-40;if(!opt||!opt.noWing){S.props.push({cv:corridor2(cw),x:40,y:y-70,w:cw,h:70,base:y-2},{cv:corridor2(cw),x:CX+gw/2,y:y-70,w:cw,h:70,base:y-2});solid(S,40,y-44,cw,40);solid(S,CX+gw/2,y-44,cw,40)}};
+  const cw=CX-gw/2-74;if(!opt||!opt.noWing){S.props.push({cv:corridor2(cw),x:74,y:y-70,w:cw,h:70,base:y-2},{cv:corridor2(cw),x:CX+gw/2,y:y-70,w:cw,h:70,base:y-2});solid(S,74,y-44,cw,40);solid(S,CX+gw/2,y-44,cw,40)}};
  gate(Y.hung,'興禮門',{w:320});gate(Y.geunjeongmun,'勤政門',{w:300,noWing:1});
  // 금천 (영제교만 건널 수 있음)
- solid(S,40,Y.stream-10,CX-70-40,80);solid(S,CX+70,Y.stream-10,W-40-CX-70,80);
+ solid(S,74,Y.stream-10,CX-70-74,80);solid(S,CX+70,Y.stream-10,W-74-CX-70,80);
  S.props.push({cv:cache(150,40,g=>{g.fillStyle='#e6dfcf';g.fillRect(0,14,150,6);for(let x=4;x<150;x+=16){g.fillStyle='#d8d0bf';g.fillRect(x,0,6,16)}[[6,'l'],[144,'r']].forEach(([x])=>{g.fillStyle='#c9c1ae';g.beginPath();g.ellipse(x,8,7,9,0,0,7);g.fill()})}),x:CX-75,y:Y.stream-34,w:150,h:40,base:Y.stream-8},{cv:cache(150,40,g=>{g.fillStyle='#e6dfcf';g.fillRect(0,14,150,6);for(let x=4;x<150;x+=16){g.fillStyle='#d8d0bf';g.fillRect(x,0,6,16)}}),x:CX-75,y:Y.stream+44,w:150,h:40,base:Y.stream+80});
  // 근정전 회랑(행각) 사각
- const cL=330,cR=1070;S.props.push({cv:corridor2(cR-cL),x:cL,y:Y.court0-70,w:cR-cL,h:70,base:Y.court0-2});solid(S,cL,Y.court0-44,CX-40-cL,40);solid(S,CX+40,Y.court0-44,cR-CX-40,40);
+ const cL=330,cR=1070;
  S.props.push({cv:corridor2(CX-150-cL),x:cL,y:Y.geunjeongmun-70,w:CX-150-cL,h:70,base:Y.geunjeongmun-2},{cv:corridor2(cR-CX-150),x:CX+150,y:Y.geunjeongmun-70,w:cR-CX-150,h:70,base:Y.geunjeongmun-2});solid(S,cL,Y.geunjeongmun-44,CX-150-cL,40);solid(S,CX+150,Y.geunjeongmun-44,cR-CX-150,40);
  [[cL-34],[cR]].forEach(([x])=>{S.props.push({cv:wallV(Y.geunjeongmun-Y.court0),x,y:Y.court0,w:34,h:Y.geunjeongmun-Y.court0,base:Y.court0+4});solid(S,x,Y.court0,34,Y.geunjeongmun-Y.court0-120);solid(S,x,Y.geunjeongmun-60,34,60)});
  // 근정전
@@ -1058,7 +1075,10 @@ function wallV(h){return cache(34,h,g=>{g.fillStyle='#d6cdb6';g.fillRect(6,0,22,
   for(let i=0;i<4;i++){g.fillStyle=DC.red;g.fillRect(24+i*20,78,5,36)}g.fillStyle='#8a5a3a';g.fillRect(16,74,78,6);for(let i=0;i<3;i++){g.fillStyle=DC.red;g.fillRect(32+i*20,48,4,26)}dancheong(g,20,44,70,6);
   g.fillStyle=DC.roof;g.beginPath();g.moveTo(8,48);g.quadraticCurveTo(cx,30,102,48);g.lineTo(cx,10);g.closePath();g.fill();g.beginPath();g.moveTo(14,78);g.quadraticCurveTo(cx,62,96,78);g.lineTo(84,60);g.lineTo(26,60);g.closePath();g.fill();g.fillStyle='#c7a44a';g.beginPath();g.arc(cx,8,3,0,7);g.fill()}),x:hc[0]-55,y:hc[1]-100,w:110,h:130,base:hc[1]+28});
  // 나무들
- [[120,300],[230,340],[1300,320],[1290,700],[1300,1400],[160,1300],[150,1700],[1250,1700],[1260,2000],[150,2300],[1250,2300]].forEach(([x,y])=>{S.props.push({cv:TREE,x:x-35,y:y-92,w:70,h:96,base:y});solid(S,x-9,y-6,18,10)});
+ {const PN=pineCv(),ZK=leafTreeCv('#4f8a48','#62a05a','#7dbb6b'),MP=leafTreeCv('#c0503a','#d9743f','#f0a050'),GK=leafTreeCv('#8aa84a','#a7c25a','#c9d97a');
+  const T=[[130,330,PN],[250,300,ZK],[620,330,PN],[760,310,GK],[1300,330,PN],[1310,650,MP],[1290,960,PN],[1300,1240,ZK],[140,1250,PN],[250,1200,MP],[150,1520,ZK],[160,1820,PN],[1240,1500,PN],[1250,1820,MP],
+   [130,2040,PN],[1290,2040,PN],[150,2480,ZK],[280,2520,PN],[1240,2480,GK],[1120,2530,PN],[640,520,ZK],[760,560,PN],[1120,900,ZK],[1180,1100,PN],[320,1150,PN],[1080,1150,GK]];
+  T.forEach(([x,y,cv])=>{S.props.push({cv,x:x-cv.width/Q/2,y:y-cv.height/Q+6,w:cv.width/Q,h:cv.height/Q,base:y});solid(S,x-8,y-6,16,10)})}
  // 체험
  act(S,{x:CX,y:Y.hall+150,r:70,label:'📸 근정전 앞에서 사진',fn:()=>photo('경복궁 근정전','🏯','linear-gradient(#9fd0f3,#efe4cf)')});
  act(S,{x:CX,y:Y.hall+220,r:50,label:'🏯 근정전 이야기',fn:()=>toast('🏯 근정전(국보) · 조선의 왕이 즉위식과 큰 나라 행사를 치르던 경복궁의 가장 큰 전각이에요')});
