@@ -6,10 +6,13 @@ from PIL import Image
 from playwright.async_api import async_playwright
 ML=sys.argv[1] if len(sys.argv)>1 else '/home/claude/makelife/index.html'
 OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'assets')
-FITS=['f_tux','f_gown','f_hanbok','f_fur','f_track','f_seq']
-SHOES=['a_s_ox','a_s_heel','a_s_rain','a_s_loaf']
+FITS=['f_tux','f_gown','f_hanbok','f_fur','f_track','f_seq','f_santa','f_gold','f_velvet']
+SHOES=['a_s_ox','a_s_heel','a_s_rain','a_s_loaf','a_s_clog']
 OTHER=[('a_top','head'),('a_beret','head'),('a_sun','eyes'),('a_heart','eyes'),('a_round','eyes'),('a_horn','eyes'),('a_cat','eyes'),('a_avi','eyes'),('a_star','eyes'),('a_goldr','eyes'),('a_mono','eyes'),
- ('a_pearl','neck'),('a_chain','neck'),('a_bag','hand'),('a_watch','wrist'),('a_r_gold','ring'),('a_r_dia','ring')]
+ ('a_pearl','neck'),('a_chain','neck'),('a_bag','hand'),('a_watch','wrist'),('a_r_gold','ring'),('a_r_dia','ring'),
+ ('a_crown','head'),('a_tiara','head'),('a_shat','head'),('a_cap','head'),('a_fedora','head'),('a_cowboy','head'),('a_ushanka','head'),('a_flower','head'),('a_kanzashi','head'),('a_wianek','head'),
+ ('a_dia','neck'),('a_ear','ear'),('a_w_gold1','wrist'),('a_w_smart','wrist'),('a_w_tank','wrist'),('a_w_tick','wrist'),
+ ('a_b_bissa','hand'),('a_b_guzil','hand'),('a_b_tong','hand'),('a_b_ssuk','hand'),('a_r_ruby','ring')]
 POSES=['fr','sd','fw1','fw3','sw0','sw2','sit','dr','sdr']
 LEGP=['fr','sd','fw1','fw3','sw0','sw2','sit']
 def webp(u,q=82):
