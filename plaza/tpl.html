@@ -39,7 +39,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .wg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.wg button{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px;text-align:start;font-size:13px}.wg button b{display:block;font-size:14px}.wg button.on{border-color:var(--lav);box-shadow:0 0 0 2px var(--lav)}
 .tgl{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;margin:8px 0}.tgl button{background:#d9d2e6;color:#fff;border-radius:99px;padding:6px 12px;font-weight:800}.tgl button.on{background:#1d9a5b}
 .lovebar{height:8px;background:#ffe0ec;border-radius:99px;overflow:hidden;margin-top:6px}.lovebar i{display:block;height:100%;background:linear-gradient(90deg,#ff9fb8,#ff5d8f)}
-#toast{position:fixed;left:50%;top:calc(112px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-8px);background:#2b2340f0;color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:16px;z-index:9;opacity:0;transition:.3s;pointer-events:none;max-width:88vw;width:max-content;text-align:center;word-break:keep-all;line-height:1.4}
+#toast{position:fixed;left:50%;top:calc(112px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-8px);background:#2b2340f0;color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:16px;z-index:9;opacity:0;transition:.3s;pointer-events:none;max-width:88vw;width:max-content;text-align:center;word-break:keep-all;line-height:1.4;white-space:pre-line}
 #toast.on{opacity:1;transform:translateX(-50%)}
 #fade{position:fixed;inset:0;background:#1d1630;z-index:8;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .28s}
 #fade.on{opacity:1}
@@ -163,7 +163,7 @@ CH.forEach(c=>{const a=new Image();a.src=c.fr;const b=new Image();b.src=c.sd;IMG
 const HELLO={'🇰🇷':'안녕하세요!','🇯🇵':'こんにちは!','🇫🇷':'Bonjour !','🇷🇺':'Привет!','🇺🇸':'Hello!','🇬🇧':'Hello!','🇨🇦':'Hi there!','🇦🇺':"G'day!",'🇳🇿':'Kia ora!','🇸🇦':'مرحبا!','🇦🇪':'مرحبا!','🇪🇬':'أهلاً!','🇨🇳':'你好!','🇹🇼':'你好!','🇭🇰':'你好!','🇸🇬':'Hello!','🇩🇪':'Hallo!','🇮🇹':'Ciao!','🇪🇸':'¡Hola!','🇲🇽':'¡Hola!','🇦🇷':'¡Hola!','🇨🇱':'¡Hola!','🇨🇴':'¡Hola!','🇵🇪':'¡Hola!','🇧🇷':'Olá!','🇵🇹':'Olá!','🇮🇳':'नमस्ते!','🇹🇭':'สวัสดี!','🇻🇳':'Xin chào!','🇮🇩':'Halo!','🇲🇾':'Hai!','🇵🇭':'Kumusta!','🇹🇷':'Merhaba!','🇵🇱':'Cześć!','🇳🇱':'Hallo!','🇬🇷':'Γεια σου!','🇰🇿':'Сәлем!','🇺🇿':'Salom!','🇲🇳':'Сайн уу!'};
 const hello=c=>HELLO[c.f]||'Hello!';
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
+function toast(t){const e=$('toast');if(typeof t==='string'&&t.length>24&&!t.includes('\n')&&t.includes(' · ')){const ps=[...t.matchAll(/ · /g)].map(q=>q.index);const k=ps.reduce((a,b)=>Math.abs(b-t.length/2)<Math.abs(a-t.length/2)?b:a);t=t.slice(0,k)+'\n'+t.slice(k+3)}e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[(Math.random()*a.length)|0];
 const hashN=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
@@ -865,7 +865,7 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
  portal(S,{x:120,y:220,to:'b1',tx:780,ty:240,label:'⬇️ 지하 1층 푸드코트로',kind:'down'});
  portal(S,{x:450,y:S.H-30,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});S.spawn=[450,S.H-70]})();
 /* 백화점 2층 */
-(()=>{const S=scene('d2',{name:'루미나 백화점 2층',ic:'👗',kind:'dept',W:900,H:720,wallH:140,title:'👗 루미나 백화점 · 2층 패션',cap:8,moods:['🛍️','👗','✨','😊']});
+(()=>{const S=scene('d2',{name:'루미나 백화점 2층',ic:'👗',kind:'dept',W:900,H:720,wallH:140,title:'👗 루미나 2층 · 패션관',cap:8,moods:['🛍️','👗','✨','😊']});
  groundOf(S,1.6,g=>{floorPat(g,S.W,S.H,'wood');backWall(g,S.W,140,'#fdf1e6',g=>{g.fillStyle='#e07b39';g.fillRect(0,124,S.W,8)});sideWallDraw(g,S.W,S.H,'#f0e2d2');
   drawEsc(g,720,60,120,150,'⬇️ 1층으로');signPill(g,780,40,'⬇️ 에스컬레이터 · 1F','#8a4a2a');elevDraw(g,558,48,'2F');exitDraw(g,420,48);signPill(g,600,6,'⬆️ 3F 키즈카페는 엘리베이터로','#ff7a59');
   photoBoothDraw(g);
@@ -904,7 +904,7 @@ function playTowerCv(){return cache(230,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.
  g.fillStyle='#ff8787';g.beginPath();g.moveTo(6,62);g.lineTo(100,10);g.lineTo(194,62);g.closePath();g.fill();g.fillStyle='#ffc9c9';g.beginPath();g.moveTo(20,60);g.lineTo(100,18);g.lineTo(180,60);g.closePath();g.fill();
  g.strokeStyle='#f783ac';g.lineWidth=16;g.lineCap='round';g.beginPath();g.moveTo(186,70);g.bezierCurveTo(240,90,200,170,222,214);g.stroke();g.strokeStyle='#fcc2d7';g.lineWidth=6;g.beginPath();g.moveTo(186,66);g.bezierCurveTo(236,88,198,168,218,210);g.stroke();
  g.fillStyle='#fff';rr(g,52,26,96,18,9);g.fill();txt(g,'🧗 정글짐',100,39,10,'#e64980',900)})}
-(()=>{const S=scene('kids',{name:'루미 키즈카페',ic:'🧸',kind:'cafe',meet:true,W:1100,H:880,wallH:170,title:'🧸 루미나 백화점 · 3F 키즈카페',cap:10,moods:['🧸','🎈','😊','🥰'],food:['☕','🧃','🍪'],menu:[['☕','아메리카노','엄마 아빠 커피',4500],['🧃','사과 주스','아이 주스',3500],['🍪','쿠키 세트','아이 간식',4000],['🍰','딸기 케이크','함께 나눠 먹기',6500]]});
+(()=>{const S=scene('kids',{name:'루미 키즈카페',ic:'🧸',kind:'cafe',meet:true,W:1100,H:880,wallH:170,title:'🧸 루미나 3층 · 키즈카페',cap:10,moods:['🧸','🎈','😊','🥰'],food:['☕','🧃','🍪'],menu:[['☕','아메리카노','엄마 아빠 커피',4500],['🧃','사과 주스','아이 주스',3500],['🍪','쿠키 세트','아이 간식',4000],['🍰','딸기 케이크','함께 나눠 먹기',6500]]});
  groundOf(S,1.5,g=>{g.fillStyle='#f6f1ea';g.fillRect(0,170,S.W,S.H-170);for(let y=170;y<S.H;y+=40)for(let x=0;x<S.W;x+=40){g.fillStyle=(((x/40|0)+((y-170)/40|0))%2)?'#f3ede4':'#f8f4ee';g.fillRect(x,y,40,40)}
   backWall(g,S.W,170,'#fdf6ee',g=>{const C=['#ffa8a8','#ffd8a8','#ffec99','#b2f2bb','#a5d8ff','#d0bfff'];C.forEach((c,i)=>{g.strokeStyle=c;g.lineWidth=8;g.beginPath();g.arc(130,168,112-i*9,Math.PI,0);g.stroke()});
    [[300,48],[650,40],[980,56]].forEach(([x,y])=>{g.fillStyle='#fff';g.beginPath();g.arc(x,y,12,0,7);g.arc(x+14,y-6,15,0,7);g.arc(x+30,y,12,0,7);g.fill()});
@@ -970,7 +970,7 @@ function playTowerCv(){return cache(230,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.
 function carCv(col){return cache(76,52,g=>{g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(38,48,34,4,0,0,7);g.fill();g.fillStyle=col;rr(g,6,14,64,30,9);g.fill();g.fillStyle='rgba(255,255,255,.18)';rr(g,10,16,56,6,3);g.fill();
  g.fillStyle='#2b3440';rr(g,14,4,48,16,6);g.fill();g.fillStyle='#8fb3cc';rr(g,17,6,42,11,4);g.fill();g.fillStyle='#fff8d6';g.beginPath();g.ellipse(16,32,5,3.4,0,0,7);g.ellipse(60,32,5,3.4,0,0,7);g.fill();
  g.fillStyle='#f4f4f4';rr(g,28,34,20,7,1.5);g.fill();txt(g,'LUMI',38,40,5,'#333',800);g.fillStyle='#1b1b1f';g.fillRect(8,40,10,6);g.fillRect(58,40,10,6)})}
-function makePark(id,fl){const S=scene(id,{name:'루미나 주차장 '+fl,ic:'🅿️',kind:'park',W:900,H:620,wallH:130,title:'🅿️ 루미나 백화점 · '+fl+' 주차장',cap:6,noChat:true});
+function makePark(id,fl){const S=scene(id,{name:'루미나 주차장 '+fl,ic:'🅿️',kind:'park',W:900,H:620,wallH:130,title:'🅿️ 루미나 '+fl+' 주차장',cap:6,noChat:true});
  groundOf(S,1.4,g=>{g.fillStyle='#8e9398';g.fillRect(0,0,S.W,S.H);for(let i=0;i<600;i++){g.fillStyle=i%2?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)';g.fillRect((i*137)%S.W,130+(i*71)%(S.H-130),3,2)}
   backWall(g,S.W,130,'#cfd3d6',g=>{g.fillStyle='#ffd43b';g.fillRect(0,110,S.W,10);for(let x=0;x<S.W;x+=40){g.fillStyle='#212529';g.beginPath();g.moveTo(x,110);g.lineTo(x+20,110);g.lineTo(x+10,120);g.lineTo(x-10,120);g.closePath();g.fill()}
    g.fillStyle='#1f6feb';rr(g,40,22,96,70,8);g.fill();txt(g,'P',88,72,46,'#fff',900);txt(g,fl,88,88,11,'#dbe8ff',800);signPill(g,250,44,'🚪 EXIT 출구 →','#0e8a4a');signPill(g,680,44,'🛗 엘리베이터 · 1F 정문 · 3F 키즈카페','#1f2a3a')});
@@ -991,7 +991,7 @@ function robotAsk(){sheet(`<h2>🤖 안내 로봇 루미<button class="x" data-c
  $('panel').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{closeSheet();toast('🤖 루미: '+A[+b.dataset.q])})}
 
 /* 백화점 지하 1층 푸드코트 */
-(()=>{const S=scene('b1',{name:'루미나 푸드코트',ic:'🍜',kind:'food',meet:true,menu:[['🍜','라멘','진한 국물 한 그릇',9500],['🍔','버거','두툼한 패티',8500],['🍢','분식','떡볶이와 어묵',6000],['🍧','빙수','눈꽃 팥빙수',9000]],W:900,H:720,wallH:200,title:'🍜 루미나 백화점 · B1 푸드코트',food:['🍜','🍔','🍧','🍢','🍣'],cap:12});
+(()=>{const S=scene('b1',{name:'루미나 푸드코트',ic:'🍜',kind:'food',meet:true,menu:[['🍜','라멘','진한 국물 한 그릇',9500],['🍔','버거','두툼한 패티',8500],['🍢','분식','떡볶이와 어묵',6000],['🍧','빙수','눈꽃 팥빙수',9000]],W:900,H:720,wallH:200,title:'🍜 루미나 B1 · 푸드코트',food:['🍜','🍔','🍧','🍢','🍣'],cap:12});
  groundOf(S,1.6,g=>{floorPat(g,S.W,S.H,'tile');backWall(g,S.W,200,'#f7efe4');sideWallDraw(g,S.W,S.H,'#e8dccb');drawStairs(g,720,200,120,80,'up','⬆️ 1층으로');signPill(g,600,58,'⬆️ 1F 정문 · 에스컬레이터 →','#2b2340');elevDraw(g,718,104,'B1');exitDraw(g,826,104);signPill(g,160,60,'🍽️ 다 드신 식판은 오른쪽 퇴식구로 →','#2e7d5b');
   g.fillStyle='#3a3f46';g.fillRect(0,560,14,120);g.fillStyle='#1d9a5b';rr(g,18,600,120,26,8);g.fill();txt(g,'🚇 지하상가 ←',78,618,12,'#fff')});
  solid(S,0,0,S.W,190);solid(S,0,0,690,206);solid(S,720,190,120,86);solid(S,S.W-12,0,12,S.H);solid(S,0,S.H-10,S.W,10);solid(S,0,0,12,560);solid(S,0,680,12,40);
@@ -1183,7 +1183,7 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
  portal(S,{x:75,y:160,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});S.spawn=[130,200]})();
 
 /* ───────── 백화점 2층 가게 ───────── */
-(()=>{const S=scene('boutique',{name:'LUMI 부티크',ic:'👗',kind:'shop',W:660,H:580,wallH:160,title:'👗 루미나 2층 · LUMI 부티크',meet:true,cap:6,moods:['👗','✨','🛍️','😍'],food:['✨','👗']});
+(()=>{const S=scene('boutique',{name:'LUMI 부티크',ic:'👗',kind:'shop',W:660,H:580,wallH:160,title:'👗 2층 · LUMI 부티크',meet:true,cap:6,moods:['👗','✨','🛍️','😍'],food:['✨','👗']});
  groundOf(S,2,g=>{floorPat(g,S.W,S.H,'marble');backWall(g,S.W,160,'#fbe9ee',g=>{txt(g,'LUMI BOUTIQUE',170,40,18,'#b0476a',900);
   [[330,'피팅룸 1'],[450,'피팅룸 2']].forEach(([x,n])=>{g.fillStyle='#e7d3da';g.fillRect(x,20,100,140);g.fillStyle='#c9577c';for(let i=0;i<8;i++){g.fillRect(x+6+i*11,30,8,126)}g.fillStyle='#b0476a';g.fillRect(x,20,100,10);txt(g,n,x+50,16,10,'#b0476a')});
   g.fillStyle='#fff';rr(g,40,60,240,70,8);g.fill();txt(g,'NEW SEASON · 2027 SS',160,100,13,'#b0476a');g.fillStyle='#d4a04a';g.fillRect(0,150,S.W,4)});sideWallDraw(g,S.W,S.H,'#f3dbe3');doorMat(g,330,S.H-14,'출입구');
@@ -1198,7 +1198,7 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
  prop(S,counterCv(120,'#b0476a','#f3e3c8'),30,480,120,70,550);solid(S,30,492,120,56);
  S.seatAct={label:'💬 쉬면서 수다 떨기',fn:()=>chat()};
  portal(S,{x:330,y:S.H-30,to:'d2',tx:170,ty:460,label:'🚪 2층 복도로',kind:'exit',r:28});S.spawn=[330,S.H-60]})();
-(()=>{const S=scene('shoes',{name:'스텝 슈즈',ic:'👟',kind:'shop',W:620,H:540,wallH:170,title:'👟 루미나 2층 · 스텝 슈즈',meet:true,cap:6,moods:['👟','👠','🥾','😊'],food:['👟','✨']});
+(()=>{const S=scene('shoes',{name:'스텝 슈즈',ic:'👟',kind:'shop',W:620,H:540,wallH:170,title:'👟 2층 · 스텝 슈즈',meet:true,cap:6,moods:['👟','👠','🥾','😊'],food:['👟','✨']});
  groundOf(S,2,g=>{floorPat(g,S.W,S.H,'wood');backWall(g,S.W,170,'#ece7de',g=>{g.fillStyle='#2e3f57';g.fillRect(0,0,S.W,26);txt(g,'STEP SHOES · 신발',S.W/2,18,12,'#f1e6cf',900);shoeWall(g,S.W)});
   sideWallDraw(g,S.W,S.H,'#d7dfe8');doorMat(g,310,S.H-14,'출입구')});
  sideWalls(S,170);act(S,{x:310,y:200,r:90,label:'👟 신발 고르기',fn:()=>shop(['feet'],'👟 스텝 슈즈')});
@@ -1207,7 +1207,7 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
  prop(S,mirrorCv(),280,430,50,110,540);
  S.seatAct={label:'👟 신어 보기',fn:()=>shop(['feet'],'👟 스텝 슈즈 · 신어 보기')};
  portal(S,{x:310,y:S.H-30,to:'d2',tx:450,ty:460,label:'🚪 2층 복도로',kind:'exit',r:28});S.spawn=[310,S.H-60]})();
-(()=>{const S=scene('toys',{name:'토이 아일랜드',ic:'🧸',kind:'shop',W:640,H:560,wallH:160,title:'🧸 루미나 2층 · 토이 아일랜드',meet:true,cap:6,moods:['🧸','🚂','🤖','🎈'],food:['🧸','🎈']});
+(()=>{const S=scene('toys',{name:'토이 아일랜드',ic:'🧸',kind:'shop',W:640,H:560,wallH:160,title:'🧸 2층 · 토이 아일랜드',meet:true,cap:6,moods:['🧸','🚂','🤖','🎈'],food:['🧸','🎈']});
  groundOf(S,2,g=>{for(let y=0;y<S.H;y+=40)for(let x=0;x<S.W;x+=40){g.fillStyle=['#ffe1e1','#e1f0ff','#fff4cc','#e3f7e3'][((x+y)/40)%4];g.fillRect(x,y,40,40)}
   backWall(g,S.W,160,'#fff7e6',g=>{toyShelfDraw(g,20,20,280);toyShelfDraw(g,340,20,280);txt(g,'🎈 TOY ISLAND 🎈',S.W/2,14,11,'#e09f3e')});sideWallDraw(g,S.W,S.H,'#ffe9c9');
   g.strokeStyle='#8a6a4a';g.lineWidth=10;g.beginPath();g.ellipse(430,400,150,60,0,0,7);g.stroke();g.strokeStyle='#c9a67a';g.lineWidth=2;for(let i=0;i<40;i++){const a=i/40*Math.PI*2;g.beginPath();g.moveTo(430+Math.cos(a)*144,400+Math.sin(a)*55);g.lineTo(430+Math.cos(a)*156,400+Math.sin(a)*65);g.stroke()}doorMat(g,120,S.H-14,'출입구')});
@@ -1430,6 +1430,23 @@ const cam={x:500,y:700};
 const w2s=(x,y)=>[(x-cam.x)*SC+W/2,(y-cam.y)*SC+H*.56];
 const s2w=(x,y)=>[(x-W/2)/SC+cam.x,(y-H*.56)/SC+cam.y];
 const CUR=()=>SCN[ME?ME.sc:'plaza'];
+/* 실내 위쪽 빈 곳: 천장과 벽 윗부분(몰딩·조명)으로 채우기 */
+function ceilBand(S,ty){const c0=S.bgc[0];const m=/rgb\((\d+),(\d+),(\d+)\)/.exec(c0)||[0,60,55,70];const r=+m[1],gg=+m[2],b=+m[3];const sh=k=>`rgb(${Math.min(255,r*k)|0},${Math.min(255,gg*k)|0},${Math.min(255,b*k)|0})`;
+ const gr=g.createLinearGradient(0,0,0,ty);gr.addColorStop(0,sh(.62));gr.addColorStop(Math.max(0,1-60*SC/ty),sh(.9));gr.addColorStop(1,sh(1.02));g.fillStyle=gr;g.fillRect(0,0,W,ty+1);
+ const park=/^p\d/.test(S.id),dark=S.kind==='hall'||S.id==='karaoke';
+ // 천장선(몰딩): 밝은 띠 + 아래 그늘
+ const my=ty-14*SC;g.fillStyle=sh(1.18);g.fillRect(0,my,W,5*SC);g.fillStyle=sh(1.3);g.fillRect(0,my,W,1.5*SC);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(0,my+5*SC,W,3*SC);
+ const gl=g.createLinearGradient(0,ty-9*SC,0,ty);gl.addColorStop(0,'rgba(0,0,0,0)');gl.addColorStop(1,'rgba(0,0,0,.14)');g.fillStyle=gl;g.fillRect(0,ty-9*SC,W,9*SC);
+ if(dark)return;
+ const step=park?220:190,[x0]=s2w(0,0),x1=x0+W/SC;for(let wx=Math.floor(x0/step)*step+step/2;wx<x1+step;wx+=step){if(wx<0||wx>S.W)continue;const [sx]=w2s(wx,0);
+  if(park){// 주차장: 형광등
+   const ly=Math.max(8*SC,ty-70*SC);g.fillStyle='rgba(235,245,255,.18)';g.beginPath();g.ellipse(sx,ly+4*SC,70*SC,18*SC,0,0,7);g.fill();g.fillStyle='#9aa3ad';g.fillRect(sx-46*SC,ly-2*SC,92*SC,7*SC);g.fillStyle='#f4fbff';g.fillRect(sx-42*SC,ly,84*SC,4*SC);continue}
+  if(ty<60*SC)break;const ly=ty-30*SC,top=Math.max(0,ly-70*SC);
+  g.strokeStyle='rgba(30,25,20,.55)';g.lineWidth=1.2*SC;g.beginPath();g.moveTo(sx,top);g.lineTo(sx,ly-10*SC);g.stroke();
+  const glow=g.createRadialGradient(sx,ly,2,sx,ly,60*SC);glow.addColorStop(0,'rgba(255,214,150,.38)');glow.addColorStop(1,'rgba(255,214,150,0)');g.fillStyle=glow;g.fillRect(sx-60*SC,ly-60*SC,120*SC,120*SC);
+  g.fillStyle='#2f2a26';g.beginPath();g.moveTo(sx-4*SC,ly-11*SC);g.lineTo(sx+4*SC,ly-11*SC);g.lineTo(sx+13*SC,ly);g.lineTo(sx-13*SC,ly);g.closePath();g.fill();
+  g.fillStyle='#c9a45c';g.fillRect(sx-13*SC,ly-1.5*SC,26*SC,1.5*SC);
+  g.fillStyle='#fff2cf';g.beginPath();g.ellipse(sx,ly+1*SC,7*SC,3*SC,0,0,7);g.fill()}}
 function edgeCols(S){try{const c=S.ground.getContext('2d'),q=S.gq;const top=c.getImageData(Math.floor(S.W*q/2),Math.floor(20*q),1,1).data,bot=c.getImageData(Math.floor(S.W*q/2),Math.floor((S.H-40)*q),1,1).data;
  const dk=(d,k)=>`rgb(${Math.round(d[0]*k)},${Math.round(d[1]*k)},${Math.round(d[2]*k)})`;return[dk(top,.72),dk(bot,.42)]}catch(e){return['#2b2340','#2b2340']}}
 let camFocus=null;
@@ -1539,7 +1556,7 @@ function frameBody(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fp
  PPL.forEach(p=>{if(p.food){if(p.sipT>0)p.sipT-=dt;else{p.sipN=(p.sipN==null?rnd(1.5,4):p.sipN)-dt;if(p.sipN<=0&&(p.seat||p.walk<.2)){p.sipT=1.4;p.sipN=rnd(3.5,7)}}}else p.sipT=0});
  let fi=0;PPL.forEach(p=>{if(p===ME)return;if(p.real){realAI(p,dt);return}if(p.follow&&ME){followAI(p,dt,fi++);if(p.bubT>0)p.bubT-=dt}else npcAI(p,dt)});
  g.setTransform(DPR,0,0,DPR,0,0);
- if(S.kind==='out'){g.fillStyle='#d6d0c4';g.fillRect(0,0,W,H);const [,hb]=w2s(0,262);if(hb>0){const bw=1500*SC,bh=300*SC,bx=w2s(500,0)[0]-bw/2;g.fillStyle='#8ec5f0';g.fillRect(0,0,W,Math.max(0,hb-bh));g.drawImage(BACKDROP,bx,hb-bh,bw,bh)}}else{if(!S.bgc)S.bgc=edgeCols(S);const [,ty]=w2s(0,0),[,by]=w2s(0,S.H);g.fillStyle=S.bgc[0];g.fillRect(0,0,W,Math.max(0,ty)+1);g.fillStyle=S.bgc[1];g.fillRect(0,Math.max(0,ty),W,H);
+ if(S.kind==='out'){g.fillStyle='#d6d0c4';g.fillRect(0,0,W,H);const [,hb]=w2s(0,262);if(hb>0){const bw=1500*SC,bh=300*SC,bx=w2s(500,0)[0]-bw/2;g.fillStyle='#8ec5f0';g.fillRect(0,0,W,Math.max(0,hb-bh));g.drawImage(BACKDROP,bx,hb-bh,bw,bh)}}else{if(!S.bgc)S.bgc=edgeCols(S);const [,ty]=w2s(0,0),[,by]=w2s(0,S.H);g.fillStyle=S.bgc[1];g.fillRect(0,Math.max(0,ty),W,H);if(ty>0)ceilBand(S,ty);
   const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.28)');S.vg=vg}
  const [x0,y0]=s2w(0,0);{const vw0=W/SC,vh0=H/SC,a0=Math.max(0,x0),b0=Math.max(0,y0),a1=Math.min(S.W,x0+vw0),b1=Math.min(S.H,y0+vh0);if(a1>a0&&b1>b0){const [d0,e0]=w2s(a0,b0),[d1,e1]=w2s(a1,b1);const q=S.gq,sw=Math.min(S.ground.width-a0*q,(a1-a0)*q),sh=Math.min(S.ground.height-b0*q,(b1-b0)*q);g.drawImage(S.ground,a0*q,b0*q,sw,sh,d0,e0,d1-d0,e1-e0)}}
  if(S.id==='plaza'){const [fx,fy]=w2s(YI.x,YI.y+58);if(fy>-50&&fy<H+50)for(let i=0;i<9;i++){const hx=fx+(i-4)*24*SC,hh=(14+8*Math.sin(clock*3+i))*SC;g.strokeStyle='#e8f7ffcc';g.lineWidth=2.2*SC;g.beginPath();g.moveTo(hx,fy);g.quadraticCurveTo(hx,fy-hh*1.6,hx+2*SC,fy-hh);g.stroke()}
@@ -1590,8 +1607,9 @@ function goScene(to,x,y,ok){if(busy)return;if(ME&&ME.tray&&ME.food&&to!==ME.sc&&
   if(to==='hall'){camFocus={x:T.W/2,y:680,t:1.8};cam.x=T.W/2;cam.y=680}
   setTimeout(()=>{$('fade').classList.remove('on');busy=false;if(to==='hall')setTimeout(()=>toast('🎶 새해 음악회가 한창이에요 · 빈자리에 앉아 보세요'),400);const f=PPL.filter(p=>p.follow).length;if(f)toast(`🚶 친구 ${f}명과 함께 ${T.name}에 왔어요`);loveEnter(to);if(T.staff)setTimeout(()=>staffSay(T.staff[0],pick(['어서 오세요! 😊','반가워요, 어서 오세요!','안녕하세요! 편하게 보세요 🙂'])),500)},120)},300)}
 function usePortal(o){goScene(o.to,o.tx,o.ty)}
-function updTop(){const S=CUR();$('ttl').textContent=S.title;$('here').textContent=scenePop(S.id)}
-setInterval(()=>{if(ME)updTop()},1000);
+function fitTtl(){const e=$('ttl');if(!e)return;e.style.fontSize='';let f=16;while(f>12.5&&e.scrollWidth>e.clientWidth+1){f-=.5;e.style.fontSize=f+'px'}}
+function updTop(){const S=CUR();const te=$('ttl');if(te.textContent!==S.title||!te.dataset.f){te.textContent=S.title;te.dataset.f=1;fitTtl()}$('here').textContent=scenePop(S.id)}
+setInterval(()=>{if(ME)updTop()},1000);addEventListener('resize',()=>setTimeout(fitTtl,50));
 
 /* ───────── 주문 · 구경 · 먹기 ───────── */
 const MENUS={cafe:[['☕','아메리카노','고소하고 깔끔하게',4500],['🥛','카페 라떼','부드러운 우유 거품',5000],['🍰','딸기 케이크','오늘 구운 케이크',6500],['🧁','컵케이크','친구랑 나눠 먹기 좋아요',4000]],
