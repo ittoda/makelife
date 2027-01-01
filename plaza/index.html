@@ -321,11 +321,9 @@ const SEJ={x:500,y:780},YI={x:500,y:1420};
   const hand=(ang,len,wid,col)=>{g.strokeStyle=col;g.lineWidth=wid*SC;g.lineCap='round';g.beginPath();g.moveTo(-Math.sin(ang)*len*.18,Math.cos(ang)*len*.18);g.lineTo(Math.sin(ang)*len,-Math.cos(ang)*len);g.stroke()};
   hand(((h%12)+mi/60)/12*Math.PI*2,R*.5,3,'#2b2340');hand((mi+se/60)/60*Math.PI*2,R*.74,2,'#2b2340');hand(se/60*Math.PI*2,R*.82,.9,'#e5484d');g.lineCap='butt';
   g.fillStyle='#c9a45a';g.beginPath();g.arc(0,0,2.4*SC,0,7);g.fill();
-  const hh=String(h).padStart(2,'0'),mm=String(mi).padStart(2,'0'),blink=se%1<.5?':':' ';
-  g.fillStyle='#1b1f2a';rr(g,-26*SC,44*SC,52*SC,17*SC,4*SC);g.fill();g.fillStyle='#7CFFB2';g.font='800 '+Math.round(11*SC)+'px ui-monospace,Menlo,monospace';g.textAlign='center';g.fillText(hh+blink+mm,0,56.5*SC);
-  if(TZN){g.font='700 '+Math.round(7.5*SC)+'px '+FONT;const tw=g.measureText('🕰️ '+TZN).width+10*SC;g.fillStyle='rgba(43,35,64,.82)';rr(g,-tw/2,66*SC,tw,13*SC,6.5*SC);g.fill();g.fillStyle='#fff';g.fillText('🕰️ '+TZN,0,75.5*SC)}
+  if(TZN){g.font='700 '+Math.round(7*SC)+'px '+FONT;g.textAlign='center';const tw=g.measureText(TZN).width+12*SC;g.fillStyle='#2f4058';rr(g,-tw/2,47*SC,tw,12*SC,3*SC);g.fill();g.strokeStyle='#c9a45a';g.lineWidth=1*SC;rr(g,-tw/2,47*SC,tw,12*SC,3*SC);g.stroke();g.fillStyle='#f3e3c0';g.fillText(TZN,0,55.6*SC)}
   g.restore()}});
- act(P,{x:TX,y:TY+22,r:60,label:'🕰️ 시계탑 보기',fn:()=>{const d=new Date();let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}const loc=LG==='ko'?'ko-KR':LG;toast(`🕰️ 지금 ${d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'})} · ${d.toLocaleDateString(loc,{month:'long',day:'numeric',weekday:'short'})}${tz?' · '+tz:''}`)}})}
+ act(P,{x:TX,y:TY+22,r:60,label:'🕰️ 시계탑 보기',fn:()=>toast(TZN?`🕰️ 이 시계탑은 ${TZN} 시간으로 가요 · 내 휴대폰 시계랑 맞는지 비교해 보세요!`:'🕰️ 내 휴대폰 시계랑 맞는지 비교해 보세요!')})}
 /* ───────── 2027-01-01 다듬기: 신발 진열 · 백화점 매대 · 지하상가 · 포토 스튜디오 ───────── */
 function shoeDraw(g,x,y,col,k){const t=k%4,dk='rgba(0,0,0,.22)';g.save();
  if(t===0){ // 운동화
