@@ -14,7 +14,8 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 #top{position:fixed;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 0;display:flex;gap:8px;align-items:flex-start;pointer-events:none;z-index:3}
 #top .pl{flex:1;min-width:0;background:#fffffff0;border-radius:18px;padding:9px 13px;box-shadow:0 4px 16px #2b234022}
 #top h1{font-size:16px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#top .s{font-size:12px;color:var(--soft);margin-top:2px;display:flex;gap:10px;white-space:nowrap}
+#top .s{font-size:12px;color:var(--soft);margin-top:2px;display:flex;gap:10px;white-space:nowrap;overflow:hidden}
+@media(max-width:430px){#clk{display:none}}
 #top .s b{color:#1d9a5b;font-weight:700}
 #top .chip{background:#fffffff0;border-radius:16px;padding:9px 11px;font-size:13px;font-weight:700;box-shadow:0 4px 16px #2b234022;white-space:nowrap}
 #proto{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top));background:#2b2340cc;color:#fff;font-size:11.5px;padding:5px 11px;border-radius:99px;z-index:3;pointer-events:none;white-space:nowrap;transition:opacity .6s}
@@ -37,7 +38,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .wg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.wg button{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px;text-align:start;font-size:13px}.wg button b{display:block;font-size:14px}.wg button.on{border-color:var(--lav);box-shadow:0 0 0 2px var(--lav)}
 .tgl{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;margin:8px 0}.tgl button{background:#d9d2e6;color:#fff;border-radius:99px;padding:6px 12px;font-weight:800}.tgl button.on{background:#1d9a5b}
 .lovebar{height:8px;background:#ffe0ec;border-radius:99px;overflow:hidden;margin-top:6px}.lovebar i{display:block;height:100%;background:linear-gradient(90deg,#ff9fb8,#ff5d8f)}
-#toast{position:fixed;left:50%;top:calc(112px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-8px);background:#2b2340f0;color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:16px;z-index:9;opacity:0;transition:.3s;pointer-events:none;max-width:88vw;text-align:center}
+#toast{position:fixed;left:50%;top:calc(112px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-8px);background:#2b2340f0;color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:16px;z-index:9;opacity:0;transition:.3s;pointer-events:none;max-width:88vw;width:max-content;text-align:center;word-break:keep-all;line-height:1.4}
 #toast.on{opacity:1;transform:translateX(-50%)}
 #fade{position:fixed;inset:0;background:#1d1630;z-index:8;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .28s}
 #fade.on{opacity:1}
@@ -226,6 +227,20 @@ function winDeco(g,x,y,w,h){g.fillStyle='#bfe0f5';g.fillRect(x,y,w,h);g.fillStyl
 function menuBoard(g,x,y,w,h,title,lines){g.fillStyle='#2b2b2b';rr(g,x,y,w,h,6);g.fill();g.strokeStyle='#8a6a4a';g.lineWidth=4;g.stroke();txt(g,title,x+w/2,y+20,13,'#f3e3c8');lines.forEach((l,i)=>txt(g,l,x+12,y+40+i*17,11.5,'#fff',600,'left'))}
 
 /* ── 실내: 카페 ── */
+/* 카페·식당 조명: 테이블 위 따뜻한 빛 웅덩이, 뒷줄 펜던트 등, 창가 햇살과 먼지 반짝임 */
+function cafeLights(S,tables,win,shade){
+ S.fxFloor=(g2,t)=>{g2.save();
+  tables.forEach(([x,y],i)=>{const [sx,sy]=w2s(x,y+4);const r=(84+2*Math.sin(t*1.1+i))*SC;const gr=g2.createRadialGradient(sx,sy,0,sx,sy,r);gr.addColorStop(0,'rgba(255,208,140,.26)');gr.addColorStop(.6,'rgba(255,208,140,.1)');gr.addColorStop(1,'rgba(255,208,140,0)');g2.fillStyle=gr;g2.beginPath();g2.ellipse(sx,sy,r,r*.5,0,0,7);g2.fill()});
+  if(win){const [ax,ay]=w2s(win.x+8,win.y+win.h),[bx]=w2s(win.x+win.w-8,0),[,fy]=w2s(0,win.y+win.h+190),k=70*SC;const gr=g2.createLinearGradient(0,ay,0,fy);gr.addColorStop(0,'rgba(255,246,214,.34)');gr.addColorStop(1,'rgba(255,246,214,0)');g2.fillStyle=gr;g2.beginPath();g2.moveTo(ax,ay);g2.lineTo(bx,ay);g2.lineTo(bx-k,fy);g2.lineTo(ax-k,fy);g2.closePath();g2.fill();
+   for(let i=0;i<9;i++){const u=((t*.05+i*.113)%1),px=ax+(bx-ax)*((i*.37)%1)-k*u+Math.sin(t+i)*4*SC,py=ay+(fy-ay)*u;g2.fillStyle=`rgba(255,250,228,${.55*(1-u)})`;g2.beginPath();g2.arc(px,py,1.3*SC,0,7);g2.fill()}}
+  g2.restore()};
+ const back=Math.min(...tables.map(a=>a[1]));
+ S.fxTop=(g2,t)=>{tables.filter(a=>a[1]<=back+80).forEach(([x,y],i)=>{const sw=Math.sin(t*.9+i)*1.2*SC;const [sx,sy]=w2s(x,y-112);const [,ty]=w2s(x,0);const cx=sx+sw;
+   const cg=g2.createLinearGradient(0,ty,0,sy);cg.addColorStop(0,'rgba(40,30,25,0)');cg.addColorStop(1,'rgba(40,30,25,.7)');g2.strokeStyle=cg;g2.lineWidth=1.2*SC;g2.beginPath();g2.moveTo(sx,ty);g2.lineTo(cx,sy-9*SC);g2.stroke();
+   const gl=g2.createRadialGradient(cx,sy+3*SC,0,cx,sy+3*SC,26*SC);gl.addColorStop(0,'rgba(255,220,150,.55)');gl.addColorStop(1,'rgba(255,220,150,0)');g2.fillStyle=gl;g2.beginPath();g2.arc(cx,sy+3*SC,26*SC,0,7);g2.fill();
+   g2.fillStyle=shade;g2.beginPath();g2.moveTo(cx-13*SC,sy+2*SC);g2.quadraticCurveTo(cx-12*SC,sy-10*SC,cx,sy-10*SC);g2.quadraticCurveTo(cx+12*SC,sy-10*SC,cx+13*SC,sy+2*SC);g2.closePath();g2.fill();
+   g2.fillStyle='rgba(255,255,255,.25)';g2.fillRect(cx-8*SC,sy-7*SC,3*SC,6*SC);
+   g2.fillStyle='#fff3cf';g2.beginPath();g2.ellipse(cx,sy+2.5*SC,6*SC,2.6*SC,0,0,7);g2.fill()})}}
 function makeCafe(id,name,wall,accent,outTo){const S=scene(id,{name,ic:'☕',kind:'cafe',meet:true,W:600,H:560,wallH:150,title:'☕ '+name,food:['☕','🥛','🍰','🧁','🍵']});
  groundOf(S,2,g=>{floorPat(g,S.W,S.H,'wood');backWall(g,S.W,150,wall,g=>{winDeco(g,400,26,160,90);menuBoard(g,40,20,170,96,name+' MENU',['아메리카노','카페 라떼','딸기 케이크','컵케이크']);g.fillStyle=accent;g.fillRect(0,130,S.W,10)});sideWallDraw(g,S.W,S.H,wall);doorMat(g,300,S.H-14,'출입구')});
  sideWalls(S,150);
@@ -236,6 +251,7 @@ function makeCafe(id,name,wall,accent,outTo){const S=scene(id,{name,ic:'☕',kin
  [[130,320],[300,320],[470,320],[130,440],[300,440],[470,440]].forEach(([x,y])=>tableSet(S,x,y,'#f3ead8',true,'#a8744f'));
  prop(S,PLANT,20,150,36,60);prop(S,PLANT,S.W-56,150,36,60);solid(S,20,195,34,14);solid(S,S.W-56,195,34,14);
  portal(S,{x:300,y:S.H-30,to:outTo.sc,tx:outTo.x,ty:outTo.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});
+ cafeLights(S,[[130,320],[300,320],[470,320],[130,440],[300,440],[470,440]],{x:400,y:26,w:160,h:90},'#c8a46a');
  S.seatAct={label:'🍽️ 주문',fn:()=>order(S)};S.spawn=[300,S.H-60];S.cap=9;return S}
 /* ── 실내: 식당 ── */
 function makeRest(id,name,ic,wall,accent,menu,outTo){const S=scene(id,{name,ic,kind:'rest',meet:true,W:640,H:580,wallH:150,title:ic+' '+name,food:menu.map(m=>m[0]),menu});
@@ -246,6 +262,7 @@ function makeRest(id,name,ic,wall,accent,menu,outTo){const S=scene(id,{name,ic,k
  act(S,{x:430,y:232,label:ic+' 주문하기',fn:()=>order(S)});
  [[110,260],[110,380],[110,490],[330,330],[330,460],[530,330],[530,460]].forEach(([x,y])=>tableSet(S,x,y,'#e9dcc6',false,'#7a5236'));
  portal(S,{x:320,y:S.H-30,to:outTo.sc,tx:outTo.x,ty:outTo.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});
+ cafeLights(S,[[110,260],[110,380],[110,490],[330,330],[330,460],[530,330],[530,460]],null,'#2b2b2b');
  S.seatAct={label:'🍽️ 주문',fn:()=>order(S)};S.spawn=[320,S.H-60];S.cap=10;return S}
 
 /* ───────── 바깥: 광화문광장 + 종로 거리 ───────── */
@@ -1239,7 +1256,7 @@ function updActs(){const S=CUR();const list=[];
 
 /* ───────── 장소 이동 ───────── */
 let busy=false;
-function goScene(to,x,y){if(busy)return;busy=true;if(ME&&W8.rent&&to!=='palace'&&to!=='plaza'){W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;showTry();setTimeout(()=>toast('👘 빌린 한복을 돌려드렸어요'),700)}const T=SCN[to];$('fadeT').textContent=T.title||T.name;$('fade').classList.add('on');
+function goScene(to,x,y){if(busy)return;busy=true;closeSheet();if(ME&&W8.rent&&to!=='palace'&&to!=='plaza'){W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;showTry();setTimeout(()=>toast('👘 빌린 한복을 돌려드렸어요'),700)}const T=SCN[to];$('fadeT').textContent=T.title||T.name;$('fade').classList.add('on');
  setTimeout(()=>{if(x==null){x=T.spawn[0];y=T.spawn[1]}moveTo(ME,to,x,y);ME.wantSeat=null;
   PPL.forEach((p,i)=>{if(p.follow){moveTo(p,to,x+FOFF[i%5][0]*.6,y+14+Math.abs(FOFF[i%5][1])*.4)}});
   const S=CUR();const vw=W/SC,vh=H/SC;cam.x=ME.x;cam.y=ME.y;camTo(S,ME.x,ME.y,1);updTop();actKey='#';updActs();
