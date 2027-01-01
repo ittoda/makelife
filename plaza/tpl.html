@@ -1762,7 +1762,7 @@ const MEIMG={};
 function meImg(){const e=eqNow(ME);if(!e||!WEAR[ME.c.id])return ME.c.fr;const key=ME.c.id+JSON.stringify(e);if(MEIMG[key])return MEIMG[key];
  const c=document.createElement('canvas');c.width=180;c.height=202;const x=c.getContext('2d');const w=wearLayers(ME,false);try{x.drawImage(w.base||IMG[ME.c.id].fr,0,0,180,202);w.L.forEach(im=>x.drawImage(im,0,0,180,202));MEIMG[key]=c.toDataURL('image/png')}catch(err){return ME.c.fr}return MEIMG[key]}
 const TPACK=[['💎 토큰 한 줌',100,'₩1,100',''],['💎 토큰 주머니',550,'₩5,500','+10% 보너스'],['💎 토큰 상자',3300,'₩29,000','+25% 보너스'],['💎 토큰 금고',6600,'₩55,000','+30% 보너스 · 최고 가치']];
-function tokShop(need){if(ML){sheet(`<h2>💎 토큰 충전<button class="x" data-close>✕</button></h2><div class="sub">${need?`💎 <b>${need.toLocaleString()}개</b>가 더 필요해요. `:''}지금 내 토큰 💎 <b>${W8.tok.toLocaleString()}</b>개</div><div class="sub" style="font-size:12.5px;line-height:1.6">충전은 MAKE LIFE <b>토큰 상점</b>에서 평소처럼 해요. 충전이 끝나면 광장으로 그대로 돌아와요.</div><div class="btns"><button class="btn" id="mlTok">💎 토큰 상점 열기</button><button class="btn gh" data-close>나중에</button></div>`);$('panel').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet);$('mlTok').onclick=()=>{closeSheet();ML.plzBridge.tokShop()};return}sheet(`<h2>💎 토큰 상점<button class="x" data-close>✕</button></h2><div class="sub">${need?`💎 ${need.toLocaleString()}개가 더 필요해요. `:''}지금 💎 <b>${W8.tok.toLocaleString()}</b>개 · 옷·신발·액세서리·한복 사기에 써요.</div>
+function tokShop(need){if(ML){sheet(`<h2>💎 토큰 충전<button class="x" data-close>✕</button></h2><div class="sub">${need?`💎 <b>${need.toLocaleString()}개</b>가 더 필요해요. `:''}지금 내 토큰 💎 <b>${W8.tok.toLocaleString()}</b>개</div><div class="sub" style="font-size:12.5px;line-height:1.6">충전은 MAKE LIFE <b>토큰 상점</b>에서 평소처럼 해요. 충전이 끝나면 광장으로 그대로 돌아와요.</div><div class="btns"><button class="btn" id="mlTok">💎 토큰 상점 열기</button><button class="btn gh" data-close>나중에</button></div>`);$('panel').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet);$('mlTok').onclick=()=>{closeSheet();mlSync(1);mlPost({t:'tok'})};return}sheet(`<h2>💎 토큰 상점<button class="x" data-close>✕</button></h2><div class="sub">${need?`💎 ${need.toLocaleString()}개가 더 필요해요. `:''}지금 💎 <b>${W8.tok.toLocaleString()}</b>개 · 옷·신발·액세서리·한복 사기에 써요.</div>
  <div class="menu">${TPACK.map((p,i)=>`<button data-tp="${i}" style="${i===3?'border-color:#d4a04a;box-shadow:0 0 0 2px #f4d58a':''}"><i>${['💎','👛','🎁','🏦'][i]}</i><span style="flex:1"><b>${p[0]} · ${p[1].toLocaleString()}개</b><small>${p[3]||'가볍게 시작하기'}</small></span><b style="background:var(--pink);color:#fff;border-radius:12px;padding:8px 11px;font-size:13.5px">${p[2]}</b></button>`).join('')}</div>
  <div class="sub" style="margin-top:10px;font-size:12px;line-height:1.6">실제 버전에선 MAKE LIFE와 똑같이 앱스토어·구글플레이 결제로 바로 충전되고, 광장과 게임에서 같은 토큰을 써요. 시제품이라 지금은 가짜로 충전돼요.</div>`);
  $('panel').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const p=TPACK[+b.dataset.tp];$('fadeT').textContent='💳 결제하는 중…';$('fade').classList.add('on');setTimeout(()=>{$('fade').classList.remove('on');W8.tok+=p[1];updTok();closeSheet();toast(`💎 ${p[1].toLocaleString()}개 충전 완료! (시제품)`);say(ME,'💎✨',2)},800)})}
@@ -1907,10 +1907,9 @@ $('enter').onclick=()=>{
  if(ME){ME.follow=false}
  loadWear(pickId);updTok();loadAnim(pickId);CH.forEach((c,i)=>setTimeout(()=>loadAnim(c.id),200+i*60));const nm=PPL.find(p=>p.c.id===pickId);if(nm.follow){nm.follow=false}standUp(nm);ME=nm;ME.meet=null;ME.tx=null;ME.bub=null;FR.delete(pickId);updFr();updFol();
  moveTo(ME,'plaza',500,600);cam.x=500;cam.y=600;camTo(P,500,600,1);$('on').textContent=CH.length;updTop();
- setTimeout(()=>{$('proto').style.opacity='0'},6000);if(ML){try{(ML.plzBridge.S.plz.fr||[]).forEach(id=>{if(id!==ME.c.id&&CH.some(c=>c.id===id))FR.add(id)});updFr()}catch(e){}}
+ setTimeout(()=>{$('proto').style.opacity='0'},6000);if(ML){try{(MLZ.fr||[]).forEach(id=>{if(id!==ME.c.id&&CH.some(c=>c.id===id))FR.add(id)});updFr()}catch(e){}}
  toast('화면을 끌면 걸어요 · 가게에 들어가면 친구를 사귈 수 있어요')};
 /* ───────── MAKE LIFE 게임 안에서 열렸을 때: 내 캐릭터 · 실제 돈·토큰 · 게임 옷장 ───────── */
-const ML=(()=>{try{return window.parent!==window&&window.parent.plzBridge?window.parent:null}catch(e){return null}})();
 const GUIDE=`<div class="gd">
  <div class="gs"><i>🏛️</i><div><b>광장 둘러보기</b><small>화면을 끌면 걸어요. 광화문·경복궁·종로 거리·백화점·지하상가·카페·책방·노래방·꽃집까지 들어갈 수 있어요. 📍 「장소」로 바로 이동도 돼요.</small></div></div>
  <div class="gs"><i>🤝</i><div><b>친구 사귀기</b><small>광장에선 인사만, <b>가게 안</b>에서 만난 사람에게 친구 신청을 해요. 의자에 나란히 앉아 「말 걸기」도 돼요. 같은 사람에게 3번 거절당하면 더 신청할 수 없어요.</small></div></div>
@@ -1922,19 +1921,26 @@ const GUIDE=`<div class="gd">
  <div class="gs"><i>💞</i><div><b>데이트 (성인만)</b><small>게임 나이 19세 이상이면 친구와 데이트·프러포즈·결혼까지. 언제든 헤어지기·신고·차단할 수 있어요.</small></div></div>
  <div class="gs"><i>🤖</i><div><b>지금은 베타</b><small>지금 보이는 사람들은 AI 주민이에요. 진짜 플레이어끼리 만나는 기능은 곧 열려요.</small></div></div></div>`;
 function guideSheet(){sheet(`<h2>📖 광장 안내<button class="x" data-close>✕</button></h2>${GUIDE}`)}
-if(ML){const B=ML.plzBridge,Sx=()=>B.S;const S0=Sx();S0.plz=S0.plz||{};const Z=S0.plz;['goods','got'].forEach(k=>{Z[k]=Z[k]||{}});Z.lp=Z.lp||0;Z.bags=Z.bags||[];Z.fr=Z.fr||[];
- Object.defineProperty(W8,'money',{get:()=>Sx().money,set:v=>{Sx().money=v;B.changed()}});
- Object.defineProperty(W8,'tok',{get:()=>Sx().tok||0,set:v=>{Sx().tok=v;B.changed()}});
- ['goods','lp','bags','hold','got'].forEach(k=>Object.defineProperty(W8,k,{get:()=>Z[k],set:v=>{Z[k]=v;B.changed()}}));
- const bt=B.btq();bt.own=bt.own||{};bt.eq=bt.eq||{};W8.own=bt.own;W8.eq=bt.eq;W8.adult=B.age()>=19;
- window.__MLB=B;
- const me=B.me,c=CH.find(x=>x.id===(me&&me.id));if(me&&c){c.n=me.n;c.fr=me.fr;c.sd=me.sd;const a=new Image();a.src=me.fr;const b=new Image();b.src=me.sd;IMG[c.id]={fr:a,sd:b};ANIM[c.id]={};for(const k in me.anim){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=me.anim[k];ANIM[c.id][k]=im}pickId=c.id}
+let ML=null,MLZ=null;const MLS={money:0,tok:0};
+const MLQ=/[?&]ml=1/.test(location.search)&&window.parent!==window;
+function mlPost(m){try{window.parent.postMessage(Object.assign({plz:1},m),'*')}catch(e){}}
+function wonKR(n){n=Math.round(n);const neg=n<0;n=Math.abs(n);if(n<10000)return (neg?'-':'')+n.toLocaleString()+'원';const U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];let s='',r=n;let parts=0;for(const [v,u] of U){if(r>=v&&parts<2){const q=Math.floor(r/v);s+=(s?' ':'')+q.toLocaleString()+u;r-=q*v;parts++}else if(parts)parts=2}return (neg?'-':'')+s+' 원'}
+function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz||{};['goods','got'].forEach(k=>{MLZ[k]=MLZ[k]||{}});MLZ.lp=MLZ.lp||0;MLZ.bags=MLZ.bags||[];MLZ.fr=MLZ.fr||[];
+ Object.defineProperty(W8,'money',{get:()=>MLS.money,set:v=>{const dm=v-MLS.money;MLS.money=v;if(dm)mlPost({t:'d',dm})}});
+ Object.defineProperty(W8,'tok',{get:()=>MLS.tok,set:v=>{const dt=v-MLS.tok;MLS.tok=v;if(dt)mlPost({t:'d',dt})}});
+ ['goods','lp','bags','hold','got'].forEach(k=>Object.defineProperty(W8,k,{get:()=>MLZ[k],set:v=>{MLZ[k]=v}}));
+ W8.own=d.own||{};W8.eq=d.eq||{};W8.adult=(d.age||0)>=19;window.__MLB={won:wonKR};
+ const me=d.me,c=CH.find(x=>x.id===(me&&me.id)||x.id===d.ch);if(c){if(me){c.fr=me.fr;c.sd=me.sd;const a=new Image();a.src=me.fr;const b=new Image();b.src=me.sd;IMG[c.id]={fr:a,sd:b};ANIM[c.id]={};for(const k in me.anim){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=me.anim[k];ANIM[c.id][k]=im}}if(d.name)c.n=d.name;pickId=c.id}
  document.title='MAKE LIFE · 만남의 광장';$('proto').textContent='🏛️ 광장 베타 · 지금은 AI 주민들과 함께해요';$('proto').style.top='calc(108px + env(safe-area-inset-top))';
- const bar=document.createElement('div');bar.id='mlBar';bar.innerHTML='<button id="mlHome">🏠 집으로</button><button id="mlGuide">📖 안내</button>';document.body.appendChild(bar);$('mlHome').onclick=()=>{try{Z.fr=[...FR]}catch(e){}B.changed();B.close()};$('mlGuide').onclick=guideSheet;
- // 첫 화면: 캐릭터 고르기 대신 광장 안내
- const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.';$('pickg').outerHTML=GUIDE;
- window.plzBack=()=>{updTok();toast(`💎 지금 토큰 ${W8.tok.toLocaleString()}개`)};
- setInterval(()=>{try{const a=[...FR];if(a.join()!==Z.fr.join()){Z.fr=a;B.changed()}}catch(e){}},5000)}
+ const bar=document.createElement('div');bar.id='mlBar';bar.innerHTML='<button id="mlHome">🏠 집으로</button><button id="mlGuide">📖 안내</button>';document.body.appendChild(bar);$('mlHome').onclick=()=>{mlSync(1);mlPost({t:'close'})};$('mlGuide').onclick=guideSheet;
+ const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.';const pg=$('pickg');if(pg)pg.outerHTML=GUIDE;$('enter').disabled=false;$('enter').textContent='🏛️ 광장 들어가기';
+ updTok();setInterval(()=>mlSync(),2500)}
+let MLJ='';function mlSync(force){if(!ML)return;try{MLZ.fr=[...FR].filter(id=>!ME||id!==ME.c.id)}catch(e){}const j=JSON.stringify([MLZ,W8.own,W8.eq]);if(force||j!==MLJ){MLJ=j;mlPost({t:'sync',plz:MLZ,own:W8.own,eq:W8.eq})}}
+if(MLQ){const e0=$('enter');e0.disabled=true;e0.textContent='불러오는 중…';
+ window.addEventListener('message',e=>{const d=e.data;if(!d||!d.plz)return;if(d.t==='init')mlInit(d);else if(d.t==='state'||d.t==='back'){MLS.money=d.money;MLS.tok=d.tok;updTok();if(d.t==='back')toast(`💎 지금 토큰 ${MLS.tok.toLocaleString()}개`)}});
+ mlPost({t:'ready'})}
+
+window.__mlt=()=>({ml:!!ML,money:W8.money,tok:W8.tok,won:won(523456789)});window.__mlW=W8;
 
 function tick(){const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 tick();setInterval(tick,20000);
