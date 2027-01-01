@@ -1166,25 +1166,76 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
 /* 세종문화회관 대극장 */
 (()=>{const o=OUT('hall');const S=scene('hall',{name:'세종문화회관 대극장',ic:'🎭',kind:'hall',W:820,H:780,wallH:120,title:'🎭 세종문화회관 · 대극장',meet:true,cap:9,moods:['👏','🎻','✨','😊'],food:['👏','🎻','✨']});
  groundOf(S,1.6,g=>{g.fillStyle='#5a1f2a';g.fillRect(0,0,S.W,S.H);for(let y=130;y<560;y+=8){g.fillStyle=(y/8)%2?'#6b2633':'#632230';g.fillRect(0,y,S.W,8)}
-  backWall(g,S.W,120,'#3a1620',g=>{txt(g,'세종문화회관 대극장 · 새해 음악회',S.W/2,50,17,'#f3d9a0');for(let i=0;i<9;i++){g.fillStyle='#ffe6a855';g.beginPath();g.arc(50+i*90,92,8,0,7);g.fill()}});
+  backWall(g,S.W,120,'#3a1620',g=>{txt(g,'세종문화회관 대극장',200,56,17,'#f3d9a0');txt(g,'2027 새해 음악회',620,56,17,'#f3d9a0');for(let i=0;i<9;i++){if(i===4)continue;g.fillStyle='#ffe6a855';g.beginPath();g.arc(50+i*90,92,8,0,7);g.fill()}});
   g.fillStyle='#8a6a4a';g.fillRect(380,120,60,440);
   // 무대 (아래쪽)
   g.fillStyle='#2b1a10';g.fillRect(0,560,S.W,220);g.fillStyle='#b88a5c';g.fillRect(40,590,S.W-80,170);for(let x=40;x<S.W-40;x+=30){g.fillStyle='#a87d52';g.fillRect(x,590,2,170)}
   g.fillStyle='#d4a04a';g.fillRect(40,580,S.W-80,12);
   g.fillStyle='#9a1c2c';g.beginPath();g.moveTo(0,560);g.lineTo(110,560);g.quadraticCurveTo(70,680,40,780);g.lineTo(0,780);g.fill();g.beginPath();g.moveTo(S.W,560);g.lineTo(S.W-110,560);g.quadraticCurveTo(S.W-70,680,S.W-40,780);g.lineTo(S.W,780);g.fill();
   g.fillStyle='#7a1522';for(let i=0;i<4;i++){g.fillRect(14+i*20,560,4,220);g.fillRect(S.W-18-i*20,560,4,220)}
-  g.fillStyle='#3a1620';g.fillRect(0,0,12,S.H);g.fillRect(S.W-12,0,12,S.H);/* 실제 극장 출구: 벽 속 양문 + 초록 비상구 표시 */
-  g.fillStyle='#2a0f16';g.fillRect(40,40,70,82);g.fillStyle='#5a2a1e';g.fillRect(44,46,62,76);
-  [[45,30],[76,30]].forEach(([dx,w])=>{g.fillStyle='#7a3b26';g.fillRect(dx,47,w-1,75);g.strokeStyle='#4a2216';g.lineWidth=1.4;g.strokeRect(dx+4,53,w-9,28);g.strokeRect(dx+4,86,w-9,30);g.fillStyle='#e6c36a';g.fillRect(dx===45?dx+w-6:dx+3,82,3,10)});
-  g.fillStyle='#c9a24a';g.fillRect(40,120,70,3);
-  g.fillStyle='#1f8a4c';rr(g,48,16,54,20,4);g.fill();g.strokeStyle='#eafff2';g.lineWidth=1.2;rr(g,50,18,50,16,3);g.stroke();txt(g,'🏃 출구 EXIT',75,30,8.5,'#fff',800)});
+  g.fillStyle='#3a1620';g.fillRect(0,0,12,S.H);g.fillRect(S.W-12,0,12,S.H);/* 가운데 출입구: 통로 끝 양문 + 초록 비상구 표시 + 바닥 안내 */
+  const DX=375;g.fillStyle='#2a0f16';g.fillRect(DX-4,34,78,88);g.fillStyle='#c9a24a';g.fillRect(DX-4,34,78,4);g.fillRect(DX-4,34,4,88);g.fillRect(DX+70,34,4,88);
+  [[DX,35],[DX+35,35]].forEach(([dx,w],k)=>{g.fillStyle='#7a3b26';g.fillRect(dx+1,39,w-2,83);g.strokeStyle='#4a2216';g.lineWidth=1.4;g.strokeRect(dx+5,45,w-10,32);g.strokeRect(dx+5,82,w-10,34);g.fillStyle='#e6c36a';g.fillRect(k?dx+4:dx+w-7,76,3,12)});
+  g.fillStyle='#1f8a4c';rr(g,DX-6,6,82,24,5);g.fill();g.strokeStyle='#eafff2';g.lineWidth=1.3;rr(g,DX-4,8,78,20,4);g.stroke();txt(g,'🏃 출구 EXIT',DX+35,23,10,'#fff',900);
+  g.fillStyle='#b8925f';for(let y=150;y<545;y+=44){g.beginPath();g.moveTo(410,y);g.lineTo(402,y+10);g.lineTo(418,y+10);g.fill()}
+  g.fillStyle='#ffe9a0';for(let y=140;y<555;y+=22){g.beginPath();g.arc(383,y,1.6,0,7);g.fill();g.beginPath();g.arc(437,y,1.6,0,7);g.fill()}
+  txt(g,'출입구 ▲',410,140,9,'#f3d9a0',800)});
  solid(S,0,0,S.W,120);solid(S,0,0,12,S.H);solid(S,S.W-12,0,12,S.H);solid(S,0,556,S.W,230);
  const rows=[210,270,330,390,450,510];rows.forEach(y=>{[[60,300],[460,300]].forEach(([x0,w])=>{const n=6;prop(S,cache(w,34,g=>{for(let i=0;i<n;i++){const x=i*w/n+4,ww=w/n-8;g.fillStyle='#8a1c2c';rr(g,x,0,ww,26,6);g.fill();g.fillStyle='#00000030';rr(g,x+3,4,ww-6,14,4);g.fill();g.fillStyle='#4a0f18';g.fillRect(x,26,ww,6)}}),x0,y-36,w,34,y-3);
   solid(S,x0,y-26,w,12);for(let i=0;i<n;i++)seat(S,x0+(i+.5)*w/n,y)})});
- S.fxTop=(g2,t)=>{const M=['🎻','🎹','🎺','🥁','🎷','🎸'];M.forEach((m,i)=>{const [x,y]=w2s(140+i*108,690);if(y>H+40)return;g2.font=Math.round(30*SC)+'px '+FONT;g2.textAlign='center';g2.fillText(m,x,y-Math.abs(Math.sin(t*3+i))*6*SC);g2.font=Math.round(14*SC)+'px '+FONT;g2.globalAlpha=.8;g2.fillText(['♪','♫','♬'][i%3],x+14*SC,y-34*SC-((t*24+i*9)%30)*SC);g2.globalAlpha=1});
+ S.fxTop=(g2,t)=>{orchDraw(g2,t);
   const [lx,ly]=w2s(S.W/2,560);const gr=g2.createRadialGradient(lx,ly+100*SC,10,lx,ly+100*SC,300*SC);gr.addColorStop(0,'rgba(255,230,160,.22)');gr.addColorStop(1,'rgba(255,230,160,0)');g2.fillStyle=gr;g2.fillRect(0,0,W,H)};
  S.seatAct={label:'👏 박수 치기',fn:()=>{say(ME,'👏👏',2.6);loveUp(8,'같이 공연을 봤어요');PPL.filter(p=>p.sc==='hall'&&p!==ME&&p.seat).forEach((p,i)=>setTimeout(()=>say(p,'👏',2.2),200+Math.random()*1200));toast('🎶 브라보! 객석에서 박수가 쏟아져요')}};
- portal(S,{x:75,y:136,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:30,noIcon:1});S.spawn=[130,200]})();
+ portal(S,{x:410,y:134,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:32,noIcon:1});S.spawn=[410,178]})();
+
+/* 🎻 오케스트라: 단원들이 앉아 연주하고, 지휘자가 지휘봉을 흔들어요 */
+const ORCH=(()=>{const SK=['#F1CDB0','#E8B894','#C98E63','#8D5A3B','#F6D8C0'],HR=['#2a1d18','#5a3a28','#1a1a1a','#8a6a4a','#c9c2b8','#3b2a20'];const L=[];let k=0;
+ const add=(x,y,ins,f)=>{L.push({x,y,ins,sk:SK[k%5],hr:HR[(k*3)%6],f:f??(k%3===0),ph:k*0.7});k++};
+ [170,215,260,305].forEach(x=>add(x,648,'vn'));[515,560,605,650].forEach(x=>add(x,648,'va'));
+ [130,180,230,280,330].forEach(x=>add(x,696,'vn'));[490,545,600].forEach(x=>add(x,696,'vc'));add(660,700,'db');
+ add(120,744,'tp');[300,345].forEach(x=>add(x,742,'fl'));[390,430].forEach(x=>add(x,742,'cl'));[520,565].forEach(x=>add(x,742,'tr'));add(615,742,'hn');add(665,742,'hn');
+ return L})();
+function orchDraw(g2,t){const s=SC*.92;const P=(wx,wy)=>w2s(wx,wy);
+ const [sx0,sy0]=P(410,600);if(sy0>H+60)return;
+ ORCH.forEach(m=>{const [x,y]=P(m.x,m.y);if(y<-40||y>H+80||x<-40||x>W+40)return;const b=Math.sin(t*4.2+m.ph);
+  g2.save();g2.translate(x,y);
+  // 의자
+  g2.fillStyle='#2b1d14';g2.fillRect(-9*s,-4*s,18*s,3*s);g2.fillRect(-8*s,-1*s,2*s,6*s);g2.fillRect(6*s,-1*s,2*s,6*s);
+  // 다리·몸(검은 연주복)
+  g2.fillStyle='#15151c';rr(g2,-7*s,-2*s,6*s,8*s,2*s);g2.fill();rr(g2,1*s,-2*s,6*s,8*s,2*s);g2.fill();
+  rr(g2,-9*s,-20*s,18*s,18*s,6*s);g2.fill();
+  g2.fillStyle=m.f?'#15151c':'#fff';g2.beginPath();g2.moveTo(-3*s,-20*s);g2.lineTo(0,-13*s);g2.lineTo(3*s,-20*s);g2.fill();if(!m.f){g2.fillStyle='#15151c';g2.fillRect(-1.5*s,-19.5*s,3*s,2*s)}
+  // 머리
+  g2.fillStyle=m.sk;g2.beginPath();g2.arc(0,-29*s,8*s,0,7);g2.fill();
+  g2.fillStyle=m.hr;g2.beginPath();g2.arc(0,-31*s,8.4*s,Math.PI*1.02,Math.PI*1.98);g2.fill();if(m.f){g2.beginPath();g2.ellipse(-7*s,-26*s,2.6*s,6*s,0,0,7);g2.ellipse(7*s,-26*s,2.6*s,6*s,0,0,7);g2.fill()}
+  g2.fillStyle='#1d1410';g2.beginPath();g2.arc(-2.8*s,-28.5*s,1*s,0,7);g2.arc(2.8*s,-28.5*s,1*s,0,7);g2.fill();
+  // 악기
+  const wood='#8a4a22',wd2='#b8672e',gold='#d9a83a',silver='#cfd6dc';
+  if(m.ins==='vn'||m.ins==='va'){g2.save();g2.translate(-6*s,-21*s);g2.rotate(-.5);g2.fillStyle=m.ins==='va'?'#7a3f1c':wd2;g2.beginPath();g2.ellipse(0,0,4*s,6.2*s,0,0,7);g2.fill();g2.fillStyle='#2b1a10';g2.fillRect(-.7*s,-11*s,1.4*s,7*s);g2.restore();
+   g2.strokeStyle='#e9dcc2';g2.lineWidth=1.1*s;g2.beginPath();const bx=b*6*s;g2.moveTo(-9*s+bx,-15*s);g2.lineTo(9*s+bx,-24*s);g2.stroke();g2.fillStyle=m.sk;g2.beginPath();g2.arc(7*s+bx,-23*s,1.8*s,0,7);g2.fill()}
+  else if(m.ins==='vc'||m.ins==='db'){const big=m.ins==='db'?1.35:1;g2.fillStyle=wood;g2.beginPath();g2.ellipse(0,-6*s*big,6*s*big,9*s*big,0,0,7);g2.fill();g2.fillStyle='#5a2c12';g2.fillRect(-.8*s,-26*s*big,1.6*s,14*s);
+   g2.strokeStyle='#e9dcc2';g2.lineWidth=1.2*s;const bx=b*7*s;g2.beginPath();g2.moveTo(-10*s+bx,-9*s);g2.lineTo(10*s+bx,-6*s);g2.stroke()}
+  else if(m.ins==='fl'){g2.strokeStyle=silver;g2.lineWidth=1.6*s;g2.beginPath();g2.moveTo(-1*s,-25*s);g2.lineTo(15*s,-23*s+b*.6*s);g2.stroke()}
+  else if(m.ins==='cl'){g2.strokeStyle='#1a1a1a';g2.lineWidth=2.2*s;g2.beginPath();g2.moveTo(0,-24*s);g2.lineTo(2*s,-8*s);g2.stroke();g2.fillStyle=silver;g2.fillRect(0,-9*s,4*s,2*s)}
+  else if(m.ins==='tr'){g2.fillStyle=gold;g2.fillRect(0,-26*s,12*s,2.4*s);g2.beginPath();g2.moveTo(12*s,-28*s);g2.lineTo(17*s,-30*s+b*s);g2.lineTo(17*s,-20*s+b*s);g2.lineTo(12*s,-22.5*s);g2.fill()}
+  else if(m.ins==='hn'){g2.strokeStyle=gold;g2.lineWidth=2.2*s;g2.beginPath();g2.arc(8*s,-14*s,5.5*s,0,7);g2.stroke();g2.fillStyle=gold;g2.beginPath();g2.arc(13*s,-10*s,3*s,0,7);g2.fill()}
+  else if(m.ins==='tp'){[[-11,0],[11,0]].forEach(([dx])=>{g2.fillStyle='#b87333';g2.beginPath();g2.ellipse(dx*s,-6*s,8*s,4*s,0,0,Math.PI);g2.fill();g2.fillStyle='#efe6d2';g2.beginPath();g2.ellipse(dx*s,-6*s,8*s,2.6*s,0,0,7);g2.fill()});
+   g2.strokeStyle='#5a3a28';g2.lineWidth=1.2*s;const u=Math.abs(Math.sin(t*6))*5*s;g2.beginPath();g2.moveTo(-6*s,-18*s);g2.lineTo(-10*s,-10*s-u);g2.moveTo(6*s,-18*s);g2.lineTo(10*s,-15*s+u);g2.stroke()}
+  g2.restore()});
+ // 지휘자 (관객을 등지고 단원을 바라봐요)
+ {const [x,y]=P(410,622);g2.save();g2.translate(x,y);
+  g2.fillStyle='#4a2a1a';rr(g2,-16*s,-2*s,32*s,9*s,2*s);g2.fill();g2.fillStyle='#6b3d26';g2.fillRect(-16*s,-2*s,32*s,2.5*s);
+  g2.fillStyle='#0f0f14';rr(g2,-6*s,-14*s,5*s,13*s,2*s);g2.fill();rr(g2,1*s,-14*s,5*s,13*s,2*s);g2.fill();
+  g2.beginPath();g2.moveTo(-10*s,-34*s);g2.lineTo(10*s,-34*s);g2.lineTo(9*s,-14*s);g2.lineTo(4*s,-8*s);g2.lineTo(0,-14*s);g2.lineTo(-4*s,-8*s);g2.lineTo(-9*s,-14*s);g2.closePath();g2.fill();
+  const a=Math.sin(t*3.2)*0.9,a2=Math.sin(t*3.2+1.4)*0.5;
+  g2.strokeStyle='#0f0f14';g2.lineWidth=4*s;g2.lineCap='round';g2.beginPath();g2.moveTo(8*s,-31*s);g2.lineTo(8*s+Math.cos(-1.2+a)*11*s,-31*s+Math.sin(-1.2+a)*11*s);g2.stroke();
+  const hx=8*s+Math.cos(-1.2+a)*11*s,hy=-31*s+Math.sin(-1.2+a)*11*s;g2.strokeStyle='#f4f1ea';g2.lineWidth=1.2*s;g2.beginPath();g2.moveTo(hx,hy);g2.lineTo(hx+Math.cos(-1.6+a)*12*s,hy+Math.sin(-1.6+a)*12*s);g2.stroke();
+  g2.strokeStyle='#0f0f14';g2.lineWidth=4*s;g2.beginPath();g2.moveTo(-8*s,-31*s);g2.lineTo(-8*s+Math.cos(-2+a2)*10*s,-31*s+Math.sin(-2+a2)*10*s);g2.stroke();g2.lineCap='butt';
+  g2.fillStyle='#F1CDB0';g2.beginPath();g2.arc(0,-41*s,7.5*s,0,7);g2.fill();g2.fillStyle='#d8d3cc';g2.beginPath();g2.arc(0,-42*s,7.8*s,0,7);g2.fill();g2.fillStyle='#F1CDB0';g2.fillRect(-2*s,-35*s,4*s,2*s);
+  g2.restore();
+  g2.font='700 '+Math.round(9*SC)+'px '+FONT;g2.textAlign='center';g2.fillStyle='#f3d9a0';g2.fillText('🎼 지휘자',x,y+16*SC)}
+ // 음표
+ for(let i=0;i<7;i++){const [x,y]=P(150+i*90,720);g2.globalAlpha=.55+.3*Math.sin(t*2+i);g2.fillStyle='#fff1c4';g2.font=Math.round(13*SC)+'px '+FONT;g2.textAlign='center';g2.fillText(['♪','♫','♬'][i%3],x+Math.sin(t+i)*6*SC,y-60*SC-((t*22+i*11)%40)*SC)}g2.globalAlpha=1}
 
 /* ───────── 백화점 2층 가게 ───────── */
 (()=>{const S=scene('boutique',{name:'LUMI 부티크',ic:'👗',kind:'shop',W:660,H:580,wallH:160,title:'👗 2층 · LUMI 부티크',meet:true,cap:6,moods:['👗','✨','🛍️','😍'],food:['✨','👗']});
@@ -1454,7 +1505,7 @@ function ceilBand(S,ty){const c0=S.bgc[0];const m=/rgb\((\d+),(\d+),(\d+)\)/.exe
 function edgeCols(S){try{const c=S.ground.getContext('2d'),q=S.gq;const top=c.getImageData(Math.floor(S.W*q/2),Math.floor(20*q),1,1).data,bot=c.getImageData(Math.floor(S.W*q/2),Math.floor((S.H-40)*q),1,1).data;
  const dk=(d,k)=>`rgb(${Math.round(d[0]*k)},${Math.round(d[1]*k)},${Math.round(d[2]*k)})`;return[dk(top,.72),dk(bot,.42)]}catch(e){return['#2b2340','#2b2340']}}
 let camFocus=null;
-function camTo(S,x,y,k){const vw=W/SC,vh=H/SC;let cx=S.W<=vw?S.W/2:Math.max(vw/2,Math.min(S.W-vw/2,x));const bot=S.H-(H*.44-200)/SC;let cy=S.H+40<=vh?Math.max(S.H/2+10,S.kind==='out'?0:bot):Math.max(vh*.56-60,Math.min(Math.max(S.H-vh*.44+20+120/SC,bot),y));cam.x+=(cx-cam.x)*k;cam.y+=(cy-cam.y)*k}
+function camTo(S,x,y,k){const vw=W/SC,vh=H/SC;let cx=S.W<=vw?S.W/2:Math.max(vw/2,Math.min(S.W-vw/2,x));const bot=S.H-(H*.44-200)/SC;let cy;if(S.kind==='out'){cy=S.H+40<=vh?S.H/2+10:Math.max(vh*.56-60,Math.min(Math.max(S.H-vh*.44+20+120/SC,bot),y))}else{const lo=vh*.56-60-130/SC,hi=bot;cy=lo>=hi?(lo+hi)/2:Math.max(lo,Math.min(hi,y))}cam.x+=(cx-cam.x)*k;cam.y+=(cy-cam.y)*k}
 
 /* 입력 */
 let drag=null;const JOY={x:0,y:0};
