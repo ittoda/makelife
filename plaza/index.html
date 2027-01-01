@@ -1941,10 +1941,10 @@ function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz|
  ['goods','lp','bags','hold','got'].forEach(k=>Object.defineProperty(W8,k,{get:()=>MLZ[k],set:v=>{MLZ[k]=v}}));
  W8.own=d.own||{};W8.eq=d.eq||{};W8.adult=(d.age||0)>=19;window.__MLB={won:wonKR};
  const me=d.me,c=CH.find(x=>x.id===(me&&me.id)||x.id===d.ch);if(c){if(me){c.fr=me.fr;c.sd=me.sd;const a=new Image();a.src=me.fr;const b=new Image();b.src=me.sd;IMG[c.id]={fr:a,sd:b};ANIM[c.id]={};for(const k in me.anim){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=me.anim[k];ANIM[c.id][k]=im}}if(d.name)c.n=d.name;pickId=c.id}
- document.title='MAKE LIFE · 만남의 광장';$('proto').textContent='🏛️ 이름 앞 🟢 는 실제 접속한 사람 · 나머지는 AI 주민이에요';try{const sd=$('here').closest('.s');sd.innerHTML='<span>🟢 지금 광장 접속 <b id="livn">'+(MLS.pop||1)+'</b>명</span><b id="here" style="display:none"></b><span id="on" style="display:none"></span>'}catch(e){}$('proto').style.top='calc(108px + env(safe-area-inset-top))';
+ document.title='MAKE LIFE · 만남의 광장';$('proto').textContent='🏛️ 이름 앞 🟢 는 실제 접속한 사람 · 나머지는 AI 주민이에요';try{const sd=$('here').closest('.s');sd.innerHTML='<span>🟢 지금 광장 접속 <b id="livn">'+(MLS.pop||1)+'</b>명 <b style="opacity:.5">›</b></span><b id="here" style="display:none"></b><span id="on" style="display:none"></span>'}catch(e){}$('proto').style.top='calc(108px + env(safe-area-inset-top))';
  const bar=document.createElement('div');bar.id='mlBar';bar.innerHTML='<button id="mlHome">🏠 집으로</button><button id="mlGuide">📖 안내</button>';document.body.appendChild(bar);$('mlHome').onclick=()=>{mlSync(1);mlPost({t:'close'})};$('mlGuide').onclick=guideSheet;
  const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.';const pg=$('pickg');if(pg)pg.outerHTML=GUIDE;$('enter').disabled=false;$('enter').textContent='🏛️ 광장 들어가기';
- updTok();setInterval(()=>mlSync(),2500);mpStart(d)}
+ updTok();setInterval(()=>mlSync(),2500);mpStart(d);try{const pl=document.querySelector('#top .pl');pl.style.cursor='pointer';pl.addEventListener('click',()=>{if(ME)openLive()})}catch(e){}}
 let MLJ='';function mlSync(force){if(!ML)return;try{MLZ.fr=[...FR].filter(id=>!ME||id!==ME.c.id)}catch(e){}const j=JSON.stringify([MLZ,W8.own,W8.eq]);if(force||j!==MLJ){MLJ=j;mlPost({t:'sync',plz:MLZ,own:W8.own,eq:W8.eq})}}
 if(MLQ){const e0=$('enter');e0.disabled=true;e0.textContent='불러오는 중…';
  window.addEventListener('message',e=>{const d=e.data;if(!d||!d.plz)return;if(d.t==='init')mlInit(d);else if(d.t==='pop'){if(MP.on&&MP.n)return;MLS.pop=Math.max(1,+d.n||1);const l=document.getElementById('livn');if(l)l.textContent=MLS.pop.toLocaleString()}else if(d.t==='state'||d.t==='back'){MLS.money=d.money;MLS.tok=d.tok;updTok();if(d.t==='back')toast(`💎 지금 토큰 ${MLS.tok.toLocaleString()}개`)}});
@@ -1996,6 +1996,11 @@ function realAI(p,dt){if(p.bubT>0)p.bubT-=dt;const S=SCN[p.sc];
 function mpTick(){if(!MP.on||!ME)return;const S=SCN[ME.sc];const seat=ME.seat?S.seats.indexOf(ME.seat):-1;const k=[ME.sc,Math.round(ME.x),Math.round(ME.y),ME.dir,seat].join();const now=performance.now();
  if(k!==MP.last||now-MP.lt>4000){MP.last=k;MP.lt=now;mpSend({t:'mv',sc:ME.sc,x:Math.round(ME.x),y:Math.round(ME.y),dir:ME.dir,seat})}}
 setInterval(mpTick,160);
+function openLive(){const others=[...MP.P.values()].filter(p=>!p.blocked);const all=[ME,...others];
+ const row=p=>{const me=p===ME,same=p.sc===ME.sc,fr=FR.has(p.c.id);return `<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>${me?'나 · ':'🟢 '}${p.c.f} ${esc(p.c.n)}${fr?' 💗':''}</b><small>${esc(placeOf(p))}${me?'':same?' · 나랑 같은 곳':''}</small></div>${me?'':same?`<button class="go" data-lc="${p.rid}">👋 만나기</button>`:`<button class="go" data-lg="${p.rid}">가기</button>`}</div>`};
+ sheet(`<h2>🟢 지금 광장 접속 ${Math.max(all.length,MLS.pop||1)}명<button class="x" data-close>✕</button></h2><div class="sub">${MP.on?'실제로 접속한 사람들이에요. 같은 곳에 있으면 「만나기」, 다른 곳이면 「가기」로 찾아가요.':'📡 실시간 연결 중이에요. 잠시 뒤 다시 열어 주세요.'}</div>`+all.map(row).join('')+(others.length?'':`<div class="empty">지금은 나 혼자 있어요.<br>친구에게 MAKE LIFE를 알려 주고 광장에서 만나요! 🤝</div>`));
+ $('panel').querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{const p=MP.P.get(b.dataset.lc);closeSheet();if(p)setTimeout(()=>openCard(p),250)});
+ $('panel').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{const p=MP.P.get(b.dataset.lg);closeSheet();if(p&&SCN[p.sc])goScene(p.sc,p.x,p.y+30)})}
 function sayR(p,t,s){MPSAY=1;say(p,t,s);MPSAY=0}
 window.__mpSay=b=>mpSend({t:'say',b:String(b).slice(0,60)});
 window.__mlt=()=>({ml:!!ML,money:W8.money,tok:W8.tok,won:won(523456789)});window.__mlW=W8;
