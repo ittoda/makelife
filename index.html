@@ -419,7 +419,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.32.3';
+const GAME_VER='0.32.4';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['tw','🇹🇼','繁體中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย'],['tr','🇹🇷','Türkçe'],['hi','🇮🇳','हिन्दी'],['pl','🇵🇱','Polski'],['ms','🇲🇾','Bahasa Melayu'],['nl','🇳🇱','Nederlands'],['el','🇬🇷','Ελληνικά']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const nl=(navigator.language||'ko').toLowerCase();if(/^zh[-_](tw|hk|mo|hant)/.test(nl))return 'tw';const n=nl.slice(0,2);return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG==='tw'?'zh':(LANG==='tr'||['hi','pl','ms','nl','el'].includes(LANG))?'en':LANG);
@@ -973,8 +973,33 @@ const BTQC=[['fit',"👗 패션"],['fam',"👨‍👩‍👧 가족"],['acc',"�
 const btq=()=>{if(!S.btq)S.btq={own:{},eq:{}};return S.btq};
 const trN=()=>S&&S.btq?BTQ.filter(b=>b[1]==='tr'&&S.btq.own[b[0]]).length:0;
 const FITC={f_tux:'#1B1B22',f_gown:'#8E2B5C',f_hanbok:'#F7E3A1',f_fur:'#7A5A44',f_seq:'#6C3FD8',f_track:'#1F3A5F',f_santa:'#D3242B',f_gold:'#D4A82A'};
+/* 👘 광장 한복 대여: 여러 종류 (jc=저고리, sk=치마, co=깃, go=고름 / 남자: jc=저고리, vs=조끼, pa=바지) */
+const HB={
+ h_basic:{n:"전통 한복",f:{jc:'#F7E3A1',sk:'#D9435C',co:'#3B6FB6',go:'#C0392B'},m:{jc:'#E8F1FA',vs:'#1F3A5F',pa:'#EDE6D6'}},
+ h_pink:{n:"분홍 꽃 한복",f:{jc:'#F9C9D6',sk:'#2E3B78',co:'#FFFFFF',go:'#C2185B',fl:'#FFF1F5'},m:{jc:'#DCEBFA',vs:'#2E3B78',pa:'#CFCBD6'}},
+ h_mint:{n:"연두 봄 한복",f:{jc:'#CFEBC0',sk:'#F08AA6',co:'#5B8F3C',go:'#D9435C'},m:{jc:'#DDEFD0',vs:'#6B4B2E',pa:'#EFE9DA'}},
+ h_sky:{n:"하늘 달빛 한복",f:{jc:'#FFFFFF',sk:'#7FB6E8',co:'#2F5D9C',go:'#2F5D9C',fl:'#E8F3FF'},m:{jc:'#F4F7FB',vs:'#7FB6E8',pa:'#E6ECF3'}},
+ h_sd:{n:"색동 한복",sd:1,f:{jc:'#FFF6DE',sk:'#D92B3A',co:'#1F3A5F',go:'#1F3A5F'},m:{jc:'#FFF6DE',vs:'#1F3A5F',pa:'#F1EAD8'}},
+ h_royal:{n:"궁중 한복",royal:1,f:{jc:'#1F7A4C',sk:'#B71C2C',co:'#F2F0E6',go:'#B71C2C',gd:'#E6C15A'},m:{jc:'#B71C2C',vs:'#B71C2C',pa:'#B71C2C',gd:'#E6C15A'}},
+ h_seonbi:{n:"선비 도포",robe:1,f:{jc:'#F4F1E8',sk:'#9FC7C0',co:'#2b2b2b',go:'#2b2b2b'},m:{jc:'#F4F1E8',vs:'#F4F1E8',pa:'#F4F1E8',bl:'#2b2b2b'}},
+ h_wed:{n:"전통 혼례복",wed:1,f:{jc:'#C8142C',sk:'#1F3A8A',co:'#E6C15A',go:'#E6C15A',gd:'#F2C744'},m:{jc:'#1F3A8A',vs:'#1F3A8A',pa:'#1F3A8A',gd:'#F2C744'}},
+ h_modern:{n:"생활 한복",f:{jc:'#E9DFCC',sk:'#4A4A52',co:'#4A4A52',go:'#8A6A4A'},m:{jc:'#E9DFCC',vs:'#4A4A52',pa:'#4A4A52'}}};
+function hbDraw(f,x,y,c){const H=HB[f],F=!!c.f,P=F?H.f:H.m;let s='';
+ if(F){s+=`<path d="M${x-17} ${y+26} Q${x-24} ${y+46} ${x-20} ${y+56} H${x+20} Q${x+24} ${y+46} ${x+17} ${y+26}Z" fill="${P.sk}"/><path d="M${x-17} ${y+26} H${x+17}" stroke="rgba(0,0,0,.18)" stroke-width="2"/>`;
+  if(P.fl)s+=[[-12,40],[-4,48],[8,44],[14,52],[-14,52],[2,36]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="1.3" fill="${P.fl}"/><circle cx="${x+a}" cy="${y+b}" r=".5" fill="${P.go}"/>`).join('');
+  if(P.gd)s+=`<path d="M${x-21} ${y+50} H${x+21}" stroke="${P.gd}" stroke-width="3"/>`;
+  if(H.royal)s+=`<path d="M${x-16} ${y+14} L${x-19} ${y+36} Q${x} ${y+40} ${x+19} ${y+36} L${x+16} ${y+14}Z" fill="${P.jc}"/>${[[-9,28],[9,28],[0,33]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="2.2" fill="none" stroke="${P.gd}" stroke-width=".9"/>`).join('')}`;
+  if(H.wed)s+=`<path d="M${x-17} ${y+13} L${x-20} ${y+42} H${x+20} L${x+17} ${y+13}Z" fill="${P.jc}"/>${[[-8,24],[8,24],[-10,34],[10,34],[0,30]].map(([a,b])=>`<path d="M${x+a-2} ${y+b} q2 -3 4 0 q-2 3 -4 0z" fill="${P.gd}"/>`).join('')}<path d="M${x-20} ${y+41} H${x+20}" stroke="${P.gd}" stroke-width="1.6"/>`;
+  if(H.robe)s+=`<path d="M${x-17} ${y+13} L${x-19} ${y+44} H${x+19} L${x+17} ${y+13}Z" fill="${P.jc}"/><path d="M${x-18} ${y+30} H${x+18}" stroke="#2b2b2b" stroke-width="1.6"/>`;
+  s+=`<path d="M${x-6} ${y+12} L${x+2} ${y+22} L${x+10} ${y+12}" stroke="${P.co}" stroke-width="2.4" fill="none"/><path d="M${x+2} ${y+22} q-3 6 -7 10 M${x+2} ${y+22} q1 7 -2 12" stroke="${P.go}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}
+ else{if(H.royal||H.wed){s+=`<path d="M${x-17} ${y+13} L${x-19} ${y+54} H${x+19} L${x+17} ${y+13}Z" fill="${P.jc}"/><circle cx="${x}" cy="${y+25}" r="6.2" fill="${P.gd}"/><circle cx="${x}" cy="${y+25}" r="4.6" fill="${P.jc}"/>${[[0,-2.6],[2.6,0],[0,2.6],[-2.6,0]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+25+b}" r="1.1" fill="${P.gd}"/>`).join('')}<circle cx="${x}" cy="${y+25}" r="1.2" fill="${P.gd}"/><rect x="${x-19}" y="${y+36}" width="38" height="3.4" fill="${H.wed?'#E6C15A':'#2b2b2b'}"/><path d="M${x-5} ${y+12} L${x} ${y+18} L${x+5} ${y+12}" stroke="#F2F0E6" stroke-width="1.6" fill="none"/>`}
+  else if(H.robe){s+=`<path d="M${x-17} ${y+13} L${x-20} ${y+56} H${x+20} L${x+17} ${y+13}Z" fill="${P.jc}"/><path d="M${x-6} ${y+12} L${x+4} ${y+26}" stroke="#d8d2c2" stroke-width="1.4"/><path d="M${x-18} ${y+32} H${x+18}" stroke="${P.bl}" stroke-width="1.8"/><path d="M${x+6} ${y+32} l2 12 M${x+9} ${y+32} l3 11" stroke="${P.bl}" stroke-width="1.2"/>`}
+  else{s+=`<path d="M${x-15} ${y+14} H${x-3} L${x-3} ${y+40} H${x-15}Z M${x+15} ${y+14} H${x+3} L${x+3} ${y+40} H${x+15}Z" fill="${P.vs}"/><circle cx="${x-5}" cy="${y+22}" r="1.2" fill="#C9A227"/><circle cx="${x+5}" cy="${y+22}" r="1.2" fill="#C9A227"/><path d="M${x-19} ${y+40} H${x+19} L${x+16} ${y+54} H${x+3} L${x} ${y+46} L${x-3} ${y+54} H${x-16}Z" fill="${P.pa}"/><path d="M${x-15} ${y+52} h10 M${x+5} ${y+52} h10" stroke="#9AA3AF" stroke-width="1.6"/>`}}
+ if(H.sd)s+=[['#E53935',0],['#FDD835',3],['#43A047',6],['#1E88E5',9],['#8E24AA',12]].map(([col,d])=>`<path d="M${x-18} ${y+15+d} h4 M${x+14} ${y+15+d} h4" stroke="${col}" stroke-width="2.6"/>`).join('');
+ return s}
 function eqTorso(e,x,y,c){const f=e.fit;c=c||{};let s=!f?'':/^[wu]_/.test(f)?eqWorld(f,x,y,c):/^v_/.test(f)?eqW2(f,x,y,c):/^s_/.test(f)?eqSport(f,x,y,c):/^m_/.test(f)?eqMil(f,x,y,c):'';
  if(f==='f_hanbok'&&!c.f)return eqWorldM('kr',x,y)+eqTorso({...e,fit:null},x,y,c);
+ if(/^h_/.test(f)&&HB[f])return hbDraw(f,x,y,c)+eqTorso({...e,fit:null},x,y,c);
  if(f==='f_mlt')s+=mltTee(x,y);
  if(f==='f_velvet')s+=`<path d="M${x-6} ${y+12} L${x} ${y+28} L${x+6} ${y+12}" fill="#fff"/><path d="M${x-6} ${y+12} L${x-1} ${y+30} M${x+6} ${y+12} L${x+1} ${y+30}" stroke="#1B1B22" stroke-width="2.4"/><path d="M${x-5} ${y+14} l5 2 l5 -2 v4 l-5 -2 l-5 2z" fill="#1B1B22"/><path d="M${x+9} ${y+18} l4 -1 l1 3z" fill="#F2C744"/>`;
  if(f==='f_tux')s+=`<path d="M${x-6} ${y+12} L${x+6} ${y+12} L${x} ${y+30}Z" fill="#fff"/><path d="M${x-6} ${y+12} L${x-2} ${y+30} M${x+6} ${y+12} L${x+2} ${y+30}" stroke="#000" stroke-width="1.4"/><path d="M${x-5} ${y+14} l5 2 l5 -2 v4 l-5 -2 l-5 2z" fill="#111"/><circle cx="${x}" cy="${y+33}" r="1" fill="#C9A227"/><circle cx="${x}" cy="${y+38}" r="1" fill="#C9A227"/>`;
@@ -1138,7 +1163,7 @@ function eqWorldF(k,x,y){switch(k){
 
 BTQ.forEach(b=>{if(/^u_/.test(b[0]))b[5]='hide'});
 BTQ.splice(BTQ.findIndex(b=>b[0]==='f_gown')+1,0,['f_velvet','fit','🍷',"벨벳 디너 재킷",150,null,'M']);BTQ.find(b=>b[0]==='f_gown')[6]='F';BTQ.find(b=>b[0]==='a_tiara')[6]='F';
-Object.assign(FITC,{f_velvet:'#6B1830',f_hanbok:['#E8F1FA','#F7E3A1'],w_kr:['#E8F1FA','#F7E3A1'],w_cn:['#1F2A44','#B71C1C'],w_ru:['#F7F7F2','#C62828'],w_de:['#F7F7F2','#2E6B4F'],w_ph:['#F3ECD8','#F7E3EA'],w_es:['#F7F7F2','#D7263D'],w_sg:['#F3EEE2','#FBE3EC'],s_ice:['#C0182E','#5BC0EB']});
+Object.assign(FITC,{h_basic:['#E8F1FA','#F7E3A1'],h_pink:['#DCEBFA','#F9C9D6'],h_mint:['#DDEFD0','#CFEBC0'],h_sky:['#F4F7FB','#FFFFFF'],h_sd:['#FFF6DE','#FFF6DE'],h_royal:['#B71C2C','#1F7A4C'],h_seonbi:['#F4F1E8','#F4F1E8'],h_wed:['#1F3A8A','#C8142C'],h_modern:['#E9DFCC','#E9DFCC'],f_velvet:'#6B1830',f_hanbok:['#E8F1FA','#F7E3A1'],w_kr:['#E8F1FA','#F7E3A1'],w_cn:['#1F2A44','#B71C1C'],w_ru:['#F7F7F2','#C62828'],w_de:['#F7F7F2','#2E6B4F'],w_ph:['#F3ECD8','#F7E3EA'],w_es:['#F7F7F2','#D7263D'],w_sg:['#F3EEE2','#FBE3EC'],s_ice:['#C0182E','#5BC0EB']});
 W2.forEach(w=>{FITC['v_'+w[0]]=[w[2],w[3]]});
 Object.assign(I18N,{"벨벳 디너 재킷":["Velvet dinner jacket","ベルベットのディナージャケット","丝绒晚宴外套","Бархатный смокинг","Veste de dîner en velours","Samt-Dinnerjacket","Giacca da sera in velluto","سترة عشاء مخملية"]});Object.assign(XT,{"벨벳 디너 재킷":["Chaqueta de terciopelo","Jaqueta de veludo","Jas makan malam beludru","Áo vest nhung dự tiệc","แจ็กเก็ตดินเนอร์กำมะหยี่"]});
 function eqHand(e,x,y){let s='';if(e.wrist==='a_watch')s+=`<rect x="${x+13.5}" y="${y+33}" width="7" height="4.5" rx="1.2" fill="#E8C14E" stroke="#8A6A10" stroke-width=".6"/><circle cx="${x+17}" cy="${y+35.2}" r="1.4" fill="#fff"/>`;
@@ -2247,10 +2272,10 @@ function plzPose(svgStr,p){const NS='http://www.w3.org/2000/svg',X=40,Y=26;const
   tr(legs,`translate(0 ${Y+57}) scale(1 .5) translate(0 ${-(Y+57)})`);const lap=doc.createElementNS(NS,'rect');[['x',X-12],['y',Y+44],['width',24],['height',10],['rx',4.5],['fill',pc],['transform','translate(0 3)']].forEach(([k,v])=>lap.setAttribute(k,v));
   const sh=doc.createElementNS(NS,'rect');[['x',X-12],['y',Y+47],['width',24],['height',2],['fill','rgba(0,0,0,.15)'],['transform','translate(0 3)']].forEach(([k,v])=>sh.setAttribute(k,v));if(aL)root.insertBefore(lap,aL);else root.appendChild(lap);root.insertBefore(sh,lap.nextSibling)}
  if(p==='dr'||p==='sdr')rot(aR,100,X+17,Y+17);return new XMLSerializer().serializeToString(root)}
-async function plzRender(){const defs=document.querySelector('svg defs')?document.querySelector('svg defs').outerHTML:'';const c0=chOf(),c={...c0,c1:S.outfit||c0.c1,hair:agedHair(c0.hair,ageOf())};const out={};
+async function plzRender(tmp){const defs=document.querySelector('svg defs')?document.querySelector('svg defs').outerHTML:'';const c00=chOf(),c0=tmp?{...c00,eq:{...(c00.eq||{}),...tmp}}:c00,c={...c0,c1:S.outfit||c0.c1,hair:agedHair(c0.hair,ageOf())};const out={};
  for(const p of ['fr','sd','fw1','fw3','sw0','sw2','sit','dr','sdr']){const front=p!=='sd'&&!/^sw/.test(p);let body=person({...c,front:front?1:0},40,26);if(p!=='fr'&&p!=='sd')body=plzPose(body,p);
   const img=new Image();await new Promise((ok,no)=>{const to=setTimeout(()=>no(new Error('timeout')),1500);img.onload=()=>{clearTimeout(to);ok()};img.onerror=()=>{clearTimeout(to);no(new Error('svg'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 90' width='240' height='270'>${defs}${body}</svg>`)});const cv=document.createElement('canvas');cv.width=180;cv.height=202;cv.getContext('2d').drawImage(img,0,0,180,202);out[p]=cv.toDataURL('image/png')}
- return {id:c0.id,n:S.name||c0.n,fr:out.fr,sd:out.sd,anim:out,eq:{...((S.btq&&S.btq.eq)||{})}}}
+ return {id:c0.id,n:S.name||c0.n,fr:out.fr,sd:out.sd,anim:out,eq:{...((S.btq&&S.btq.eq)||{}),...(tmp||{})}}}
 let plzRR=null,PLZD=0,PLZT=null,PLZS=null,PLZOK=false,PLZME=null,PLZB=null,PLZN=1;
 function plzBeat(leave){try{fetch(REF_API+'plz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(leave?{did:refDid(),leave:1}:{did:refDid()})}).then(r=>r.json()).then(j=>{if(!leave&&j&&j.ok){PLZN=j.n;plzSend({t:'pop',n:j.n})}}).catch(()=>{})}catch(e){}}
 const PLZ_URL=location.hostname==='makelife.onrender.com'?'plaza/index.html':'https://makelife.onrender.com/plaza/index.html';let PLZA=0,PLZE='';
@@ -2262,7 +2287,7 @@ window.addEventListener('message',e=>{const d=e.data,f=$('plzF');if(!d||!d.plz||
  if(d.t==='ready'){PLZOK=true;setTimeout(()=>{const x=$('plzL');if(x)x.remove()},300);const b=btq();plzSend({t:'pop',n:PLZN});setTimeout(()=>plzSend({t:'pop',n:PLZN}),600);plzSend({t:'init',money:S.money,tok:S.tok||0,own:b.own||{},eq:b.eq||{},plz:S.plz||{},age:ageOf(),ch:S.ch,name:S.name||'',me:PLZME,did:refDid(),lang:LANG,h:(()=>{try{const i=S.house|0,H=HOUSES[i];return{i,of:HOUSES.length,n:String(H&&H.n||'')}}catch(e){return null}})()})}
  else if(d.t==='d'){const dm=+d.dm||0,dt=+d.dt||0;if(isFinite(dm)&&dm<=0)S.money+=dm;if(isFinite(dt)&&dt<=50)S.tok=Math.max(0,(S.tok||0)+dt);PLZD=1;plzState()}
  else if(d.t==='sync'){if(d.plz&&typeof d.plz==='object')S.plz=d.plz;const b=btq();if(d.own&&typeof d.own==='object'){for(const k in d.own)if(d.own[k])b.own[k]=1}if(d.eq&&typeof d.eq==='object')b.eq=d.eq;PLZD=1}
- else if(d.t==='rerender'){clearTimeout(plzRR);plzRR=setTimeout(async()=>{try{const me=await plzRender();PLZME=me;plzSend({t:'me',me})}catch(e){}},200)}
+ else if(d.t==='rerender'){clearTimeout(plzRR);plzRR=setTimeout(async()=>{try{const tm=d.tmp&&typeof d.tmp==='object'&&/^h_[a-z]+$/.test(String(d.tmp.fit||''))&&HB[d.tmp.fit]?{fit:d.tmp.fit}:null;const me=await plzRender(tm);PLZME=me;plzSend({t:'me',me})}catch(e){}},200)}
  else if(d.t==='close')plzClose();else if(d.t==='tok')plzTok()});
 async function plzOpen(){
  if($('plzF'))return;PLZOK=false;const ld=document.createElement('div');ld.id='plzL';ld.innerHTML='<div><div style="font-size:46px">🏛️</div><b>만남의 광장으로 가는 중…</b><button id="plzX" style="margin-top:22px;border:0;border-radius:99px;background:#fff;color:#2b2340;font-weight:800;padding:10px 18px;box-shadow:0 4px 14px #2b234022">← 돌아가기</button></div>';document.body.appendChild(ld);$('plzX').onclick=()=>plzClose();
