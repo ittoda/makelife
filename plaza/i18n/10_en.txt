@@ -1134,3 +1134,5 @@ AURA · 향수|AURA · Perfume
 화면을 끌면 걸어요 · 실제 사람에게 친구 신청을 보내 보세요|Drag the screen to walk · Send a friend request to a real player
 
 🤝 친구 신청|🤝 Friend request
+아래 「나」에서 볼 수 있어요|you can find them under “Me” below
+지금 없어도 들어오면 볼 수 있어요|they will see it when they come in, even if they are away now

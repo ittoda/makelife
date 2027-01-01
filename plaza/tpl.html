@@ -1863,7 +1863,7 @@ const GUESTMSG=['놀러 왔다 가요! 방 너무 예뻐요 😊','어제 광장
 function gbItem(e){const c=e.who;return `<div class="gbi${e.re?' re':''}"><img src="${c.fr}" alt=""><div class="m"><b>${c.f} ${esc(c.n)}</b><small>${ago(e.t)}</small><br>${esc(e.txt)}</div></div>`}
 function friendGuest(p){if(!FR.has(p.c.id)||p.blocked||p.real)return;setTimeout(()=>rewardGB(p.c),2600);MYGB.unshift({who:p.c,txt:pick(GUESTMSG),t:Date.now(),id:Math.random()});unread++;updGn();toast(`📒 ${p.c.n} 님이 내 방명록에 글을 남겼어요`)}
 function updGn(){const e=$('gn');e.textContent=unread;e.style.display=unread?'':'none'}
-function openMe(){unread=0;updGn();const room=roomOf(ME.c);loadWear(ME.c.id);const owned=SHOP.filter(s=>W8.own[s[0]]);const lp=loveP();
+function openMe(){unread=0;updGn();try{localStorage.setItem('plz_gbseen',String(Date.now()))}catch(x){}const room=roomOf(ME.c);loadWear(ME.c.id);const owned=SHOP.filter(s=>W8.own[s[0]]);const lp=loveP();
  sheet(`<h2>🙂 나<button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${meImg()}" alt=""></div><div><div class="nm">${ME.c.f} ${esc(ME.c.n)}</div><div class="tg"><span>💎 ${W8.tok.toLocaleString()}</span><span>🏠 ${esc(room.n)}</span><span>🤝 친구 ${FR.size}명</span>${lp?`<span>${LOVE.st===3?'💍 ':'💞 '}${esc(lp.c.n)}</span>`:''}</div></div></div>
  <h3 style="font-size:15px;font-weight:800">👗 내 옷장 ${owned.length?owned.length+'개':''}</h3>
  ${owned.length?`<div class="wg" style="margin:8px 0">${owned.map(s=>`<button data-w="${s[0]}" class="${W8.eq[s[1]]===s[0]?'on':''}"><b>${s[2]} ${s[3]}</b>${W8.eq[s[1]]===s[0]?'✅ 입는 중 · 눌러서 벗기':'눌러서 입기'}</button>`).join('')}</div>`:'<div class="sub">아직 산 옷이 없어요. 백화점 2층 LUMI 부티크·스텝 슈즈, 1층 시계·주얼리·가방에서 입어 보고 살 수 있어요.</div>'}
@@ -1882,7 +1882,7 @@ let RMETA=null;fetch('assets/rooms.json').then(r=>r.json()).then(j=>{RMETA=j}).c
 const HOSTSAY=n=>/부엌/.test(n)?'🍳 여기서 요리해요':/아이/.test(n)?'🧒 우리 아이들이에요!':/침실/.test(n)?'🛏️ 푹 쉬는 곳이에요':/작업실/.test(n)?'💻 여기서 일해요':/서재|공부/.test(n)?'📚 책 읽는 곳이에요':/옷방/.test(n)?'👗 제 옷방이에요!':/거실/.test(n)?'🛋️ 거실에서 쉬어 가요':/수영장/.test(n)?'🏊 수영장도 있어요!':/명소|탑|강|상|피라미드|분수|타워/.test(n)?'📸 우리 집 명소예요!':'😊 편하게 둘러봐요';
 function c0(p){return p.c}
 function visit(p){if(!p)return;const real=!!p.real;let hi=hashN(c0(p).id)%ROOMS.length;if(real&&p.h){const nm=p.h.n||'';const k=RMETA?RMETA.findIndex(r=>r.n===nm):-1;hi=k>=0?k:Math.min(ROOMS.length-1,Math.floor((p.h.i/Math.max(1,p.h.of-1))*(ROOMS.length-1)))}
- const c=p.c,room=ROOMS[hi],v=$('visit');const list=GB[c.id]||(GB[c.id]=[]);if(real)mpSend({t:'visit',to:p.rid});
+ const c=p.c,room=ROOMS[hi],v=$('visit');const list=GB[c.id]||(GB[c.id]=[]);if(real){if(p.rid)mpSend({t:'visit',to:p.rid});mpSend({t:'gbget',to:String(c.id).replace(/^u_/,'')})}
  const meta=RMETA&&RMETA[hi]?RMETA[hi]:{n:room.n,rooms:['🏠 큰방']};const N=meta.rooms.length;let ri=0;
  const srcOf=i=>RMETA?`assets/rooms/h${hi}_${i}.webp`:room.img;
  const QUICK=['방 너무 예뻐요! 😍','놀러 왔다 가요 👋','또 만나요! 💗','새해 복 많이 받아요 🎉'];
@@ -1906,8 +1906,8 @@ function visit(p){if(!p)return;const real=!!p.real;let hi=hashN(c0(p).id)%ROOMS.
   $('vRn').textContent=meta.rooms[ri]+` (${ri+1}/${N})`;$('vL').disabled=ri<=0;$('vR').disabled=ri>=N-1;$('vDots').innerHTML=meta.rooms.map((_,k)=>`<i class="${k===ri?'on':''}"></i>`).join('');if(ri>0&&!real)bub('vbFr',HOSTSAY(meta.rooms[ri]),2200)};
  $('vL').onclick=()=>show(ri-1);$('vR').onclick=()=>show(ri+1);show(0);
  {let sx=null;const st=v.querySelector('.stage');st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(ri+(dx<0?1:-1));sx=null})}
- const draw=()=>{$('gbl').innerHTML=list.length?list.map(e=>gbItem(e)+(e.reply?gbItem({who:c,txt:e.reply,t:e.rt,re:1}):'')).join(''):'<div class="sub" style="margin:2px 0">아직 남긴 글이 없어요. 첫 글을 남겨 보세요!</div>'};draw();
- const post=t=>{t=t.trim();if(!t)return;const e={who:{...ME.c,fr:meImg()},txt:t,t:Date.now()};list.unshift(e);draw();$('gbi').value='';bub('vbMe','✍️ '+t.slice(0,14)+(t.length>14?'…':''));if(real){const qi=GBQ.indexOf(t);mpSend({t:'gb',to:p.rid,q:qi<0?0:qi});toast(`📒 ${c.n} 님에게 전했어요`);return}toast('방명록을 남겼어요');if(LOVE.id===c.id)loveUp(6,'방명록을 남겼어요');
+ const draw=()=>{$('gbl').innerHTML=list.length?list.map(e=>gbItem(e)+(e.reply?gbItem({who:c,txt:e.reply,t:e.rt,re:1}):'')).join(''):'<div class="sub" style="margin:2px 0">아직 남긴 글이 없어요. 첫 글을 남겨 보세요!</div>'};draw();VDRAW={id:c.id,f:draw};
+ const post=t=>{t=t.trim();if(!t)return;const e={who:{...ME.c,fr:meImg()},txt:t,t:Date.now()};list.unshift(e);draw();$('gbi').value='';bub('vbMe','✍️ '+t.slice(0,14)+(t.length>14?'…':''));if(real){const qi=GBQ.indexOf(t);mpSend({t:'gbw',to:String(c.id).replace(/^u_/,''),q:qi<0?0:qi});toast(`📒 ${c.n} 님 방명록에 남겼어요 · 지금 없어도 들어오면 볼 수 있어요`);return}toast('방명록을 남겼어요');if(LOVE.id===c.id)loveUp(6,'방명록을 남겼어요');
   setTimeout(()=>{e.reply=pick(REPLY);e.rt=Date.now();if(v.classList.contains('on')&&$('gbl')){draw();bub('vbFr','💬 답글을 달았어요!')}},rnd(1800,3200))};
  $('gbs').onclick=()=>post($('gbi').value);$('gbi').onkeydown=e=>{if(e.key==='Enter')post($('gbi').value)};
  v.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>post(b.dataset.q));
@@ -2143,7 +2143,7 @@ function mpJoin(m){if(m.rid===MP.rid)return;if(MP.P.has(m.rid))mpLeave(m.rid);co
  const p=mk(c,SCN[m.sc]?m.sc:'plaza',m.x,m.y);p.real=true;p.rid=m.rid;p.h=m.h||null;p.wid=m.b||'';p.eq=m.eq||{};if(p.wid&&CH.some(x=>x.id===p.wid))loadWear(p.wid);p.dir=m.dir||1;p.rx=m.x;p.ry=m.y;p.rseat=m.seat;
  if(m.st)mpSt(p,m.st);if(MLZ&&MLZ.rf&&MLZ.rf[id])FR.add(id);PPL.push(p);MP.P.set(m.rid,p);if(p.sc===ME.sc)updTop()}
 function mpLeave(rid){const p=MP.P.get(rid);if(!p)return;MP.P.delete(rid);standUp(p);const i=PPL.indexOf(p);if(i>=0)PPL.splice(i,1);updTop()}
-function mpOn(m){if(m.t==='hello'){MP.rid=m.rid;MP.pid=m.pid;return}
+function mpOn(m){if(m.t==='hello'){MP.rid=m.rid;MP.pid=m.pid;return}if(m.t==='gbl'||m.t==='gbn'){gbSrv(m);return}
  if(m.t==='join')return mpJoin(m);if(m.t==='leave')return mpLeave(m.rid);
  if(m.t==='n'){MLS.pop=Math.max(1,+m.n||1);MP.n=MLS.pop;const l=document.getElementById('livn');if(l)l.textContent=MLS.pop.toLocaleString();return}
  const p=MP.P.get(m.rid||m.from);if(!p||p.blocked)return;
@@ -2161,6 +2161,15 @@ function mpOn(m){if(m.t==='hello'){MP.rid=m.rid;MP.pid=m.pid;return}
  if(m.t==='fres'){REQ.delete(p.c.id);if(m.yes){mpFriend(p);toast(`🤝 ${p.c.f} ${p.c.n} 님이 친구 신청을 수락했어요!`);sayR(p,'💗 잘 부탁해요!',3)}else{DECL[p.c.id]=(DECL[p.c.id]||0)+1;const left=3-DECL[p.c.id];toast(left>0?`🙅 ${p.c.n} 님이 이번엔 거절했어요 · 남은 기회 ${left}번`:`🙅 ${p.c.n} 님이 3번 거절했어요`)}
   if($('sheet').classList.contains('on')&&$('cReq'))openCard(p)}}
 const GBQ=['방 너무 예뻐요! 😍','놀러 왔다 가요 👋','또 만나요! 💗','새해 복 많이 받아요 🎉'];
+let VDRAW=null;const GBIMG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#efe6d8"/><circle cx="20" cy="15" r="7" fill="#c9b89c"/><path d="M7 35c2-8 8-11 13-11s11 3 13 11" fill="#c9b89c"/></svg>');
+function gbWho(e){const id='u_'+e.f;if(e.f===MP.pid)return{...ME.c,fr:meImg()};const q=[...MP.P.values()].find(p=>p.c.id===id);const rf=MLZ&&MLZ.rf&&MLZ.rf[id];return{id,n:(q&&q.c.n)||e.n||(rf&&rf.n)||'친구',f:(q&&q.c.f)||e.fl||(rf&&rf.f)||'',fr:(q&&q.c.fr)||GBIMG}}
+function gbEnt(e){return{who:gbWho(e),txt:GBQ[e.q]||GBQ[0],t:+e.t||Date.now(),id:'s'+e.t+e.f,srv:1}}
+function gbSeen(){try{return +localStorage.getItem('plz_gbseen')||0}catch(x){return 0}}
+function gbSrv(m){const L=(m.t==='gbn'?[m.e]:(Array.isArray(m.list)?m.list:[])).filter(e=>e&&e.f);
+ if(m.of===MP.pid){if(m.t==='gbl'){for(let i=MYGB.length-1;i>=0;i--)if(MYGB[i].srv)MYGB.splice(i,1)}const have=new Set(MYGB.map(x=>x.id));const add=L.filter(e=>!have.has('s'+e.t+e.f)).map(gbEnt);MYGB.unshift(...add);MYGB.sort((a,b)=>b.t-a.t);
+  const s=gbSeen();unread=MYGB.filter(x=>x.srv&&x.t>s).length;updGn();
+  if(m.t==='gbn'&&add[0])toast(`📒 ${add[0].who.n} 님이 내 방명록에 남겼어요: ${add[0].txt}`);else if(m.t==='gbl'&&unread)setTimeout(()=>toast(`📒 새 방명록 ${unread}개 · 아래 「나」에서 볼 수 있어요`),2500);return}
+ const id='u_'+m.of,list=GB[id]||(GB[id]=[]);const mine=list.filter(x=>!x.srv&&Date.now()-x.t<15000);list.length=0;list.push(...L.map(gbEnt));mine.forEach(x=>{if(!list.some(y=>y.who.id===ME.c.id&&Math.abs(y.t-x.t)<15000))list.unshift(x)});if(VDRAW&&VDRAW.id===id&&$('visit').classList.contains('on'))try{VDRAW.f()}catch(x){}}
 function mpCall(p){mpSend({t:'call',to:p.rid});toast(`📣 ${p.c.n} 님을 불렀어요`)}
 function mpSt(p,m){p.food=m.food||null;p.tray=!!m.tray;p.eaten=!!m.eaten;p.foodT=null;if(m.sip)p.sipT=1.4;p.hold=m.hold||null;p.bags=Array.isArray(m.bags)?m.bags.slice(0,3):[]}
 function mpFriend(p){FR.add(p.c.id);if(MLZ){MLZ.rf=MLZ.rf||{};MLZ.rf[p.c.id]={n:p.c.n,f:p.c.f}}updFr()}
