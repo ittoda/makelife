@@ -1096,3 +1096,6 @@ AURA · 향수|AURA · Perfume
 구질구질 모노그램 백|Monogram Tote
 비싸라치 금장 클러치|Gold Clutch
 저는 {}에서 왔어요!|I'm from {}!
+{} 님에게 인사했어요 · 받아주면 친구 신청할 수 있어요|You said hi to {} · If they greet you back, you can send a friend request
+{} 님에게 인사했어요|You said hi to {}
+{} 결제|{} paid
