@@ -127,6 +127,8 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 #intro .k{font-size:12.5px;font-weight:800;color:var(--lav);letter-spacing:.5px}
 #intro h1{font-size:25px;font-weight:900;letter-spacing:-.6px;margin:4px 0 6px}
 #intro p{color:var(--soft);font-size:14px;line-height:1.55;margin-bottom:14px}
+#mlBar{position:fixed;right:12px;top:calc(70px + env(safe-area-inset-top));display:flex;gap:6px;z-index:4}#mlBar button{background:#fffffff2;border-radius:99px;padding:7px 11px;font-size:12.5px;font-weight:800;color:var(--ink);box-shadow:0 4px 14px #2b234026}
+.gd{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}.gs{display:flex;gap:10px;align-items:flex-start;background:#fffffff0;border-radius:16px;padding:11px 12px;box-shadow:0 3px 12px #2b234014}.gs i{font-style:normal;font-size:22px;line-height:1.1;flex:none;width:30px;text-align:center}.gs b{display:block;font-size:14.5px;font-weight:900;margin-bottom:2px}.gs small{display:block;font-size:12.5px;color:var(--soft);line-height:1.5}.gs small b{display:inline;font-size:inherit;color:var(--ink)}
 #intro .btn{width:100%;margin-top:14px;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 8px 22px #7b5cff55}
 </style>
 </head>
@@ -947,7 +949,7 @@ function playTowerCv(){return cache(230,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.
  prop(S,RCHAIR,720,722,54,60,780);seat(S,747,764,-14);prop(S,RCHAIR,980,722,54,60,780);seat(S,1007,764,-14);
  // 입구
  prop(S,SHOELOCK,370,790,130,74,862);solid(S,372,840,126,20);prop(S,counterCv(130,'#ffa8a8','#fff'),620,800,130,70,868);solid(S,620,812,130,52);prop(S,cache(110,26,g=>{g.fillStyle='#fff';rr(g,2,2,106,20,8);g.fill();txt(g,'🎟️ 입장 접수',55,16,10,'#e64980')}),630,780,110,26,869);
- act(S,{x:685,y:860,r:36,label:'🎟️ 입장 안내 듣기',fn:()=>toast('🎟️ 아이 1명 · 2시간 자유 이용 · 보호자 라운지 음료 할인 (시제품)')});
+ act(S,{x:685,y:860,r:36,label:'🎟️ 입장 안내 듣기',fn:()=>toast('🎟️ 아이 1명 · 2시간 자유 이용 · 보호자 라운지 음료 할인')});
  // 로봇 · 아이들
  addBot(S,'dance',()=>[470,320,1]);solid(S,460,312,20,12);act(S,{x:470,y:350,r:40,label:'🤖 댄스 로봇이랑 춤추기',fn:()=>{say(ME,'🕺 같이 춰요!',2.6);toast('🤖 로봇: 신나는 음악 시작! 🎵')}});
  const K=CH.map(c=>c.id);
@@ -1690,13 +1692,13 @@ function openMe(){unread=0;updGn();const room=roomOf(ME.c);loadWear(ME.c.id);con
  sheet(`<h2>🙂 나<button class="x" data-close>✕</button></h2><div class="pc"><div class="av"><img src="${meImg()}" alt=""></div><div><div class="nm">${ME.c.f} ${esc(ME.c.n)}</div><div class="tg"><span>💎 ${W8.tok.toLocaleString()}</span><span>🏠 ${esc(room.n)}</span><span>🤝 친구 ${FR.size}명</span>${lp?`<span>${LOVE.st===3?'💍 ':'💞 '}${esc(lp.c.n)}</span>`:''}</div></div></div>
  <h3 style="font-size:15px;font-weight:800">👗 내 옷장 ${owned.length?owned.length+'개':''}</h3>
  ${owned.length?`<div class="wg" style="margin:8px 0">${owned.map(s=>`<button data-w="${s[0]}" class="${W8.eq[s[1]]===s[0]?'on':''}"><b>${s[2]} ${s[3]}</b>${W8.eq[s[1]]===s[0]?'✅ 입는 중 · 눌러서 벗기':'눌러서 입기'}</button>`).join('')}</div>`:'<div class="sub">아직 산 옷이 없어요. 백화점 2층 LUMI 부티크·스텝 슈즈, 1층 시계·주얼리·가방에서 입어 보고 살 수 있어요.</div>'}
- <div class="tgl"><span>🔞 성인 인증 <small style="color:var(--soft);font-weight:600">(시제품: 켜면 인증했다고 가정)</small></span><button id="adT" class="${W8.adult?'on':''}">${W8.adult?'켜짐':'꺼짐'}</button></div>
+ <div class="tgl"><span>🔞 성인 인증 <small style="color:var(--soft);font-weight:600">${ML?'(게임 나이 19세 이상이면 켜져요)':'(시제품: 켜면 인증했다고 가정)'}</small></span><button id="adT" class="${W8.adult?'on':''}">${W8.adult?'켜짐':'꺼짐'}</button></div>
  <div class="sub" style="font-size:12.5px;line-height:1.6;margin-top:0">🎁 보상: 친구 3·5·10명 달성 💎10·20·50 / 내 방명록에 친구 3·10명 방문 💎10·30 (한 번씩)</div>
  <h3 style="font-size:15px;font-weight:800">📒 내 집 방명록 ${MYGB.length?MYGB.length+'개':''}</h3>
  <div class="gbl">${MYGB.length?MYGB.map(e=>gbItem(e)+(e.reply?gbItem({who:{...ME.c,fr:meImg()},txt:e.reply,t:e.rt,re:1}):`<div class="gbw" style="margin-left:26px"><input data-r="${e.id}" maxlength="60" placeholder="답글 쓰기"><button data-rb="${e.id}">답글</button></div>`)).join(''):'<div class="empty" style="padding:12px">아직 남긴 글이 없어요.<br>친구가 생기면 가끔 글을 남겨 줘요.</div>'}</div>
  <button class="btn gh" style="width:100%;margin-top:6px" id="chg">다른 캐릭터로 바꾸기</button>`);
  const P=$('panel');P.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.w);if(W8.eq[s[1]]===s[0])delete W8.eq[s[1]];else W8.eq[s[1]]=s[0];openMe()});
- $('adT').onclick=()=>{W8.adult=!W8.adult;if(!W8.adult&&LOVE.id)breakUp(loveP());openMe()};
+ $('adT').onclick=()=>{if(ML){toast(W8.adult?'🔞 게임 나이로 성인 인증됐어요':'게임 나이 19세부터 데이트할 수 있어요');return}W8.adult=!W8.adult;if(!W8.adult&&LOVE.id)breakUp(loveP());openMe()};
  P.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{const id=+b.dataset.rb;const inp=P.querySelector(`[data-r="${id}"]`);const v=inp.value.trim();if(!v){inp.focus();return}const e=MYGB.find(x=>x.id===id);e.reply=v;e.rt=Date.now();openMe();toast('답글을 남겼어요')});
  $('chg').onclick=()=>{closeSheet();$('intro').style.display='flex'}}
 
@@ -1736,7 +1738,7 @@ function visit(p){if(!p)return;const c=p.c,hi=hashN(c.id)%ROOMS.length,room=ROOM
  setTimeout(()=>bub('vbFr','💗 '+hello(c)+' 어서 와요!',2800),900);
  setTimeout(()=>bub('vbMe','👋 놀러 왔어요!'),2600);
  $('vHi').onclick=()=>{bub('vbMe','👋 안녕하세요!');setTimeout(()=>bub('vbFr',hello(c)),700)};
- $('vGift').onclick=()=>toast('🎁 선물하기는 다음 단계에서 붙여요 (시제품)');
+ $('vGift').onclick=()=>toast('🎁 선물하기는 곧 열려요');
  const back=()=>{v.classList.remove('on');v.innerHTML=''};$('vBack').onclick=back;$('vx').onclick=back}
 
 /* ───────── 지갑 · 옷장 · 보상 · 연애 (시제품: 가짜 토큰) ───────── */
@@ -1760,15 +1762,15 @@ const MEIMG={};
 function meImg(){const e=eqNow(ME);if(!e||!WEAR[ME.c.id])return ME.c.fr;const key=ME.c.id+JSON.stringify(e);if(MEIMG[key])return MEIMG[key];
  const c=document.createElement('canvas');c.width=180;c.height=202;const x=c.getContext('2d');const w=wearLayers(ME,false);try{x.drawImage(w.base||IMG[ME.c.id].fr,0,0,180,202);w.L.forEach(im=>x.drawImage(im,0,0,180,202));MEIMG[key]=c.toDataURL('image/png')}catch(err){return ME.c.fr}return MEIMG[key]}
 const TPACK=[['💎 토큰 한 줌',100,'₩1,100',''],['💎 토큰 주머니',550,'₩5,500','+10% 보너스'],['💎 토큰 상자',3300,'₩29,000','+25% 보너스'],['💎 토큰 금고',6600,'₩55,000','+30% 보너스 · 최고 가치']];
-function tokShop(need){sheet(`<h2>💎 토큰 상점<button class="x" data-close>✕</button></h2><div class="sub">${need?`💎 ${need.toLocaleString()}개가 더 필요해요. `:''}지금 💎 <b>${W8.tok.toLocaleString()}</b>개 · 옷·신발·액세서리·한복 사기에 써요.</div>
+function tokShop(need){if(ML){sheet(`<h2>💎 토큰 충전<button class="x" data-close>✕</button></h2><div class="sub">${need?`💎 <b>${need.toLocaleString()}개</b>가 더 필요해요. `:''}지금 내 토큰 💎 <b>${W8.tok.toLocaleString()}</b>개</div><div class="sub" style="font-size:12.5px;line-height:1.6">충전은 MAKE LIFE <b>토큰 상점</b>에서 평소처럼 해요. 충전이 끝나면 광장으로 그대로 돌아와요.</div><div class="btns"><button class="btn" id="mlTok">💎 토큰 상점 열기</button><button class="btn gh" data-close>나중에</button></div>`);$('panel').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet);$('mlTok').onclick=()=>{closeSheet();ML.plzBridge.tokShop()};return}sheet(`<h2>💎 토큰 상점<button class="x" data-close>✕</button></h2><div class="sub">${need?`💎 ${need.toLocaleString()}개가 더 필요해요. `:''}지금 💎 <b>${W8.tok.toLocaleString()}</b>개 · 옷·신발·액세서리·한복 사기에 써요.</div>
  <div class="menu">${TPACK.map((p,i)=>`<button data-tp="${i}" style="${i===3?'border-color:#d4a04a;box-shadow:0 0 0 2px #f4d58a':''}"><i>${['💎','👛','🎁','🏦'][i]}</i><span style="flex:1"><b>${p[0]} · ${p[1].toLocaleString()}개</b><small>${p[3]||'가볍게 시작하기'}</small></span><b style="background:var(--pink);color:#fff;border-radius:12px;padding:8px 11px;font-size:13.5px">${p[2]}</b></button>`).join('')}</div>
  <div class="sub" style="margin-top:10px;font-size:12px;line-height:1.6">실제 버전에선 MAKE LIFE와 똑같이 앱스토어·구글플레이 결제로 바로 충전되고, 광장과 게임에서 같은 토큰을 써요. 시제품이라 지금은 가짜로 충전돼요.</div>`);
  $('panel').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const p=TPACK[+b.dataset.tp];$('fadeT').textContent='💳 결제하는 중…';$('fade').classList.add('on');setTimeout(()=>{$('fade').classList.remove('on');W8.tok+=p[1];updTok();closeSheet();toast(`💎 ${p[1].toLocaleString()}개 충전 완료! (시제품)`);say(ME,'💎✨',2)},800)})}
-function moneyInfo(){sheet(`<h2>💰 내 돈<button class="x" data-close>✕</button></h2><div class="sub">MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한복을 빌리고, 꽃을 살 때 써요. <b>지금 ${won(W8.money)}</b></div><div class="sub" style="font-size:12.5px">실제 버전에선 게임 통장과 같은 돈이고, 내 나라 통화로 보여요. 돈이 모자라면 게임에서 더 벌어 오면 돼요.</div><button class="btn" style="width:100%" id="goTok">💎 토큰 상점 가기</button>`);$('goTok').onclick=()=>tokShop()}
+function moneyInfo(){if(ML){sheet(`<h2>💰 내 통장<button class="x" data-close>✕</button></h2><div class="sub">MAKE LIFE 게임 통장과 같은 돈이에요. 음식·한복 대여·꽃다발에 써요.<br><b>지금 ${won(W8.money)}</b></div><button class="btn" style="width:100%" id="goTok">💎 토큰 충전</button>`);$('goTok').onclick=()=>tokShop();return}sheet(`<h2>💰 내 돈<button class="x" data-close>✕</button></h2><div class="sub">MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한복을 빌리고, 꽃을 살 때 써요. <b>지금 ${won(W8.money)}</b></div><div class="sub" style="font-size:12.5px">실제 버전에선 게임 통장과 같은 돈이고, 내 나라 통화로 보여요. 돈이 모자라면 게임에서 더 벌어 오면 돼요.</div><button class="btn" style="width:100%" id="goTok">💎 토큰 상점 가기</button>`);$('goTok').onclick=()=>tokShop()}
 function updTok(){$('tk').textContent='💎 '+W8.tok.toLocaleString();updMoney()}
 /* 돈: 시제품은 원화. 실제 버전은 MAKE LIFE moneyFmt로 내 나라 통화(언어·지역 기준)로 보여요 */
-function won(n){n=Math.round(n);if(n<10000)return n.toLocaleString()+'원';const m=Math.floor(n/10000),r=n%10000;return m.toLocaleString()+'만'+(r?' '+r.toLocaleString()+'원':' 원')}
-function wonS(n){return n<10000?n.toLocaleString()+'원':(+(n/10000).toFixed(n<100000?1:0)).toLocaleString()+'만 원'}
+function won(n){if(window.__MLB)return window.__MLB.won(n);n=Math.round(n);if(n<10000)return n.toLocaleString()+'원';const m=Math.floor(n/10000),r=n%10000;return m.toLocaleString()+'만'+(r?' '+r.toLocaleString()+'원':' 원')}
+function wonS(n){if(window.__MLB)return window.__MLB.won(n);return n<10000?n.toLocaleString()+'원':(+(n/10000).toFixed(n<100000?1:0)).toLocaleString()+'만 원'}
 function updMoney(){const e=$('mn');if(e)e.textContent='💰 '+wonS(W8.money)}
 function pay(n){if(W8.money<n){toast('💰 돈이 부족해요 · 남은 돈 '+won(W8.money));return false}W8.money-=n;updMoney();return true}
 function gain(n,why){W8.tok+=n;updTok();setTimeout(()=>toast(`🎁 ${why} · 💎 +${n}`),400)}
@@ -1777,7 +1779,7 @@ const SHOPNAME0={fit:'👗 옷',feet:'👟 신발',head:'🎩 모자',eyes:'🕶
 const SHOPNAME=SHOPNAME0;
 function shop(slots,title){loadWear(ME.c.id);const fem=!!(DATA.gender||{})[ME.c.id];const list=SHOP.filter(s=>(slots.includes(s[1])||slots.includes(s[0]))&&(!s[5]||(s[5]==='F'?fem:!fem)));
  const row=s=>{const own=W8.own[s[0]],on=W8.eq[s[1]]===s[0],tr=TRY&&TRY.id===s[0];return `<div class="row"><div class="ic">${s[2]}</div><div class="t"><b>${s[3]}</b><small>${SHOPNAME[s[1]]} · ${own?(on?'✅ 입는 중':'옷장에 있어요'):'💎 '+s[4]}</small></div>${own?`<button class="go l" data-on="${s[0]}">${on?'벗기':'입기'}</button>`:`<button class="go l" data-try="${s[0]}">${tr?'입는 중':'입어보기'}</button><button class="go" data-buy="${s[0]}">💎${s[4]}</button>`}</div>`};
- sheet(`<h2>${title}<button class="x" data-close>✕</button></h2><div class="sub">입어 보고 마음에 들면 토큰으로 사요. 산 것은 옷장에 들어가고, 실제 버전에선 MAKE LIFE 캐릭터 옷장과 같아요. <b>지금 💎 ${W8.tok.toLocaleString()}</b> (시제품용 가짜 토큰)</div>${list.map(row).join('')}`);
+ sheet(`<h2>${title}<button class="x" data-close>✕</button></h2><div class="sub">입어 보고 마음에 들면 토큰으로 사요. 산 것은 옷장에 들어가고, 실제 버전에선 MAKE LIFE 캐릭터 옷장과 같아요. <b>지금 💎 ${W8.tok.toLocaleString()}</b> ${ML?'(게임 토큰 · 산 옷은 MAKE LIFE 옷장으로)':'(시제품용 가짜 토큰)'}</div>${list.map(row).join('')}`);
  const P=$('panel');
  P.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.try);TRY={id:s[0],slot:s[1]};closeSheet();showTry();reactWear(s)});
  P.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy,()=>shop(slots,title)));
@@ -1905,8 +1907,35 @@ $('enter').onclick=()=>{
  if(ME){ME.follow=false}
  loadWear(pickId);updTok();loadAnim(pickId);CH.forEach((c,i)=>setTimeout(()=>loadAnim(c.id),200+i*60));const nm=PPL.find(p=>p.c.id===pickId);if(nm.follow){nm.follow=false}standUp(nm);ME=nm;ME.meet=null;ME.tx=null;ME.bub=null;FR.delete(pickId);updFr();updFol();
  moveTo(ME,'plaza',500,600);cam.x=500;cam.y=600;camTo(P,500,600,1);$('on').textContent=CH.length;updTop();
- setTimeout(()=>{$('proto').style.opacity='0'},6000);
+ setTimeout(()=>{$('proto').style.opacity='0'},6000);if(ML){try{(ML.plzBridge.S.plz.fr||[]).forEach(id=>{if(id!==ME.c.id&&CH.some(c=>c.id===id))FR.add(id)});updFr()}catch(e){}}
  toast('화면을 끌면 걸어요 · 가게에 들어가면 친구를 사귈 수 있어요')};
+/* ───────── MAKE LIFE 게임 안에서 열렸을 때: 내 캐릭터 · 실제 돈·토큰 · 게임 옷장 ───────── */
+const ML=(()=>{try{return window.parent!==window&&window.parent.plzBridge?window.parent:null}catch(e){return null}})();
+const GUIDE=`<div class="gd">
+ <div class="gs"><i>🏛️</i><div><b>광장 둘러보기</b><small>화면을 끌면 걸어요. 광화문·경복궁·종로 거리·백화점·지하상가·카페·책방·노래방·꽃집까지 들어갈 수 있어요. 📍 「장소」로 바로 이동도 돼요.</small></div></div>
+ <div class="gs"><i>🤝</i><div><b>친구 사귀기</b><small>광장에선 인사만, <b>가게 안</b>에서 만난 사람에게 친구 신청을 해요. 의자에 나란히 앉아 「말 걸기」도 돼요. 같은 사람에게 3번 거절당하면 더 신청할 수 없어요.</small></div></div>
+ <div class="gs"><i>🎁</i><div><b>친구 혜택</b><small>친구 3명 💎10 · 5명 💎20 · 10명 💎50 (한 번씩). 친구와 「같이 다니기」, 친구 집 구경·방명록, 같이 사진 찍기. 내 방명록에 친구 3명 💎10 · 10명 💎30.</small></div></div>
+ <div class="gs"><i>🛍️</i><div><b>쇼핑</b><small>루미나 백화점 B1 푸드코트 · 1F 화장품·향수·시계·가방 · 2F 패션·신발·포토 스튜디오 · 3F 키즈카페 · B2·B3 주차장. 지하상가·안경점도 있어요. 입어 보고 마음에 들면 사요.</small></div></div>
+ <div class="gs"><i>💎</i><div><b>토큰 · 결제</b><small>옷·액세서리·소품은 <b>내 게임 토큰</b>으로 사요. 산 옷은 <b>MAKE LIFE 옷장</b>에 바로 들어가요. 백화점에선 LUMINA 카드로 결제하고 L.POINT 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤 <b>게임 토큰 상점</b>에서 평소처럼 충전해요.</small></div></div>
+ <div class="gs"><i>💰</i><div><b>돈</b><small>카페·식당·노점 음식, 한복 대여, 꽃다발은 게임 통장의 돈으로 내요.</small></div></div>
+ <div class="gs"><i>🧺</i><div><b>보관함 · 수집 마일리지</b><small>산 물건은 손에 들고 다니다 「보관함에 넣기」. 입지 않아도 모은 종류 수로 5·10·20·30·50종마다 💎 선물.</small></div></div>
+ <div class="gs"><i>💞</i><div><b>데이트 (성인만)</b><small>게임 나이 19세 이상이면 친구와 데이트·프러포즈·결혼까지. 언제든 헤어지기·신고·차단할 수 있어요.</small></div></div>
+ <div class="gs"><i>🤖</i><div><b>지금은 베타</b><small>지금 보이는 사람들은 AI 주민이에요. 진짜 플레이어끼리 만나는 기능은 곧 열려요.</small></div></div></div>`;
+function guideSheet(){sheet(`<h2>📖 광장 안내<button class="x" data-close>✕</button></h2>${GUIDE}`)}
+if(ML){const B=ML.plzBridge,Sx=()=>B.S;const S0=Sx();S0.plz=S0.plz||{};const Z=S0.plz;['goods','got'].forEach(k=>{Z[k]=Z[k]||{}});Z.lp=Z.lp||0;Z.bags=Z.bags||[];Z.fr=Z.fr||[];
+ Object.defineProperty(W8,'money',{get:()=>Sx().money,set:v=>{Sx().money=v;B.changed()}});
+ Object.defineProperty(W8,'tok',{get:()=>Sx().tok||0,set:v=>{Sx().tok=v;B.changed()}});
+ ['goods','lp','bags','hold','got'].forEach(k=>Object.defineProperty(W8,k,{get:()=>Z[k],set:v=>{Z[k]=v;B.changed()}}));
+ const bt=B.btq();bt.own=bt.own||{};bt.eq=bt.eq||{};W8.own=bt.own;W8.eq=bt.eq;W8.adult=B.age()>=19;
+ window.__MLB=B;
+ const me=B.me,c=CH.find(x=>x.id===(me&&me.id));if(me&&c){c.n=me.n;c.fr=me.fr;c.sd=me.sd;const a=new Image();a.src=me.fr;const b=new Image();b.src=me.sd;IMG[c.id]={fr:a,sd:b};ANIM[c.id]={};for(const k in me.anim){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=me.anim[k];ANIM[c.id][k]=im}pickId=c.id}
+ document.title='MAKE LIFE · 만남의 광장';$('proto').textContent='🏛️ 광장 베타 · 지금은 AI 주민들과 함께해요';$('proto').style.top='calc(108px + env(safe-area-inset-top))';
+ const bar=document.createElement('div');bar.id='mlBar';bar.innerHTML='<button id="mlHome">🏠 집으로</button><button id="mlGuide">📖 안내</button>';document.body.appendChild(bar);$('mlHome').onclick=()=>{try{Z.fr=[...FR]}catch(e){}B.changed();B.close()};$('mlGuide').onclick=guideSheet;
+ // 첫 화면: 캐릭터 고르기 대신 광장 안내
+ const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.';$('pickg').outerHTML=GUIDE;
+ window.plzBack=()=>{updTok();toast(`💎 지금 토큰 ${W8.tok.toLocaleString()}개`)};
+ setInterval(()=>{try{const a=[...FR];if(a.join()!==Z.fr.join()){Z.fr=a;B.changed()}}catch(e){}},5000)}
+
 function tick(){const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 tick();setInterval(tick,20000);
 window.__plaza={stowHeld,holdGood,giveMenu,bouquet,returnTray,cardPay,tokShop,photoStudio,goodsShop,clawPlay,blocked,PHOTO:()=>PHOTO,openBag,rentHanbok,W8,cart,LOVE,shop,buy,askDate,propose,wedding,block,loveUp,meImg,w2s:(x,y)=>w2s(x,y),tap:(x,y)=>tap(x,y),incoming,chat,canReq,DECL,PPL,FR,SCN,get ME(){return ME},get fps(){return fps},openCard,visit,goScene,toggleFollow,callFriend,friendGuest,openMe,photo,order,updActs};
