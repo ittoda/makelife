@@ -419,7 +419,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 <div id="pick"></div>
 <div id="shop" style="position:fixed;inset:0;background:rgba(10,14,24,.6);z-index:27;display:none;align-items:flex-end;justify-content:center"><div style="background:var(--bg);width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(84px + env(safe-area-inset-bottom))" id="shopIn"></div></div><div id="toast"></div><div id="cine"></div><div id="coach"><div id="ctext"></div><div style="display:flex;gap:6px;justify-content:flex-end;margin-top:8px"><button id="cskip">건너뛰기</button><button id="cnext">다음 ▶</button></div></div>
 <script>
-const GAME_VER='0.31.5';
+const GAME_VER='0.31.6';
 const LANGS=[['ko','🇰🇷','한국어'],['en','🇺🇸','English'],['ja','🇯🇵','日本語'],['zh','🇨🇳','简体中文'],['tw','🇹🇼','繁體中文'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['ar','🇦🇪','العربية'],['es','🇪🇸','Español'],['pt','🇧🇷','Português'],['id','🇮🇩','Bahasa Indonesia'],['vi','🇻🇳','Tiếng Việt'],['th','🇹🇭','ไทย'],['tr','🇹🇷','Türkçe'],['hi','🇮🇳','हिन्दी'],['pl','🇵🇱','Polski'],['ms','🇲🇾','Bahasa Melayu'],['nl','🇳🇱','Nederlands'],['el','🇬🇷','Ελληνικά']];
 const LANG=(()=>{let l=null;try{l=localStorage.getItem('ml_lang')}catch(e){}if(l&&LANGS.some(x=>x[0]===l))return l;const nl=(navigator.language||'ko').toLowerCase();if(/^zh[-_](tw|hk|mo|hant)/.test(nl))return 'tw';const n=nl.slice(0,2);return LANGS.some(x=>x[0]===n)?n:'en'})();
 const LI=['en','ja','zh','ru','fr','de','it','ar'].indexOf(LANG==='tw'?'zh':(LANG==='tr'||['hi','pl','ms','nl','el'].includes(LANG))?'en':LANG);
@@ -2890,7 +2890,7 @@ const PETG={
   +`<ellipse cx="175.6" cy="142.9" rx="1.15" ry="1.3" fill="#1d1410"/><circle cx="175.2" cy="142.4" r=".42" fill="#fff"/><ellipse cx="175.9" cy="140.9" rx=".95" ry=".5" fill="#F1DDBF" opacity=".85"/>`
   +`<path d="M179.2 139.2 Q182.8 138.6 182.9 143.6 Q182.5 146.4 180.8 146.8 Q178.6 143.4 179.2 139.2Z" fill="#9A6431"/>`
   +(acc||'')+`<g${c('wag')}><path d="M201 149 q6 -6 4 -12" stroke="#C68642" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M204.8 139.6 q.5 -1.5 .2 -2.5" stroke="#F1DDBF" stroke-width="2.1" fill="none" stroke-linecap="round"/></g>`},
- cat:(a,acc)=>{const c=(k)=>a?` class="${k}"`:'';const L=(x,k,col)=>`<rect${c(k)} x="${x}" y="154" width="3" height="9" rx="1.5" fill="${col}"/><ellipse cx="${x+1.5}" cy="163.1" rx="1.9" ry=".95" fill="#FBEBD8"/>`;
+ cat:(a,acc)=>{const c=(k)=>a?` class="${k}"`:'';const L=(x,k,col)=>`<g${c(k)}><rect x="${x}" y="154" width="3" height="9" rx="1.5" fill="${col}"/><ellipse cx="${x+1.5}" cy="163.1" rx="1.9" ry=".95" fill="#FBEBD8"/></g>`;
   return L(101,'clg0','#C9782F')+L(113,'clg0','#C9782F')+L(106,'clg1','#E0913F')+L(118,'clg1','#E0913F')
   +`<path d="M99.5 150 q-7 -6 -3.5 -12.5" stroke="#E89A4C" stroke-width="2.7" fill="none" stroke-linecap="round"/><path d="M97.5 146.7 l1.9 -.7 M96.2 143.1 l2 -.1 M96.6 139.8 l1.7 .7" stroke="#C86E28" stroke-width=".9" stroke-linecap="round"/>`
   +`<ellipse cx="110" cy="152" rx="11" ry="6.3" fill="#E89A4C"/><ellipse cx="111" cy="156.1" rx="7.6" ry="2.1" fill="#F6D2A8"/>`
