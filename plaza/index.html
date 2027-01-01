@@ -134,7 +134,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 </head>
 <body>
 <canvas id="cv" aria-label="만남의 광장. 화면을 끌면 걷고, 사람을 누르면 친구 신청을 할 수 있어요."></canvas>
-<div id="top"><div class="pl"><h1 id="ttl">🇰🇷 서울 · 광화문광장</h1><div class="s"><span>🟢 여기 <b id="here">0</b>명</span><span>전체 <span id="on">0</span>명 접속</span><span id="clk"></span></div></div><div class="chip" id="fc" style="display:none">🤝 0</div><div class="chip" id="mn" style="pointer-events:auto;cursor:pointer">💰 30만 원</div><div class="chip" id="tk" style="pointer-events:auto;cursor:pointer">💎 1,000</div></div>
+<div id="top"><div class="pl"><h1 id="ttl">🇰🇷 서울 · 광화문광장</h1><div class="s"><span>🟢 여기 <b id="here">0</b>명</span><span id="onw">전체 <span id="on">0</span>명 접속</span><span id="clk"></span></div></div><div class="chip" id="fc" style="display:none">🤝 0</div><div class="chip" id="mn" style="pointer-events:auto;cursor:pointer">💰 30만 원</div><div class="chip" id="tk" style="pointer-events:auto;cursor:pointer">💎 1,000</div></div>
 <div id="proto">시제품 · 지금 보이는 사람들은 연습용 가상 접속자예요</div>
 <div id="fol"></div>
 <div id="acts"></div><div id="tryBar"></div>
@@ -147,7 +147,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="intro"><div class="in">
  <div class="k">MAKE LIFE · 만남의 광장 시제품</div>
  <h1>누구로 광장에 나갈까요?</h1>
- <p>광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 같은 곳에 들어온 사람끼리 친구 신청을 하고(수락·거절), 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 백화점에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.</p>
+ <p>광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 사람을 만나면 먼저 인사하고, 인사를 받아주면 친구 신청을 해요(수락·거절), 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 백화점에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.</p>
  <div class="grid" id="pickg"></div>
  <button class="btn" id="enter">🏛️ 광장 들어가기</button>
 </div></div>
@@ -1125,6 +1125,12 @@ function benchSeats(S,x,y,w,n,col,front){prop(S,front?sofaCv(w,col):benchCv(w,co
  act(S,{x:200,y:320,r:80,label:'🥐 빵 고르기',fn:()=>order(S)});act(S,{x:480,y:284,r:60,label:'🍰 케이크 고르기',fn:()=>order(S)});
  tableSet(S,140,420,'#f3ead8',true,'#a8744f');tableSet(S,320,430,'#f3ead8',true,'#a8744f');tableSet(S,490,420,'#f3ead8',true,'#a8744f');
  S.menu=[['🥐','크루아상','결결이 바삭한 버터 향',4000],['🥯','소금빵','겉은 바삭, 속은 촉촉',3500],['🍞','우유 식빵','친구랑 뜯어 먹기 좋아요',5500],['🍰','딸기 케이크','오늘 만든 생크림',6500],['☕','카페 라떼','빵이랑 찰떡',5000]];
+ prop(S,cache(96,96,g=>{g.fillStyle='rgba(0,0,0,.13)';g.fillRect(4,88,90,8);
+  g.fillStyle='#8a5a3c';g.fillRect(2,26,92,66);g.fillStyle='#6f4630';g.fillRect(2,84,92,8);g.fillStyle='#a8744f';g.fillRect(2,26,92,6);
+  g.fillStyle='#5a3826';g.fillRect(10,40,76,38);for(let i=0;i<4;i++){g.fillStyle='#c9cdd2';g.fillRect(12,43+i*9,72,4);g.fillStyle='#9aa0a6';g.fillRect(12,47+i*9,72,1)}
+  g.fillStyle='#e7dccb';rr(g,20,30,56,6,2);g.fill();g.fillStyle='#b8a78f';for(let i=0;i<3;i++){g.beginPath();g.arc(30+i*18,33,1.2,0,7);g.fill()}
+  g.fillStyle='#2b2b2b';rr(g,10,2,76,20,5);g.fill();txt(g,'🍞 쟁반 반납',48,16,10,'#f3e3c8',800);g.fillStyle='#fbf4ea';g.fillRect(16,80,64,10);txt(g,'쟁반·집게는 여기에',48,88,6.5,'#6f4630',700)}),16,452,96,96,548);solid(S,18,500,92,44);
+ act(S,{x:140,y:520,r:58,label:'🍞 쟁반 반납하기',fn:()=>{if(!ME.tray||!ME.food){toast('반납할 쟁반이 없어요');return}returnTray(S.staff&&S.staff[0])}});
  S.seatAct={label:'🥐 자리에서 먹기',fn:()=>order(S)};
  portal(S,{x:310,y:S.H-30,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});S.spawn=[310,S.H-60]})();
 /* 노래방 별빛 */
@@ -1544,7 +1550,7 @@ function frame(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fp
  const vis=[];
  (S.staff||[]).forEach(st=>{const [sx,sy]=w2s(st.x,st.y);if(sx<-80||sx>W+80||sy<-40||sy>H+120)return;L.push({y:st.y,f:()=>{const im=STAFFIMG[st.key];const w=64*SC,h=72*SC,bob=Math.sin(clock*1.6+st.ph)*.8*SC;if(st.free){g.fillStyle='#00000026';g.beginPath();g.ellipse(sx,sy,16*SC,5*SC,0,0,7);g.fill()}if(im&&im.complete)g.drawImage(im,sx-w/2,sy-h*.922+bob,w,h)}});if(st.bubT>0)st.bubT-=1/60;vis.push([st,sx,sy])});
  PPL.forEach(p=>{if(p.blocked||(ME&&!here(p)))return;const [sx,sy]=w2s(p.x,p.y);if(sx<-60||sx>W+60||sy<-20||sy>H+100)return;vis.push([p,sx,sy]);L.push({y:p.y,f:()=>drawPerson(p,sx,sy)});
-  if(p.food){if(p.foodT!=null){p.foodT-=(p===ME&&p.seat?3:1)/60;if(p.foodT<=0){if(p===ME&&p.tray){p.eaten=true;p.foodT=null;say(ME,'😋 다 먹었다! 식판은 퇴식구에',3)}else{p.food=null;return}}}const FD=p.eaten?'':p.food;
+  if(p.food){if(p.foodT!=null){p.foodT-=(p===ME&&p.seat?3:1)/60;if(p.foodT<=0){if(p===ME&&p.tray){p.eaten=true;p.foodT=null;say(ME,`😋 다 먹었다! ${TRW()[0]}은 ${TRW()[1]}에`,3)}else{p.food=null;return}}}const FD=p.eaten?'':p.food;
    if(p.sipT>0){if(p.tray&&p.seat&&p.seat.tbl){const tb=p.seat.tbl,fx=p.seat.x+(tb[0]-p.seat.x)*.42,fy=tb[1]-3;L.push({y:tb[1]+15,f:()=>{const [a,b]=w2s(fx,fy);foodDraw(a,b,'',1,1)}})}}else if(p.seat&&p.seat.tbl){const tb=p.seat.tbl,fx=p.seat.x+(tb[0]-p.seat.x)*.42,fy=tb[1]-3;L.push({y:tb[1]+15,f:()=>{const [a,b]=w2s(fx,fy);foodDraw(a,b,FD,1,p.tray)}})}
    else L.push({y:p.y+.01,f:()=>{const bob=Math.abs(Math.sin(p.ph))*2.4*p.walk;p.tray?foodDraw(sx,sy-26*SC-bob*SC,FD,0,1):foodDraw(sx+(p.dir<0&&p.walk>.2&&p.side?-19:19)*SC,sy-24*SC-bob*SC,FD,0)}})}});
  (S.bots||[]).forEach(bt=>{const r=bt.pos(clock);const [sx,sy]=w2s(r[0],r[1]);if(sx<-80||sx>W+80||sy<-40||sy>H+120)return;L.push({y:r[1],f:()=>bt.kind[0]==='k'?kidDraw(bt.kind.slice(2),sx,sy,clock,r[3]||0,r[2]<0):robotDraw(bt.kind,sx,sy,clock)})});
@@ -1573,7 +1579,7 @@ function updActs(){const S=CUR();const list=[];
 
 /* ───────── 장소 이동 ───────── */
 let busy=false;
-function goScene(to,x,y,ok){if(busy)return;if(ME&&ME.tray&&ME.food&&to!==ME.sc&&!ok){const S=CUR();sheet(`<h2>🍽️ 식판 반납<button class="x" data-close>✕</button></h2><div class="sub">식판을 들고 있어요. ${ME.eaten?'다 드셨으면':'남은 음식은 정리해 드릴게요.'} 퇴식구에 반납하고 나갈까요?</div><div class="btns"><button class="btn" id="trOut">🍽️ 반납하고 나가기</button><button class="btn gh" id="trStay">조금 더 있을게요</button></div>`);$('trOut').onclick=()=>{closeSheet();returnTray(S.staff&&S.staff[0]);setTimeout(()=>goScene(to,x,y,1),500)};$('trStay').onclick=closeSheet;return}busy=true;closeSheet();if(ME&&ME.sc==='d2'&&to!=='d2'&&Object.keys(PHOTO).length){PHOTO={};setTimeout(()=>toast('📸 빌린 소품을 돌려드렸어요'),700)}if(ME&&W8.rent&&to!=='palace'&&to!=='plaza'){W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;showTry();setTimeout(()=>toast('👘 빌린 한복을 돌려드렸어요'),700)}const T=SCN[to];$('fadeT').textContent=T.title||T.name;$('fade').classList.add('on');
+function goScene(to,x,y,ok){if(busy)return;if(ME&&ME.tray&&ME.food&&to!==ME.sc&&!ok){const S=CUR(),[tw,tp,ti]=TRW();sheet(`<h2>${ti} ${tw} 반납<button class="x" data-close>✕</button></h2><div class="sub">${tw}을 들고 있어요. ${ME.eaten?'다 드셨으면':'남은 음식은 정리해 드릴게요.'} ${tp}에 반납하고 나갈까요?</div><div class="btns"><button class="btn" id="trOut">${ti} 반납하고 나가기</button><button class="btn gh" id="trStay">조금 더 있을게요</button></div>`);$('trOut').onclick=()=>{closeSheet();returnTray(S.staff&&S.staff[0]);setTimeout(()=>goScene(to,x,y,1),500)};$('trStay').onclick=closeSheet;return}busy=true;closeSheet();if(ME&&ME.sc==='d2'&&to!=='d2'&&Object.keys(PHOTO).length){PHOTO={};setTimeout(()=>toast('📸 빌린 소품을 돌려드렸어요'),700)}if(ME&&W8.rent&&to!=='palace'&&to!=='plaza'){W8.rent=false;if(TRY&&TRY.id==='f_hanbok')TRY=null;showTry();setTimeout(()=>toast('👘 빌린 한복을 돌려드렸어요'),700)}const T=SCN[to];$('fadeT').textContent=T.title||T.name;$('fade').classList.add('on');
  setTimeout(()=>{if(x==null){x=T.spawn[0];y=T.spawn[1]}moveTo(ME,to,x,y);ME.wantSeat=null;
   PPL.forEach((p,i)=>{if(p.follow){moveTo(p,to,x+FOFF[i%5][0]*.6,y+14+Math.abs(FOFF[i%5][1])*.4)}});
   const S=CUR();const vw=W/SC,vh=H/SC;cam.x=ME.x;cam.y=ME.y;camTo(S,ME.x,ME.y,1);updTop();actKey='#';updActs();
@@ -1588,6 +1594,7 @@ const MENUS={cafe:[['☕','아메리카노','고소하고 깔끔하게',4500],['
  cvs:[['🍙','삼각김밥','참치마요 한 개',1500],['🍌','바나나 우유','달콤하게 한 병',1800],['🍜','컵라면','창가 자리에서 후루룩',1700],['🍫','초콜릿','친구에게 하나씩',1500]],
  flower:[['🍵','꽃차','향긋한 국화차',6000],['🌸','꽃잎 라떼','벚꽃 시럽 라떼',6500]]};
 const TRAYK=['cafe','rest','bakery','food','flower'];
+const TRW=()=>{const k=ME&&SCN[ME.sc]&&SCN[ME.sc].kind;return k==='bakery'?['쟁반','반납대','🍞']:['식판','퇴식구','🍽️']};
 function order(S,only){const m=only?[only]:(S.menu||MENUS[S.kind]);const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);let treat=false;
  const draw=()=>{sheet(`<h2>${S.ic} ${esc(only?only[1]:S.name)}<button class="x" data-close>✕</button></h2><div class="sub">${ME.seat?'자리에 앉아서 주문해요. 직원이 가져다줘요.':'주문하면 직원이 쟁반에 받쳐 줘요. 빈 자리(연보라 동그라미)에 앉아 먹어요.'} <b>남은 돈 ${won(W8.money)}</b></div>
   ${fol.length?`<div class="tgl"><span>🎁 같이 온 친구 ${fol.length}명 것도 내가 살게요</span><button id="trt" class="${treat?'on':''}">${treat?'켜짐':'꺼짐'}</button></div>`:''}
@@ -1625,21 +1632,23 @@ $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 const roomOf=c=>ROOMS[hashN(c.id)%ROOMS.length];
 const placeOf=p=>{const S=SCN[p.sc];return S.ic+' '+S.name};
 const DECL={},INDECL={};
-function canReq(p){const S=SCN[p.sc];if(p.sc!==ME.sc)return false;return !!(S.meet||(p.talked&&!S.noChat&&p.seat&&ME.seat))}
+function canReq(p){const S=SCN[p.sc];if(p.sc!==ME.sc)return false;return !!(p.greeted||S.meet||(p.talked&&!S.noChat&&p.seat&&ME.seat))}
+/* 👋 인사 받아주기: 받아주면 어디서든 친구 신청 가능 */
+function greetBack(p){if(p.greeted||FR.has(p.c.id)){say(p,hello(p.c),2.6);return true}const yes=Math.random()<.85;if(yes){p.greeted=true;say(p,'👋 '+hello(p.c),2.6)}else say(p,'🙂 …',2);return yes}
 function openCard(p){if(p===ME){openMe();return}
  const c=p.c,fr=FR.has(c.id),rq=REQ.has(c.id),room=roomOf(c),S=SCN[p.sc],dn=DECL[c.id]||0,ok=canReq(p);
  if(!p.seat&&!p.follow){p.meet=ME;p.wait=4;p.dir=ME.x>p.x?1:-1;p.side=true}
  let btn,note;
  if(fr){btn=`<button class="btn ${p.follow?'on':''}" id="cFol">${p.follow?'✅ 같이 다님':'🚶 같이 다니기'}</button><button class="btn pk" id="cVisit">🏠 놀러 가기</button>`;note=p.follow?'나를 따라다니며 가게에도 같이 들어가고, 같이 앉아 먹어요. 한 번 더 누르면 그만 따라와요.':'「같이 다니기」를 누르면 나를 따라와요. 카페·식당·백화점에 같이 갈 수 있어요.'}
  else if(dn>=3){btn='';note='🙅 친구 신청을 3번 거절당해서 이 사람에게는 더 이상 신청할 수 없어요. 인사는 할 수 있어요.'}
- else if(ok){btn=`<button class="btn" id="cReq" ${rq?'disabled':''}>${rq?'⏳ 답을 기다리는 중…':'🤝 친구 신청'}</button>`;note=(!S.meet&&p.talked?'🪑 나란히 앉아 이야기를 나눴어요.':`${S.ic} ${esc(S.name)}에서 만났어요.`)+` 상대가 수락하거나 거절할 수 있어요.`+(dn?` <b style="color:var(--pink)">남은 기회 ${3-dn}번</b>`:' 3번 거절당하면 더 이상 신청할 수 없어요.')}
- else{btn='';note=S.noChat?'🚶 광장에서는 인사만 해요. 카페·가게처럼 안에 들어간 곳에서 만나면 친구 신청을 할 수 있어요.':'🪑 여기(복도)에서는 인사만 해요. 가게 안에서 만나거나, 의자에 나란히 앉아 「말 걸기」를 하면 친구 신청을 할 수 있어요.'}
+ else if(ok){btn=`<button class="btn" id="cReq" ${rq?'disabled':''}>${rq?'⏳ 답을 기다리는 중…':'🤝 친구 신청'}</button>`;note=(p.greeted?'👋 인사를 주고받았어요.':!S.meet&&p.talked?'🪑 나란히 앉아 이야기를 나눴어요.':`${S.ic} ${esc(S.name)}에서 만났어요.`)+` 상대가 수락하거나 거절할 수 있어요.`+(dn?` <b style="color:var(--pink)">남은 기회 ${3-dn}번</b>`:' 3번 거절당하면 더 이상 신청할 수 없어요.')}
+ else{btn='';note='👋 먼저 「인사」를 해 보세요. 상대가 인사를 받아주면 바로 친구 신청을 할 수 있어요.'}
  sheet(`<h2><span>${fr?'💗 친구':'여기서 만난 사람'}</span><button class="x" data-close>✕</button></h2>
  <div class="pc"><div class="av"><img src="${c.fr}" alt=""></div><div><div class="nm">${c.f} ${esc(c.n)}</div><div class="tg"><span>📍 ${esc(c.city)}</span><span>${esc(c.life)}</span>${c.job?`<span>${esc(c.job)}</span>`:''}${fr?`<span>🏠 ${esc(room.n)}</span>`:''}</div></div></div>
  <div class="btns">${btn}<button class="btn gh" id="cHi" style="flex:${btn?'.6':'1'}">👋 인사</button></div>
  <div class="sub" style="margin:10px 2px 0">${note}</div>${loveRow(p)}<div style="text-align:center;margin-top:10px"><button id="cBlk" style="color:var(--soft);font-size:12.5px;text-decoration:underline">🚫 신고·차단</button></div>`);
  bindLove(p);$('cBlk').onclick=()=>block(p);
- $('cHi').onclick=()=>{closeSheet();say(ME,'👋 안녕하세요!',2.4);setTimeout(()=>say(p,hello(c),2.6),600)};
+ $('cHi').onclick=()=>{closeSheet();say(ME,'👋 안녕하세요!',2.4);setTimeout(()=>{const was=p.greeted,y=greetBack(p);if(y&&!was&&!fr&&dn<3){toast(`👋 ${c.n} 님이 인사를 받아줬어요! 이제 친구 신청할 수 있어요`);setTimeout(()=>{if(!$('sheet').classList.contains('on'))openCard(p)},900)}else if(!y)toast(`🙂 ${c.n} 님이 지금은 수줍어해요 · 잠시 뒤 다시 인사해 보세요`)},600)};
  const rb=$('cReq');if(rb)rb.onclick=()=>{REQ.add(c.id);rb.disabled=true;rb.textContent='⏳ 답을 기다리는 중…';say(ME,'🤝',2);
   setTimeout(()=>{REQ.delete(c.id);const yes=Math.random()<(p.talked?.8:.6);
    if(yes){FR.add(c.id);updFr();say(p,'💗 '+hello(c),3);toast(`🤝 ${c.f} ${c.n} 님이 친구 신청을 수락했어요!`);setTimeout(()=>friendGuest(p),rnd(25000,45000))}
@@ -1676,7 +1685,7 @@ const PL_LIST=[['plaza','광화문광장','🏛️'],['hall','세종문화회관
 function openPlaces(){sheet(`<h2>📍 갈 수 있는 곳<button class="x" data-close>✕</button></h2><div class="sub">누르면 바로 가요. 같이 다니는 친구도 함께 와요. 🤝 표시가 있는 곳에서 친구 신청을 할 수 있어요.</div>`+PL_LIST.map(([id,n,ic])=>`<div class="row"><div class="ic">${ic}</div><div class="t"><b>${n}${ME.sc===id?' · 지금 여기':''}</b><small>${SCN[id].meet?'🤝 친구 만들기 · ':''}${scenePop(id)}명 있어요${[...FR].some(f=>{const p=PPL.find(q=>q.c.id===f);return p&&p.sc===id})?' · 💗 친구 있음':''}</small></div><button class="go" data-g="${id}">가기</button></div>`).join(''));
  $('panel').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeSheet();if(b.dataset.g!==ME.sc)goScene(b.dataset.g)})}
 $('bF').onclick=openFriends;$('tk').onclick=()=>tokShop();$('mn').onclick=()=>moneyInfo();$('bBag').onclick=()=>openBag();$('bP').onclick=openPlaces;$('bMe').onclick=()=>openMe();
-$('bW').onclick=()=>{say(ME,'👋 안녕하세요!',2.4);let n=0;PPL.forEach(p=>{if(p!==ME&&here(p)&&Math.hypot(p.x-ME.x,p.y-ME.y)<190){n++;setTimeout(()=>{say(p,hello(p.c),2.6);if(!p.seat&&!p.follow){p.meet=ME;p.wait=2.6;p.dir=ME.x>p.x?1:-1;p.side=true}},300+Math.random()*900)}});if(!n)toast('주변에 사람이 없어요. 조금 더 걸어가 볼까요?')};
+$('bW').onclick=()=>{say(ME,'👋 안녕하세요!',2.4);let n=0;PPL.forEach(p=>{if(p!==ME&&here(p)&&Math.hypot(p.x-ME.x,p.y-ME.y)<190){n++;setTimeout(()=>{const was=p.greeted;if(greetBack(p)&&!was&&!FR.has(p.c.id))GN++;if(!p.seat&&!p.follow){p.meet=ME;p.wait=2.6;p.dir=ME.x>p.x?1:-1;p.side=true}},300+Math.random()*900)}});if(!n)toast('주변에 사람이 없어요. 조금 더 걸어가 볼까요?');else setTimeout(()=>{if(GN)toast(`👋 ${GN}명이 인사를 받아줬어요 · 사람을 누르면 친구 신청할 수 있어요`);GN=0},1400)};let GN=0;
 
 /* ───────── 방명록 ───────── */
 const GB={};      // 친구 집 방명록: id -> [{who,txt,re}]
@@ -1873,7 +1882,7 @@ function addBag(){const k=BAGC[ME.sc]||['#c8a27a',''];W8.bags=W8.bags||[];if(W8.
 function bagDraw(x,y,b,ang){const s=SC;g.save();g.translate(x,y);g.rotate(ang||0);x=0;y=0;const w=(b[2]==='paper'?11:13)*s,h=(b[2]==='paper'?12:14)*s;g.strokeStyle=b[2]==='paper'?'#8a6a4a':'#2b2340';g.lineWidth=1.3*s;g.beginPath();g.arc(x,y,3.6*s,Math.PI,0);g.stroke();
  g.fillStyle=b[0];g.fillRect(x-w/2,y,w,h);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x+w/2-2*s,y,2*s,h);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x-w/2,y,w,1.6*s);
  if(b[1]){g.font='800 '+(3.4*s)+'px '+FONT;g.fillStyle='#fff';g.textAlign='center';g.fillText(b[1],x,y+h*.62)}g.restore()}
-function returnTray(st){ME.food=null;ME.tray=false;ME.eaten=false;ME.foodT=null;say(ME,'🍽️ 잘 먹었습니다!',2.4);toast('🍽️ 식판을 반납했어요');if(st)staffSay(st,'감사합니다! 또 오세요 😊',2.4);
+function returnTray(st){ME.food=null;ME.tray=false;ME.eaten=false;ME.foodT=null;say(ME,'🍽️ 잘 먹었습니다!',2.4);toast(`${TRW()[2]} ${TRW()[0]}을 반납했어요`);if(st)staffSay(st,'감사합니다! 또 오세요 😊',2.4);
  PPL.filter(p=>p.follow&&p.sc===ME.sc&&p.tray).forEach(p=>{p.food=null;p.tray=false})}
 /* 보상 */
 function rewardFriends(){const n=FR.size;[[3,10],[5,20],[10,50]].forEach(([k,v])=>{if(n>=k&&!W8.got['f'+k]){W8.got['f'+k]=1;gain(v,`친구 ${k}명 달성!`)}})}
@@ -1912,7 +1921,7 @@ $('enter').onclick=()=>{
 /* ───────── MAKE LIFE 게임 안에서 열렸을 때: 내 캐릭터 · 실제 돈·토큰 · 게임 옷장 ───────── */
 const GUIDE=`<div class="gd">
  <div class="gs"><i>🏛️</i><div><b>광장 둘러보기</b><small>화면을 끌면 걸어요. 광화문·경복궁·종로 거리·백화점·지하상가·카페·책방·노래방·꽃집까지 들어갈 수 있어요. 📍 「장소」로 바로 이동도 돼요.</small></div></div>
- <div class="gs"><i>🤝</i><div><b>친구 사귀기</b><small>광장에선 인사만, <b>가게 안</b>에서 만난 사람에게 친구 신청을 해요. 의자에 나란히 앉아 「말 걸기」도 돼요. 같은 사람에게 3번 거절당하면 더 신청할 수 없어요.</small></div></div>
+ <div class="gs"><i>🤝</i><div><b>친구 사귀기</b><small>어디서든 먼저 <b>👋 인사</b>를 해 보세요. 상대가 인사를 받아주면 바로 <b>친구 신청</b>을 할 수 있어요(상대가 수락·거절). 같은 사람에게 3번 거절당하면 더 신청할 수 없어요.</small></div></div>
  <div class="gs"><i>🎁</i><div><b>친구 혜택</b><small>친구 3명 💎10 · 5명 💎20 · 10명 💎50 (한 번씩). 친구와 「같이 다니기」, 친구 집 구경·방명록, 같이 사진 찍기. 내 방명록에 친구 3명 💎10 · 10명 💎30.</small></div></div>
  <div class="gs"><i>🛍️</i><div><b>쇼핑</b><small>루미나 백화점 B1 푸드코트 · 1F 화장품·향수·시계·가방 · 2F 패션·신발·포토 스튜디오 · 3F 키즈카페 · B2·B3 주차장. 지하상가·안경점도 있어요. 입어 보고 마음에 들면 사요.</small></div></div>
  <div class="gs"><i>💎</i><div><b>토큰 · 결제</b><small>옷·액세서리·소품은 <b>내 게임 토큰</b>으로 사요. 산 옷은 <b>MAKE LIFE 옷장</b>에 바로 들어가요. 백화점에선 LUMINA 카드로 결제하고 L.POINT 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤 <b>게임 토큰 상점</b>에서 평소처럼 충전해요.</small></div></div>
@@ -1931,13 +1940,13 @@ function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz|
  ['goods','lp','bags','hold','got'].forEach(k=>Object.defineProperty(W8,k,{get:()=>MLZ[k],set:v=>{MLZ[k]=v}}));
  W8.own=d.own||{};W8.eq=d.eq||{};W8.adult=(d.age||0)>=19;window.__MLB={won:wonKR};
  const me=d.me,c=CH.find(x=>x.id===(me&&me.id)||x.id===d.ch);if(c){if(me){c.fr=me.fr;c.sd=me.sd;const a=new Image();a.src=me.fr;const b=new Image();b.src=me.sd;IMG[c.id]={fr:a,sd:b};ANIM[c.id]={};for(const k in me.anim){if(k==='fr'||k==='sd')continue;const im=new Image();im.src=me.anim[k];ANIM[c.id][k]=im}}if(d.name)c.n=d.name;pickId=c.id}
- document.title='MAKE LIFE · 만남의 광장';$('proto').textContent='🏛️ 광장 베타 · 지금은 AI 주민들과 함께해요';$('proto').style.top='calc(108px + env(safe-area-inset-top))';
+ document.title='MAKE LIFE · 만남의 광장';$('proto').textContent='🏛️ 광장 베타 · 지금은 AI 주민들과 함께해요';try{const sd=$('here').closest('.s');sd.innerHTML='<span>🟢 지금 광장 접속 <b id="livn">'+(MLS.pop||1)+'</b>명</span><b id="here" style="display:none"></b><span id="on" style="display:none"></span>'}catch(e){}$('proto').style.top='calc(108px + env(safe-area-inset-top))';
  const bar=document.createElement('div');bar.id='mlBar';bar.innerHTML='<button id="mlHome">🏠 집으로</button><button id="mlGuide">📖 안내</button>';document.body.appendChild(bar);$('mlHome').onclick=()=>{mlSync(1);mlPost({t:'close'})};$('mlGuide').onclick=guideSheet;
  const k=document.querySelector('#intro .k'),h=document.querySelector('#intro h1'),p=document.querySelector('#intro p');k.textContent='MAKE LIFE · 만남의 광장';h.textContent=`${c?c.f+' '+c.n:''} 님, 광장에 오신 걸 환영해요!`;p.innerHTML='내 캐릭터로 들어가요. 돈과 토큰, 옷장은 게임과 똑같이 써요.';const pg=$('pickg');if(pg)pg.outerHTML=GUIDE;$('enter').disabled=false;$('enter').textContent='🏛️ 광장 들어가기';
  updTok();setInterval(()=>mlSync(),2500)}
 let MLJ='';function mlSync(force){if(!ML)return;try{MLZ.fr=[...FR].filter(id=>!ME||id!==ME.c.id)}catch(e){}const j=JSON.stringify([MLZ,W8.own,W8.eq]);if(force||j!==MLJ){MLJ=j;mlPost({t:'sync',plz:MLZ,own:W8.own,eq:W8.eq})}}
 if(MLQ){const e0=$('enter');e0.disabled=true;e0.textContent='불러오는 중…';
- window.addEventListener('message',e=>{const d=e.data;if(!d||!d.plz)return;if(d.t==='init')mlInit(d);else if(d.t==='state'||d.t==='back'){MLS.money=d.money;MLS.tok=d.tok;updTok();if(d.t==='back')toast(`💎 지금 토큰 ${MLS.tok.toLocaleString()}개`)}});
+ window.addEventListener('message',e=>{const d=e.data;if(!d||!d.plz)return;if(d.t==='init')mlInit(d);else if(d.t==='pop'){MLS.pop=Math.max(1,+d.n||1);const l=document.getElementById('livn');if(l)l.textContent=MLS.pop.toLocaleString()}else if(d.t==='state'||d.t==='back'){MLS.money=d.money;MLS.tok=d.tok;updTok();if(d.t==='back')toast(`💎 지금 토큰 ${MLS.tok.toLocaleString()}개`)}});
  mlPost({t:'ready'})}
 
 window.__mlt=()=>({ml:!!ML,money:W8.money,tok:W8.tok,won:won(523456789)});window.__mlW=W8;

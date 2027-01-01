@@ -2243,12 +2243,13 @@ async function plzRender(){const defs=document.querySelector('svg defs')?documen
  for(const p of ['fr','sd','fw1','fw3','sw0','sw2','sit','dr','sdr']){const front=p!=='sd'&&!/^sw/.test(p);let body=person({...c,front:front?1:0},40,26);if(p!=='fr'&&p!=='sd')body=plzPose(body,p);
   const img=new Image();await new Promise((ok,no)=>{const to=setTimeout(()=>no(new Error('timeout')),1500);img.onload=()=>{clearTimeout(to);ok()};img.onerror=()=>{clearTimeout(to);no(new Error('svg'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 90' width='240' height='270'>${defs}${body}</svg>`)});const cv=document.createElement('canvas');cv.width=180;cv.height=202;cv.getContext('2d').drawImage(img,0,0,180,202);out[p]=cv.toDataURL('image/png')}
  return {id:c0.id,n:S.name||c0.n,fr:out.fr,sd:out.sd,anim:out}}
-let PLZD=0,PLZT=null,PLZS=null,PLZOK=false,PLZME=null;
+let PLZD=0,PLZT=null,PLZS=null,PLZOK=false,PLZME=null,PLZB=null,PLZN=1;
+function plzBeat(leave){try{fetch(REF_API+'plz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(leave?{did:refDid(),leave:1}:{did:refDid()})}).then(r=>r.json()).then(j=>{if(!leave&&j&&j.ok){PLZN=j.n;plzSend({t:'pop',n:j.n})}}).catch(()=>{})}catch(e){}}
 const PLZ_URL=/^https?:/.test(location.protocol)?'plaza/index.html':'https://makelife.onrender.com/plaza/index.html';
 function plzSend(m){const f=$('plzF');try{f&&f.contentWindow&&f.contentWindow.postMessage(Object.assign({plz:1},m),'*')}catch(e){}}
 function plzState(t){plzSend({t:t||'state',money:S.money,tok:S.tok||0})}
 window.addEventListener('message',e=>{const d=e.data,f=$('plzF');if(!d||!d.plz||!f||e.source!==f.contentWindow)return;
- if(d.t==='ready'){PLZOK=true;setTimeout(()=>{const x=$('plzL');if(x)x.remove()},300);const b=btq();plzSend({t:'init',money:S.money,tok:S.tok||0,own:b.own||{},eq:b.eq||{},plz:S.plz||{},age:ageOf(),ch:S.ch,name:S.name||'',me:PLZME})}
+ if(d.t==='ready'){PLZOK=true;setTimeout(()=>{const x=$('plzL');if(x)x.remove()},300);const b=btq();plzSend({t:'pop',n:PLZN});setTimeout(()=>plzSend({t:'pop',n:PLZN}),600);plzSend({t:'init',money:S.money,tok:S.tok||0,own:b.own||{},eq:b.eq||{},plz:S.plz||{},age:ageOf(),ch:S.ch,name:S.name||'',me:PLZME})}
  else if(d.t==='d'){const dm=+d.dm||0,dt=+d.dt||0;if(isFinite(dm)&&dm<=0)S.money+=dm;if(isFinite(dt)&&dt<=50)S.tok=Math.max(0,(S.tok||0)+dt);PLZD=1;plzState()}
  else if(d.t==='sync'){if(d.plz&&typeof d.plz==='object')S.plz=d.plz;const b=btq();if(d.own&&typeof d.own==='object'){for(const k in d.own)if(d.own[k])b.own[k]=1}if(d.eq&&typeof d.eq==='object')b.eq=d.eq;PLZD=1}
  else if(d.t==='close')plzClose();else if(d.t==='tok')plzTok()});
@@ -2257,9 +2258,9 @@ async function plzOpen(){if(LANG!=='ko'){modal(T_("🏛️ 만남의 광장 · �
  try{PLZME=await Promise.race([plzRender(),new Promise(r=>setTimeout(()=>r(null),4000))])}catch(e){PLZME=null}
  if(!$('plzL'))return;
  const f=document.createElement('iframe');f.id='plzF';f.src=PLZ_URL+'?ml=1&v='+GAME_VER;f.setAttribute('allow','autoplay');document.body.appendChild(f);document.body.classList.add('plzOn');
- clearInterval(PLZT);PLZT=setInterval(()=>{if(PLZD){PLZD=0;save()}},3000);clearInterval(PLZS);PLZS=setInterval(()=>{if(PLZOK)plzState()},2500);
+ clearInterval(PLZT);PLZT=setInterval(()=>{if(PLZD){PLZD=0;save()}},3000);plzBeat();clearInterval(PLZB);PLZB=setInterval(()=>plzBeat(),30000);clearInterval(PLZS);PLZS=setInterval(()=>{if(PLZOK)plzState()},2500);
  setTimeout(()=>{if(!PLZOK&&$('plzF')){plzClose();modal('🏛️ 만남의 광장','광장을 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 들어가 주세요.',[[T_("좋아요"),null,1]])}},15000)}
-function plzClose(){const f=$('plzF');if(f)f.remove();const l=$('plzL');if(l)l.remove();document.body.classList.remove('plzOn');clearInterval(PLZT);clearInterval(PLZS);PLZOK=false;save();try{hud();render();drawRoom()}catch(e){}}
+function plzClose(){const f=$('plzF');if(f)f.remove();const l=$('plzL');if(l)l.remove();document.body.classList.remove('plzOn');clearInterval(PLZT);clearInterval(PLZS);if(PLZB){clearInterval(PLZB);PLZB=null;plzBeat(1)}PLZOK=false;save();try{hud();render();drawRoom()}catch(e){}}
 function plzTok(){const f=$('plzF');if(!f)return;f.style.visibility='hidden';document.body.classList.remove('plzOn');shopOpen();const w=setInterval(()=>{if($('shop').style.display!=='flex'){clearInterval(w);f.style.visibility='';document.body.classList.add('plzOn');plzState('back')}},400)}
 // v0.30.99 🏛️ 만남의 광장 카드
 let PLZL='';function plzUI(){if(PLZL===LANG)return;PLZL=LANG;const c=$('plzCard');if(!c)return;$('pzN').textContent=T_("만남의 광장");const ko=LANG==='ko';$('pzS').textContent=ko?'🟢 열렸어요 · 친구 사귀고 같이 쇼핑':T_("🔜 곧 열려요 · 친구 사귀고 같이 쇼핑해요");$('pzB').textContent=ko?'들어가기 ›':T_("미리보기 ›");c.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}plzOpen()}}
