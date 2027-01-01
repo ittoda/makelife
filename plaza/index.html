@@ -300,7 +300,7 @@ function makeRest(id,name,ic,wall,accent,menu,outTo){const S=scene(id,{name,ic,k
 const TZN=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return z.split('/').pop().replace(/_/g,' ')}catch(e){return ''}})();
 const P=scene('plaza',{name:'광화문광장',ic:'🏛️',kind:'out',noChat:true,W:1000,H:3000,title:'🇰🇷 서울 · 광화문광장',cap:99});
 const SEJ={x:500,y:780},YI={x:500,y:1420};
-{const TX=668,TY=1392,TW=104,TH=250;
+{const TX=500,TY=1800,TW=104,TH=250;
  const TOWER=cache(TW,TH,g=>{const cx=TW/2;
   g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(cx,TH-4,48,6,0,0,7);g.fill();
   g.fillStyle=gradV(g,TH-34,TH-6,'#d9d2c3','#b9b1a0');g.fillRect(8,TH-34,TW-16,28);g.fillStyle='#e8e2d5';g.fillRect(6,TH-38,TW-12,6);g.fillStyle='#8a7f6c';txt(g,'GWANGHWAMUN',cx,TH-16,7.5,'#6b604e',900);
