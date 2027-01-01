@@ -1350,7 +1350,7 @@ function staff(S,key,x,y,name,opt){const st=Object.assign({key,x,y,name,bub:null
  s('d1','barista',775,572,'☕ 바리스타');s('palace','guard',630,2380,'🛡️ 수문장',{free:1});s('palace','guard2',770,2380,'🛡️ 수문장',{free:1});
  const B=SCN.b1;if(B){['fc1','fc2','fc3','fc4'].forEach((k,i)=>staff(B,k,30+i*165+75,176,['🍜','🍔','🍢','🍧'][i]+' 직원',{nolbl:1}));B.staffPick=x=>B.staff[B.menu.findIndex(m=>m[1]===x[1])]||B.staff[0]}
  ['shoes','toys','boutique'].forEach(id=>{const S=SCN[id];if(S&&S.staff)S.staff.forEach(st=>solid(S,st.x-10,st.y-6,20,10))})})();
-const HANBOK_ST=staff(P,'hanbokst',232,470,'👘 한복 대여',{free:1});prop(P,boothCv(150,'#8e3b2e','한복 대여','👘'),60,380,150,96,476);solid(P,60,420,150,52);act(P,{x:135,y:500,r:60,label:'👘 한복 빌려 입기',fn:()=>rentHanbok()});
+const HANBOK_ST=staff(P,'hanbokst',232,428,'👘 한복 대여',{free:1});prop(P,boothCv(150,'#8e3b2e','한복 대여','👘'),60,338,150,96,434);solid(P,60,378,150,52);act(P,{x:168,y:468,r:100,label:'👘 한복 빌려 입기',fn:()=>rentHanbok()});
 const CARTST=[staff(P,'vendor',726,2546,'🍢 사장님',{free:1}),staff(P,'vendor2',396,2546,'🐟 사장님',{free:1})];solid(P,716,2540,20,10);solid(P,386,2540,20,10);
 /* 경복궁 (실제 배치: 흥례문 → 영제교 → 근정문 → 근정전 → 사정전 → 강녕전, 서쪽 경회루, 북쪽 향원정) */
 function gateHall(w,h,name,opt){opt=opt||{};return cache(w,h,g=>{const cx=w/2;const by=h;
