@@ -1123,3 +1123,4 @@ AURA · 향수|AURA · Perfume
 한복 사기 (소장품)|Buy a hanbok (keep it)
 어디서든 입을 수 있어요|Wear it anywhere
 인사를 나눴어요!|You said hi!
+시계탑 보기|Check the clock tower
