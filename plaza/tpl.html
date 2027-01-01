@@ -220,7 +220,7 @@ function sideWalls(S,wallH){solid(S,0,0,S.W,wallH);solid(S,0,0,12,S.H);solid(S,S
 function sideWallDraw(g,W,H,col){g.fillStyle=col;g.fillRect(0,0,10,H);g.fillRect(W-10,0,10,H);g.fillRect(0,H-8,W,8)}
 function doorMat(g,x,y,label){g.fillStyle='#8a6a4a';rr(g,x-34,y-16,68,22,4);g.fill();g.fillStyle='#fff8';g.font='700 10px '+FONT;g.textAlign='center';g.fillText(label||'출입구',x,y-1)}
 function tableSet(S,x,y,col,round,stool){const t=tableCv(col,round),s=stoolCv(stool||'#a8744f');
- prop(S,s,x-37,y-36,26,30,y-11);prop(S,s,x+11,y-36,26,30,y-11);seat(S,x-24,y-9,-18);seat(S,x+24,y-9,-18);
+ prop(S,s,x-37,y-36,26,30,y-11);prop(S,s,x+11,y-36,26,30,y-11);seat(S,x-24,y-9,-18);seat(S,x+24,y-9,-18);S.seats[S.seats.length-1].tbl=S.seats[S.seats.length-2].tbl=[x,y];
  prop(S,t,x-38,y-14,76,44,y+14);solid(S,x-32,y-2,64,22)}
 function winDeco(g,x,y,w,h){g.fillStyle='#bfe0f5';g.fillRect(x,y,w,h);g.fillStyle='#ffffff77';g.fillRect(x+6,y,10,h);g.strokeStyle='#ffffff';g.lineWidth=4;g.strokeRect(x,y,w,h);g.beginPath();g.moveTo(x+w/2,y);g.lineTo(x+w/2,y+h);g.stroke()}
 function menuBoard(g,x,y,w,h,title,lines){g.fillStyle='#2b2b2b';rr(g,x,y,w,h,6);g.fill();g.strokeStyle='#8a6a4a';g.lineWidth=4;g.stroke();txt(g,title,x+w/2,y+20,13,'#f3e3c8');lines.forEach((l,i)=>txt(g,l,x+12,y+40+i*17,11.5,'#fff',600,'left'))}
@@ -376,7 +376,7 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
  act(S,{x:470,y:262,label:'🛒 고르고 계산하기',fn:()=>order(S)});
  // 창가 자리
  prop(S,cache(150,40,g=>{g.fillStyle='#e8ecef';g.fillRect(0,14,150,10);g.fillStyle='#9aa3ad';g.fillRect(70,24,6,16)}),400,420,150,40,452);solid(S,400,428,150,18);
- [430,475,520].forEach(x=>{prop(S,stoolCv('#1f6f4a'),x-13,386,26,30,412);seat(S,x,414,-20)});
+ [430,475,520].forEach(x=>{prop(S,stoolCv('#1f6f4a'),x-13,386,26,30,412);seat(S,x,414,-20);S.seats[S.seats.length-1].tbl=[x,428]});
  S.seatAct={label:'🍜 먹기',fn:()=>order(S)};portal(S,{x:290,y:S.H-30,to:o.sc,tx:o.x,ty:o.y,label:'🚪 밖으로 나가기',kind:'exit',r:28});S.spawn=[290,S.H-60]})();
 /* 백화점 1층 */
 (()=>{const o=OUT('d1');const S=scene('d1',{name:'루미나 백화점 1층',ic:'🛍️',kind:'dept',W:900,H:720,wallH:140,title:'🛍️ 루미나 백화점 · 1층',cap:10});
@@ -652,7 +652,7 @@ function say(p,t,s=2.6){p.bub=t;p.bubT=s}
 const here=p=>p.sc===ME.sc&&!p.blocked;
 function sitDown(p,st){if(st.by&&st.by!==p)return false;if(p.seat)p.seat.by=null;p.seat=st;st.by=p;p.x=st.x;p.y=st.y;p.tx=null;p.walk=0;p.side=false;return true}
 function standUp(p){if(!p.seat)return;p.y+=p.seat.off;p.seat.by=null;p.seat=null}
-function moveTo(p,sc,x,y){standUp(p);p.sc=sc;p.x=x;p.y=y;p.tx=null;p.go=null;p.wait=rnd(.5,2)}
+function moveTo(p,sc,x,y){standUp(p);if(p.sc!==sc)p.food=null;p.sc=sc;p.x=x;p.y=y;p.tx=null;p.go=null;p.wait=rnd(.5,2)}
 function scenePop(id){return PPL.filter(p=>p.sc===id).length}
 
 /* ───────── 화면 ───────── */
@@ -702,7 +702,7 @@ function followAI(p,dt,i){
 function npcAI(p,dt){const S=SCN[p.sc];
  if(p.bubT>0)p.bubT-=dt;
  if(p.meet){p.wait-=dt;p.walk=Math.max(0,p.walk-dt*4);if(p.wait<=0)p.meet=null;return}
- if(p.seat){p.wait-=dt;if(Math.random()<dt*.04)say(p,pick(S.food||['😊','🎵']),2.4);if(p.wait<=0){standUp(p);p.wait=rnd(.5,2)}return}
+ if(p.seat){p.wait-=dt;if(!p.food&&p.seat.tbl&&S.food&&!p.noFood){if(Math.random()<.6)p.food=pick(S.food);else p.noFood=1}if(Math.random()<dt*.04)say(p,pick(S.food||['😊','🎵']),2.4);if(p.wait<=0){standUp(p);p.food=null;p.noFood=0;p.wait=rnd(.5,2)}return}
  if(p.tx==null){p.wait-=dt;p.walk=Math.max(0,p.walk-dt*4);
   if(p.wait<=0){const r=Math.random();p.go=null;p.wantSeat=null;
    const portals=S.portals.filter(o=>scenePop(o.to)<(SCN[o.to].cap||10));
@@ -717,6 +717,9 @@ function npcAI(p,dt){const S=SCN[p.sc];
  if(Math.random()<dt*.08){for(const q of PPL){if(q!==p&&q!==ME&&!q.follow&&q.sc===p.sc&&!q.seat&&!q.meet&&Math.hypot(q.x-p.x,q.y-p.y)<40){p.meet=q;q.meet=p;p.wait=q.wait=rnd(2,4);say(p,hello(p.c),2.4);setTimeout(()=>say(q,hello(q.c),2.4),500);p.dir=q.x>p.x?1:-1;q.dir=-p.dir;p.side=q.side=true;break}}}}
 
 /* ───────── 그리기 ───────── */
+function foodDraw(x,y,ic,onTable){g.save();if(onTable){g.fillStyle='rgba(0,0,0,.14)';g.beginPath();g.ellipse(x,y+3*SC,11*SC,3.5*SC,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(x,y+1*SC,10*SC,3.5*SC,0,0,7);g.fill();g.strokeStyle='#e6ddd0';g.lineWidth=1;g.stroke()}
+ g.font=Math.round((onTable?17:14)*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='bottom';g.fillText(ic,x,y+(onTable?3:6)*SC);g.textBaseline='alphabetic';
+ if(onTable&&/☕|🍵|🍲|🍜/.test(ic)){g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.4*SC;const t=clock*2;for(let k=-1;k<=1;k+=2){g.beginPath();g.moveTo(x+k*3*SC,y-14*SC);g.quadraticCurveTo(x+k*3*SC+Math.sin(t+k)*3*SC,y-19*SC,x+k*3*SC,y-24*SC);g.stroke()}}g.restore()}
 function drawPerson(p,x,y){const im=IMG[p.c.id];const useSide=p.walk>.2&&p.side;const src=useSide?im.sd:im.fr;
  const bob=Math.abs(Math.sin(p.ph))*2.4*p.walk,rot=Math.sin(p.ph)*.05*p.walk,w=64*SC,h=72*SC;
  if(!p.seat){g.fillStyle='#00000026';g.beginPath();g.ellipse(x,y,17*SC,5.5*SC,0,0,7);g.fill()}
@@ -757,7 +760,10 @@ function frame(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fps=fp
  const L=[];const vw=W/SC,vh=H/SC;
  S.props.forEach(o=>{if(o.x>cam.x+vw/2+20||o.x+o.w<cam.x-vw/2-20||o.y>cam.y+vh*.44+40||o.y+o.h<cam.y-vh*.56-40)return;L.push({y:o.base,f:()=>{const [sx,sy]=w2s(o.x,o.y);g.drawImage(o.cv,sx,sy,o.w*SC,o.h*SC)}})});
  const vis=[];
- PPL.forEach(p=>{if(p.blocked||(ME&&!here(p)))return;const [sx,sy]=w2s(p.x,p.y);if(sx<-60||sx>W+60||sy<-20||sy>H+100)return;vis.push([p,sx,sy]);L.push({y:p.y,f:()=>drawPerson(p,sx,sy)})});
+ PPL.forEach(p=>{if(p.blocked||(ME&&!here(p)))return;const [sx,sy]=w2s(p.x,p.y);if(sx<-60||sx>W+60||sy<-20||sy>H+100)return;vis.push([p,sx,sy]);L.push({y:p.y,f:()=>drawPerson(p,sx,sy)});
+  if(p.food){if(p.foodT!=null){p.foodT-=1/60;if(p.foodT<=0){p.food=null;return}}
+   if(p.seat&&p.seat.tbl){const tb=p.seat.tbl,fx=p.seat.x+(tb[0]-p.seat.x)*.42,fy=tb[1]-3;L.push({y:tb[1]+15,f:()=>{const [a,b]=w2s(fx,fy);foodDraw(a,b,p.food,1)}})}
+   else L.push({y:p.y+.01,f:()=>{const bob=Math.abs(Math.sin(p.ph))*2.4*p.walk;foodDraw(sx+(p.dir<0&&p.walk>.2&&p.side?-19:19)*SC,sy-24*SC-bob*SC,p.food,0)}})}});
  L.sort((a,b)=>a.y-b.y);L.forEach(o=>o.f());
  if(S.fxTop)S.fxTop(g,clock);
  if(S.kind!=='out'&&S.vg){g.fillStyle=S.vg;g.fillRect(0,0,W,H)}
@@ -799,7 +805,7 @@ const MENUS={cafe:[['☕','아메리카노','고소하고 깔끔하게'],['🥛'
 function order(S){const m=S.menu||MENUS[S.kind];const fol=PPL.filter(p=>p.follow);
  sheet(`<h2>${S.ic} ${esc(S.name)}<button class="x" data-close>✕</button></h2><div class="sub">${ME.seat?'자리에 앉아서 주문해요.':'빈 자리(연보라 동그라미)에 앉으면 같이 온 친구도 옆에 앉아요.'}${fol.length?` 같이 온 친구 ${fol.length}명도 함께 먹어요.`:''}</div><div class="menu">${m.map(x=>`<button data-food="${x[0]}" data-fn="${esc(x[1])}"><i>${x[0]}</i><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div>`);
  $('panel').querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{closeSheet();eat(b.dataset.food,b.dataset.fn)})}
-function eat(ic,name){say(ME,ic,4);loveUp(10,'같이 먹었어요');const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);fol.forEach((p,i)=>setTimeout(()=>say(p,ic+' 맛있다!',3),700+i*500));toast(fol.length?`${ic} ${name} · 친구 ${fol.length}명과 같이 먹어요 😋`:`${ic} ${name} 맛있게 드세요 😋`)}
+function eat(ic,name){say(ME,ic,4);ME.food=ic;ME.foodT=150;PPL.filter(p=>p.follow&&p.sc===ME.sc).forEach((p,i)=>setTimeout(()=>{p.food=ic;p.foodT=150},700+i*500));loveUp(10,'같이 먹었어요');const fol=PPL.filter(p=>p.follow&&p.sc===ME.sc);fol.forEach((p,i)=>setTimeout(()=>say(p,ic+' 맛있다!',3),700+i*500));toast(fol.length?`${ic} ${name} · 친구 ${fol.length}명과 같이 먹어요 😋`:`${ic} ${name} 맛있게 드세요 😋`)}
 const GOODS={'꽃':['🌹 장미 한 송이','🌷 튤립 다발','🌻 해바라기'],'화장품':['💄 립스틱','🧴 로션','🪞 손거울'],'향수':['🌸 벚꽃 향수','🍋 시트러스 향수','🌙 밤하늘 향수'],'시계':['⌚ 가죽 시계','⏱️ 스포츠 시계','🕰️ 탁상시계'],'가방':['👜 숄더백','🎒 백팩','👛 지갑'],'옷':['👗 원피스','🧥 코트','👕 티셔츠'],'신발':['👟 운동화','👠 구두','🥾 부츠'],'장난감':['🧸 곰인형','🚂 기차 세트','🧩 퍼즐'],'모자·액세서리':['🎩 모자','🧣 목도리','🕶️ 선글라스']};
 function browse(n,ic){const it=GOODS[n]||[ic+' 인기 상품',ic+' 신상품',ic+' 선물 세트'];
  sheet(`<h2>${ic} ${esc(n)}<button class="x" data-close>✕</button></h2><div class="sub">시제품이라 구경만 돼요. 실제 버전에선 게임 속 옷장·집 꾸미기와 이어져요.</div><div class="menu">${it.map(x=>`<button data-it="${esc(x)}"><i>${[...x][0]}</i><span><b>${esc(x.slice(x.indexOf(' ')+1))}</b><small>친구에게 보여 주기</small></span></button>`).join('')}</div>`);
