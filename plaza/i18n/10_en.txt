@@ -1136,3 +1136,5 @@ AURA · 향수|AURA · Perfume
 🤝 친구 신청|🤝 Friend request
 아래 「나」에서 볼 수 있어요|you can find them under “Me” below
 지금 없어도 들어오면 볼 수 있어요|they will see it when they come in, even if they are away now
+
+친구가 내 집에 놀러 와서 글을 남기면 여기에 모여요.|When friends visit your home and leave a note, it shows up here.

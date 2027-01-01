@@ -1870,12 +1870,12 @@ function openMe(){unread=0;updGn();try{localStorage.setItem('plz_gbseen',String(
  <div class="tgl"><span>🔞 성인 인증 <small style="color:var(--soft);font-weight:600">${ML?'(게임 나이 19세 이상이면 켜져요)':'(시제품: 켜면 인증했다고 가정)'}</small></span><button id="adT" class="${W8.adult?'on':''}">${W8.adult?'켜짐':'꺼짐'}</button></div>
  <div class="sub" style="font-size:12.5px;line-height:1.6;margin-top:0">🎁 보상: 친구 3·5·10명 달성 💎10·20·50 / 내 방명록에 친구 3·10명 방문 💎10·30 (한 번씩)</div>
  <h3 style="font-size:15px;font-weight:800">📒 내 집 방명록 ${MYGB.length?MYGB.length+'개':''}</h3>
- <div class="gbl">${MYGB.length?MYGB.map(e=>gbItem(e)+(e.reply?gbItem({who:{...ME.c,fr:meImg()},txt:e.reply,t:e.rt,re:1}):`<div class="gbw" style="margin-left:26px"><input data-r="${e.id}" maxlength="60" placeholder="답글 쓰기"><button data-rb="${e.id}">답글</button></div>`)).join(''):'<div class="empty" style="padding:12px">아직 남긴 글이 없어요.<br>친구가 생기면 가끔 글을 남겨 줘요.</div>'}</div>
- <button class="btn gh" style="width:100%;margin-top:6px" id="chg">다른 캐릭터로 바꾸기</button>`);
+ <div class="gbl">${MYGB.length?MYGB.map(e=>gbItem(e)+(e.reply?gbItem({who:{...ME.c,fr:meImg()},txt:e.reply,t:e.rt,re:1}):`<div class="gbw" style="margin-left:26px"><input data-r="${e.id}" maxlength="60" placeholder="답글 쓰기"><button data-rb="${e.id}">답글</button></div>`)).join(''):'<div class="empty" style="padding:12px">아직 남긴 글이 없어요.<br>친구가 내 집에 놀러 와서 글을 남기면 여기에 모여요.</div>'}</div>
+ ${ML?'':'<button class="btn gh" style="width:100%;margin-top:6px" id="chg">다른 캐릭터로 바꾸기</button>'}`);
  const P=$('panel');P.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const s=ITEM(b.dataset.w);if(W8.eq[s[1]]===s[0])delete W8.eq[s[1]];else W8.eq[s[1]]=s[0];openMe()});
  $('adT').onclick=()=>{if(ML){toast(W8.adult?'🔞 게임 나이로 성인 인증됐어요':'게임 나이 19세부터 데이트할 수 있어요');return}W8.adult=!W8.adult;if(!W8.adult&&LOVE.id)breakUp(loveP());openMe()};
  P.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{const id=+b.dataset.rb;const inp=P.querySelector(`[data-r="${id}"]`);const v=inp.value.trim();if(!v){inp.focus();return}const e=MYGB.find(x=>x.id===id);e.reply=v;e.rt=Date.now();openMe();toast('답글을 남겼어요')});
- $('chg').onclick=()=>{closeSheet();$('intro').style.display='flex'}}
+ if($('chg'))$('chg').onclick=()=>{closeSheet();$('intro').style.display='flex'}}
 
 /* ───────── 놀러 가기 ───────── */
 let RMETA=null;fetch('assets/rooms.json').then(r=>r.json()).then(j=>{RMETA=j}).catch(()=>{});
