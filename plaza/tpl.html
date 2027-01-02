@@ -156,8 +156,9 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 const DATA=/*DATA*/;
 const LG=(()=>{const m=location.search.match(/[?&]lang=([a-z]{2})/);return m?m[1]:'ko'})();
 const I18=/*I18N*/;
+Object.assign(I18,{"🛗 엘리베이터 · 1F 정문 · 3F 키즈카페 · 4F 워터파크": {"en": "🛗 Elevator · 1F Entrance · 3F Kids Café · 4F Waterpark", "ja": "🛗 エレベーター・1F 正面入口・3F キッズカフェ・4F ウォーターパーク", "zh": "🛗 电梯 · 1F 正门 · 3F 儿童咖啡馆 · 4F 水上乐园", "tw": "🛗 電梯 · 1F 正門 · 3F 兒童咖啡館 · 4F 水上樂園"}, "루미 워터파크": {"en": "LUMI Waterpark", "ja": "ルミ ウォーターパーク", "zh": "卢米水上乐园", "tw": "盧米水上樂園"}, "루미나 4층 · 워터파크": {"en": "LUMINA 4F · Water Park", "ja": "ルミナ4階・ウォーターパーク", "zh": "卢米纳4楼 · 水上乐园", "tw": "盧米納4樓 · 水上樂園"}, "망고 스무디": {"en": "Mango smoothie", "ja": "マンゴースムージー", "zh": "芒果冰沙", "tw": "芒果冰沙"}, "시원한 열대 과일": {"en": "Cool tropical fruit", "ja": "ひんやりトロピカルフルーツ", "zh": "清凉热带水果", "tw": "清涼熱帶水果"}, "소프트 아이스크림": {"en": "Soft-serve ice cream", "ja": "ソフトクリーム", "zh": "软冰淇淋", "tw": "霜淇淋"}, "바닐라 · 딸기": {"en": "Vanilla · Strawberry", "ja": "バニラ・いちご", "zh": "香草 · 草莓", "tw": "香草 · 草莓"}, "핫도그": {"en": "Hot dog", "ja": "ホットドッグ", "zh": "热狗", "tw": "熱狗"}, "수영하고 출출할 때": {"en": "For hungry swimmers", "ja": "泳いだ後の小腹に", "zh": "游完泳饿了的时候", "tw": "游完泳餓了的時候"}, "바삭바삭 한 봉지": {"en": "A crispy bag", "ja": "サクサク一袋", "zh": "一袋脆脆的", "tw": "一袋脆脆的"}, "워터 슬라이드": {"en": "Water slide", "ja": "ウォータースライダー", "zh": "滑水道", "tw": "滑水道"}, "수건": {"en": "Towels", "ja": "タオル", "zh": "毛巾", "tw": "毛巾"}, "파도풀": {"en": "Wave pool", "ja": "波のプール", "zh": "造浪池", "tw": "造浪池"}, "슬라이드": {"en": "Slide", "ja": "スライダー", "zh": "滑梯", "tw": "滑梯"}, "스파": {"en": "Spa", "ja": "スパ", "zh": "水疗", "tw": "水療"}, "유아풀": {"en": "Kiddie pool", "ja": "幼児プール", "zh": "儿童池", "tw": "兒童池"}, "버섯 분수": {"en": "Mushroom fountain", "ja": "キノコ噴水", "zh": "蘑菇喷泉", "tw": "蘑菇噴泉"}, "선베드": {"en": "Sunbeds", "ja": "サンベッド", "zh": "日光床", "tw": "日光躺椅"}, "스낵바": {"en": "Snack bar", "ja": "スナックバー", "zh": "小吃吧", "tw": "點心吧"}, "안전요원": {"en": "Lifeguard", "ja": "ライフガード", "zh": "救生员", "tw": "救生員"}, "스낵바 직원": {"en": "Snack bar staff", "ja": "スナックバーの店員", "zh": "小吃吧店员", "tw": "點心吧店員"}, "스낵바에서 주문": {"en": "Order at the snack bar", "ja": "スナックバーで注文", "zh": "在小吃吧点单", "tw": "在點心吧點餐"}, "수건 받기": {"en": "Get a towel", "ja": "タオルをもらう", "zh": "领毛巾", "tw": "領毛巾"}, "보송보송한 수건을 받았어요": {"en": "Got a fluffy towel", "ja": "ふかふかのタオルをもらいました", "zh": "领到了松软的毛巾", "tw": "領到了鬆軟的毛巾"}, "감사합니다!": {"en": "Thank you!", "ja": "ありがとうございます！", "zh": "谢谢！", "tw": "謝謝！"}, "파도풀에서 수영하기": {"en": "Swim in the wave pool", "ja": "波のプールで泳ぐ", "zh": "在造浪池游泳", "tw": "在造浪池游泳"}, "파도가 출렁! 시원하게 한 바퀴 헤엄쳤어요": {"en": "Splash! You swam a cool lap through the waves", "ja": "波がざぶん！気持ちよく一周泳ぎました", "zh": "浪花翻涌！痛快地游了一圈", "tw": "浪花翻湧！痛快地游了一圈"}, "풍덩!": {"en": "Splash!", "ja": "ざぶん！", "zh": "扑通！", "tw": "撲通！"}, "워터 슬라이드 타기": {"en": "Ride the water slide", "ja": "ウォータースライダーに乗る", "zh": "玩滑水道", "tw": "玩滑水道"}, "빙글빙글 내려가 파도풀로 풍덩! 🌊": {"en": "Round and round, then splash into the wave pool! 🌊", "ja": "くるくる滑って波のプールにざぶん！🌊", "zh": "转呀转滑下来，扑通掉进造浪池！🌊", "tw": "轉呀轉滑下來，撲通掉進造浪池！🌊"}, "꺄아~!": {"en": "Wheee~!", "ja": "きゃー！", "zh": "哇啊～！", "tw": "哇啊～！"}, "유아풀에서 물놀이": {"en": "Splash in the kiddie pool", "ja": "幼児プールで水遊び", "zh": "在儿童池玩水", "tw": "在兒童池玩水"}, "버섯 분수 아래서 물벼락! 아이들이 까르르": {"en": "Soaked under the mushroom fountain! The kids giggle", "ja": "キノコ噴水の下でびしょ濡れ！子どもたちが大はしゃぎ", "zh": "在蘑菇喷泉下被淋个透！孩子们咯咯笑", "tw": "在蘑菇噴泉下被淋個透！孩子們咯咯笑"}, "시원해!": {"en": "So cool!", "ja": "冷たくて気持ちいい！", "zh": "好凉快！", "tw": "好涼快！"}, "스파에서 몸 녹이기": {"en": "Warm up in the spa", "ja": "スパで温まる", "zh": "在水疗池暖暖身子", "tw": "在水療池暖暖身子"}, "보글보글 따뜻해요… 피로가 싹 풀려요": {"en": "Bubbly and warm… all the tiredness melts away", "ja": "ぶくぶく温か〜い…疲れが吹き飛びます", "zh": "咕嘟咕嘟好暖和…疲劳一扫而光", "tw": "咕嘟咕嘟好暖和…疲勞一掃而光"}, "아~ 좋다": {"en": "Ahh, nice", "ja": "はぁ〜いい気持ち", "zh": "啊～真舒服", "tw": "啊～真舒服"}, "워터파크 · 수영장": {"en": "Waterpark · Pools", "ja": "ウォーターパーク・プール", "zh": "水上乐园 · 泳池", "tw": "水上樂園 · 泳池"}, "워터파크": {"en": "Waterpark", "ja": "ウォーターパーク", "zh": "水上乐园", "tw": "水上樂園"}, "백화점 4층 워터파크": {"en": "Dept. store 4F Waterpark", "ja": "デパート4階 ウォーターパーク", "zh": "百货4楼 水上乐园", "tw": "百貨4樓 水上樂園"}, "4F 워터파크": {"en": "4F Waterpark", "ja": "4F ウォーターパーク", "zh": "4F 水上乐园", "tw": "4F 水上樂園"}, "워터파크 · 파도풀 · 슬라이드 · 스파": {"en": "Waterpark · Wave pool · Slide · Spa", "ja": "ウォーターパーク・波のプール・スライダー・スパ", "zh": "水上乐园 · 造浪池 · 滑梯 · 水疗", "tw": "水上樂園 · 造浪池 · 滑梯 · 水療"}, "3F 키즈카페 · 4F 워터파크는 엘리베이터로": {"en": "3F Kids Café · 4F Waterpark by elevator", "ja": "3F キッズカフェ・4F ウォーターパークはエレベーターで", "zh": "3F 儿童咖啡馆 · 4F 水上乐园请乘电梯", "tw": "3F 兒童咖啡館 · 4F 水上樂園請搭電梯"}, "수영장도 있어요?": {"en": "Is there a pool?", "ja": "プールもありますか？", "zh": "有游泳池吗？", "tw": "有游泳池嗎？"}, "4층 워터파크예요! 파도풀·워터 슬라이드·유아풀·스파가 있어요. 엘리베이터에서 4F를 누르세요.": {"en": "It's the 4F Waterpark! Wave pool, water slide, kiddie pool and spa. Press 4F in the elevator.", "ja": "4階のウォーターパークです！波のプール・スライダー・幼児プール・スパがあります。エレベーターで4Fを押してください。", "zh": "在4楼水上乐园！有造浪池、滑水道、儿童池和水疗池。请在电梯里按4F。", "tw": "在4樓水上樂園！有造浪池、滑水道、兒童池和水療池。請在電梯裡按4F。"}}); // 4F 워터파크
 function TR(s){if(LG==='ko'||typeof s!=='string'||!s)return s;const a=s.match(/^\s*/)[0],z=s.match(/\s*$/)[0];if(a||z){const r=TR0(s.trim());return r===s.trim()?s:a+r+(r&&z?z:z)}return TR0(s)}
-let TPL=null;function tplF(k){if(!TPL){TPL=[];for(const key in I18)if(key.includes('{}')){const ps=key.split('{}');TPL.push([new RegExp('^'+ps.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)')+'$'),key])}}
+let TPL=null;function tplF(k){if(!TPL){TPL=[];for(const key in I18)if(key.includes('{}')){const ps=key.split('{}');TPL.push([new RegExp('^'+ps.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)')+'$'),key])}TPL.sort((x,y)=>y[1].replace(/\{\d?\}/g,'').length-x[1].replace(/\{\d?\}/g,'').length)}
  for(const[re,key]of TPL){const m=k.match(re);if(m){const e=I18[key];const v=e[LG]??(LG==='tw'?e.zh:null)??e.en;if(v==null)continue;const cp=m.slice(1).map(x=>TR0(x));let i=0;return v.replace(/\{(\d?)\}/g,(_,d)=>cp[d!==''?+d:i++]??'')}}return null}
 function TR0(s){const f=k=>{const e=I18[k];if(e)return e[LG]??(LG==='tw'?e.zh:null)??e.en;return /[가-힣]/.test(k)?tplF(k):null};let r=f(s);if(r!=null)return r;const k=s.trim();if(k!==s){r=f(k);if(r!=null)return s.replace(k,r)}
  const m=k.match(/^([^가-힣A-Za-z0-9]+\s?)(.+)$/);if(m){r=f(m[2]);if(r!=null)return m[1]+r}
@@ -167,7 +168,7 @@ function TR0(s){const f=k=>{const e=I18[k];if(e)return e[LG]??(LG==='tw'?e.zh:nu
 if(LG!=='ko'){const TC=new Map(),TRc=s=>{if(typeof s!=='string'||!/[가-힣]/.test(s))return s;let r=TC.get(s);if(r===undefined){r=TR(s);if(TC.size>4000)TC.clear();TC.set(s,r)}return r};
  const CP=CanvasRenderingContext2D.prototype,oF=CP.fillText,oS=CP.strokeText,oM=CP.measureText;CP.fillText=function(t,...a){return oF.call(this,TRc(t),...a)};CP.strokeText=function(t,...a){return oS.call(this,TRc(t),...a)};CP.measureText=function(t){return oM.call(this,TRc(t))};
  document.documentElement.lang=LG;if(['ja','zh','tw','th'].includes(LG)){const st=document.createElement('style');st.textContent='*{word-break:normal!important;line-break:strict}';document.head.appendChild(st)}if(LG==='ar')document.documentElement.dir='ltr';
- const tx=n=>{if(n.nodeType===3){const v=n.nodeValue;if(v&&/[가-힣]/.test(v)){const r=TR(v);if(r!==v)n.nodeValue=r}}else if(n.nodeType===1){if(n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.placeholder&&/[가-힣]/.test(n.placeholder))n.placeholder=TR(n.placeholder);n.childNodes.forEach(tx)}};
+ const tx=n=>{if(n.nodeType===3){const v=n.nodeValue;if(v&&/[가-힣]/.test(v)){const r=TR(v);if(r!==v)n.nodeValue=r}}else if(n.nodeType===1){if(n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.placeholder&&/[가-힣]/.test(n.placeholder))n.placeholder=TR(n.placeholder);for(const at of ['aria-label','title']){const v=n.getAttribute(at);if(v&&/[가-힣]/.test(v))n.setAttribute(at,TR(v))}n.childNodes.forEach(tx)}};
  const go=()=>{tx(document.body);new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')tx(m.target);else m.addedNodes.forEach(tx)})).observe(document.body,{childList:true,subtree:true,characterData:true})};
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
 (()=>{
@@ -907,7 +908,7 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
  groundOf(S,1.6,g=>{floorPat(g,S.W,S.H,'marble');backWall(g,S.W,140,'#f3eaf7',g=>{txt(g,'LUMINA · 1F 화장품 · 향수 · 시계 · 가방',400,40,12,'#5b3a7a');g.fillStyle='#5b3a7a';g.fillRect(0,124,S.W,8)});sideWallDraw(g,S.W,S.H,'#e6dcef');
   drawEsc(g,720,60,120,150,'⬆️ 2층 패션');drawStairs(g,60,60,120,150,'down','⬇️ B1 푸드코트');doorMat(g,450,S.H-14,'정문');signPill(g,780,40,'⬆️ 에스컬레이터 · 2F','#2b2340');signPill(g,120,40,'⬇️ 계단 · B1 푸드코트','#2b2340');elevDraw(g,558,48,'1F');exitDraw(g,200,48);dirBoard(g,282,50);
   g.fillStyle='#e3d6ee';g.beginPath();g.ellipse(450,420,120,50,0,0,7);g.fill()});
- sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,60,60,120,132);solid(S,550,40,104,150);act(S,{x:600,y:212,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:392,y:200,r:42,label:'🗺️ 층별 안내 보기',fn:()=>toast('🗺️ 2F 패션·신발·장난감·포토 · 1F 화장품·향수·시계·가방 · B1 푸드코트')});act(S,{x:227,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});addBot(S,'guide',()=>[300,570,1]);solid(S,290,562,20,12);act(S,{x:300,y:600,r:46,label:'🤖 안내 로봇 루미에게 묻기',fn:()=>robotAsk()});addBot(S,'clean',botPath([[130,470],[330,470],[330,590],[130,590]],22));
+ sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,60,60,120,132);solid(S,550,40,104,100);act(S,{x:600,y:212,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:392,y:200,r:42,label:'🗺️ 층별 안내 보기',fn:()=>toast('🗺️ 2F 패션·신발·장난감·포토 · 1F 화장품·향수·시계·가방 · B1 푸드코트')});act(S,{x:227,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});addBot(S,'guide',()=>[300,570,1]);solid(S,290,562,20,12);act(S,{x:300,y:600,r:46,label:'🤖 안내 로봇 루미에게 묻기',fn:()=>robotAsk()});addBot(S,'clean',botPath([[130,470],[330,470],[330,590],[130,590]],22));
  [['cos','💄','ROSÉE 화장품',220,300,()=>goodsShop('💄 ROSÉE · 화장품','발라 보고 마음에 들면 사요.',['co_lip','co_cushion','co_cream','co_nail'])],['pf','🌸','AURA 향수',600,300,()=>goodsShop('🌸 AURA · 향수','시향해 보고 골라요.',['pf_cherry','pf_citrus','pf_night','pf_diff'])],['jw','⌚','TEMPO 시계·주얼리',220,540,()=>shop(['wrist','ring','neck','ear'],'⌚ TEMPO · 시계·주얼리')],['bag','👜','MAISON LUMI 가방',600,540,()=>shop(['hand'],'👜 MAISON LUMI · 가방')]].forEach(([k,ic,n,x,y,fn])=>{prop(S,deptCounterCv(k),x-85,y-122,170,122,y);solid(S,x-85,y-56,170,52);
   act(S,{x,y:y+26,label:ic+' '+n+' 둘러보기',fn})});
  prop(S,NYT,405,300,90,150,446);solid(S,420,420,60,26);
@@ -922,10 +923,10 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
 /* 백화점 2층 */
 (()=>{const S=scene('d2',{name:'루미나 백화점 2층',ic:'👗',kind:'dept',W:900,H:720,wallH:140,title:'👗 루미나 2층 · 패션관',cap:8,moods:['🛍️','👗','✨','😊']});
  groundOf(S,1.6,g=>{floorPat(g,S.W,S.H,'wood');backWall(g,S.W,140,'#fdf1e6',g=>{g.fillStyle='#e07b39';g.fillRect(0,124,S.W,8)});sideWallDraw(g,S.W,S.H,'#f0e2d2');
-  drawEsc(g,720,60,120,150,'⬇️ 1층으로');signPill(g,780,40,'⬇️ 에스컬레이터 · 1F','#8a4a2a');elevDraw(g,558,48,'2F');exitDraw(g,420,48);signPill(g,600,6,'⬆️ 3F 키즈카페는 엘리베이터로','#ff7a59');
+  drawEsc(g,720,60,120,150,'⬇️ 1층으로');signPill(g,780,40,'⬇️ 에스컬레이터 · 1F','#8a4a2a');elevDraw(g,558,48,'2F');exitDraw(g,420,48);signPill(g,600,6,'⬆️ 3F 키즈카페 · 4F 워터파크는 엘리베이터로','#ff7a59');
   photoBoothDraw(g);
   g.fillStyle='#e9d7c2';g.fillRect(0,440,S.W,30)});
- sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,550,40,104,150);act(S,{x:600,y:212,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:447,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});
+ sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,550,40,104,100);act(S,{x:600,y:212,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:447,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});
  addBot(S,'clean',botPath([[90,560],[460,560],[460,640],[90,640]],20));solid(S,56,0,270,200);act(S,{x:190,y:228,r:64,label:'📸 포토 스튜디오 (소품 쓰고 찍기)',fn:()=>photoStudio()});prop(S,RINGL,330,112,44,130,242);solid(S,342,232,20,10);prop(S,PROPTBL,10,186,90,60,244);solid(S,16,222,78,20);
  [['boutique','LUMI 부티크','👗','#b0476a',['👗','👚','👜'],60],['shoes','스텝 슈즈','👟','#3d5a80',['👟','👠','🥾'],340],['toys','토이 아일랜드','🧸','#e09f3e',['🧸','🚂','🤖'],620]].forEach(([id,n,ic,c,gd,x])=>{
   prop(S,shopFrontCv(220,n,ic,c,gd),x,270,220,160,430);solid(S,x,300,220,126);portal(S,{x:x+110,y:452,to:id,label:ic+' '+n+' 들어가기',kind:'door'});S.taps.push({x,y:270,w:220,h:160,go:[x+110,454]})});
@@ -952,12 +953,21 @@ const SOFTBLK=cache(70,46,g=>{g.fillStyle='rgba(0,0,0,.1)';g.beginPath();g.ellip
 const SHOELOCK=cache(130,74,g=>{g.fillStyle='rgba(0,0,0,.12)';g.fillRect(4,68,124,6);g.fillStyle='#f1e3cf';rr(g,2,4,126,66,5);g.fill();for(let r=0;r<3;r++)for(let c=0;c<6;c++){g.fillStyle='#e0cdb2';g.fillRect(8+c*20,10+r*19,16,15);if((r*6+c)%3!==1){g.fillStyle=['#ff8787','#74c0fc','#ffd43b','#69db7c'][(r+c)%4];rr(g,10+c*20,19+r*19,12,5,2);g.fill()}}txt(g,'👟 신발장',65,3,7,'#8a6a4a',800)});
 const RCHAIR=cache(54,60,g=>{g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(27,56,22,3,0,0,7);g.fill();g.strokeStyle='#a0714f';g.lineWidth=3;g.beginPath();g.arc(27,-10,64,Math.PI*.38,Math.PI*.62);g.stroke();
  g.fillStyle='#c68b59';g.fillRect(8,8,6,40);g.fillRect(40,8,6,40);g.fillStyle='#f1e3cf';rr(g,10,6,34,22,5);g.fill();g.fillStyle='#e8d5b9';rr(g,8,30,38,10,4);g.fill();g.fillStyle='#d9b38c';for(let i=0;i<4;i++)g.fillRect(14+i*8,8,2,18)});
-function playTowerCv(){return cache(230,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(100,224,96,6,0,0,7);g.fill();
+function playTowerCv(){return cache(330,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(100,224,96,6,0,0,7);g.fill();
  const post=(x)=>{g.fillStyle='#4dabf7';g.fillRect(x,40,8,184);g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x+1,40,2,184)};[14,96,178].forEach(post);
  [[10,186,'#ffd8a8'],[10,120,'#d0bfff'],[10,60,'#b2f2bb']].forEach(([x,y,c])=>{g.fillStyle=c;rr(g,x,y,180,16,6);g.fill();g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x,y+12,180,4)});
  g.strokeStyle='rgba(73,80,87,.45)';g.lineWidth=1;for(let x=22;x<96;x+=8){g.beginPath();g.moveTo(x,76);g.lineTo(x,120);g.moveTo(x+82,136);g.lineTo(x+82,186);g.stroke()}for(let y=80;y<120;y+=8){g.beginPath();g.moveTo(22,y);g.lineTo(96,y);g.stroke()}for(let y=140;y<186;y+=8){g.beginPath();g.moveTo(104,y);g.lineTo(178,y);g.stroke()}
  g.fillStyle='#ff8787';g.beginPath();g.moveTo(6,62);g.lineTo(100,10);g.lineTo(194,62);g.closePath();g.fill();g.fillStyle='#ffc9c9';g.beginPath();g.moveTo(20,60);g.lineTo(100,18);g.lineTo(180,60);g.closePath();g.fill();
- g.strokeStyle='#f783ac';g.lineWidth=16;g.lineCap='round';g.beginPath();g.moveTo(186,70);g.bezierCurveTo(240,90,200,170,222,214);g.stroke();g.strokeStyle='#fcc2d7';g.lineWidth=6;g.beginPath();g.moveTo(186,66);g.bezierCurveTo(236,88,198,168,218,210);g.stroke();
+ // 미끄럼틀: 보라 층에서 볼풀 쪽으로 완만하게(약 37°) 내려가는 넓은 판 + 난간 + 받침 기둥
+ const sl=(dy)=>{g.beginPath();g.moveTo(184,118+dy);g.lineTo(202,118+dy);g.quadraticCurveTo(212,118+dy,219,125+dy);g.lineTo(290,204+dy);g.quadraticCurveTo(299,213+dy,310,213+dy);g.lineTo(320,213+dy)};
+ g.lineCap='round';g.strokeStyle='#4dabf7';g.lineWidth=6;[[250,164]].forEach(([x,y])=>{g.beginPath();g.moveTo(x,y+6);g.lineTo(x,214);g.stroke()});g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;[[250,164]].forEach(([x,y])=>{g.beginPath();g.moveTo(x-1.5,y+8);g.lineTo(x-1.5,212);g.stroke()});
+ g.lineJoin='round';g.strokeStyle='#e64980';g.lineWidth=18;sl(2);g.stroke();
+ g.strokeStyle='#f783ac';g.lineWidth=14;sl(0);g.stroke();
+ g.strokeStyle='#fcc2d7';g.lineWidth=5;sl(-1);g.stroke();
+ g.strokeStyle='#d6336c';g.lineWidth=3.5;sl(-9);g.stroke();
+ g.strokeStyle='#d6336c';g.lineWidth=2.4;[[196,118],[238,144],[272,186],[308,213]].forEach(([x,y])=>{g.beginPath();g.moveTo(x,y-9);g.lineTo(x,y-4);g.stroke()});
+ g.strokeStyle='#ffd43b';g.lineWidth=4;g.beginPath();g.moveTo(188,120);g.lineTo(188,100);g.moveTo(204,120);g.lineTo(204,100);g.stroke();g.beginPath();g.moveTo(186,100);g.quadraticCurveTo(196,92,206,100);g.stroke();
+ g.lineCap='butt';g.lineJoin='miter';
  g.fillStyle='#fff';rr(g,52,26,96,18,9);g.fill();txt(g,'🧗 정글짐',100,39,10,'#e64980',900)})}
 (()=>{const S=scene('kids',{name:'루미 키즈카페',ic:'🧸',kind:'cafe',meet:true,W:1100,H:880,wallH:170,title:'🧸 루미나 3층 · 키즈카페',cap:10,moods:['🧸','🎈','😊','🥰'],food:['☕','🧃','🍪'],menu:[['☕','아메리카노','엄마 아빠 커피',4500],['🧃','사과 주스','아이 주스',3500],['🍪','쿠키 세트','아이 간식',4000],['🍰','딸기 케이크','함께 나눠 먹기',6500]]});
  groundOf(S,1.5,g=>{g.fillStyle='#f6f1ea';g.fillRect(0,170,S.W,S.H-170);for(let y=170;y<S.H;y+=40)for(let x=0;x<S.W;x+=40){g.fillStyle=(((x/40|0)+((y-170)/40|0))%2)?'#f3ede4':'#f8f4ee';g.fillRect(x,y,40,40)}
@@ -980,12 +990,12 @@ function playTowerCv(){return cache(230,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.
   // 존 표지
   signPill(g,350,196,'🧗 정글짐 · 볼풀','#4dabf7');signPill(g,615,386,'🤸 트램펄린','#37b24d');signPill(g,880,196,'🎮 게임 존','#7950f2');signPill(g,210,566,'👶 영유아존 · 흔들말','#f59f00');signPill(g,880,566,'☕ 부모 라운지','#f76707');
   doorMat(g,550,S.H-14,'출입구')});
- sideWalls(S,170);solid(S,552,62,104,150);act(S,{x:602,y:234,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
+ sideWalls(S,170);solid(S,552,62,104,108);act(S,{x:602,y:234,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
  S.ell=[[270,435,144,58],[545,465,54,22],[685,465,54,22]];
  // 정글짐
- prop(S,playTowerCv(),40,170,230,230,392);solid(S,48,370,196,22);
+ prop(S,playTowerCv(),40,170,330,230,392);solid(S,48,370,196,22);
  act(S,{x:270,y:520,r:60,label:'🟡 볼풀에서 놀아 주기',fn:()=>{toast('🟡 공을 던지며 까르르 웃어요');say(ME,'🟡 받아라~!',2.4)}});
- act(S,{x:140,y:412,r:46,label:'🧗 정글짐 구경하기',fn:()=>{toast('🧗 아이들이 그물을 타고 올라가 튜브 미끄럼틀로 쓩!');say(ME,'👏 조심조심!',2.2)}});
+ act(S,{x:140,y:412,r:46,label:'🧗 정글짐 구경하기',fn:()=>{toast('🧗 아이들이 그물을 타고 올라가 미끄럼틀로 쓩!');say(ME,'👏 조심조심!',2.2)}});
  act(S,{x:615,y:530,r:50,label:'🤸 트램펄린 응원하기',fn:()=>{toast('🤸 높이 높이! 아이들이 점프해요');say(ME,'📣 점프!',2.2)}});
  // 게임 존
  [[710,'#7950f2','🏎️','레이싱'],[790,'#e64980','🥁','드럼'],[870,'#1098ad','💃','댄스']].forEach(([x,c,ic,n])=>{prop(S,arcadeCv(c,ic,n),x,196,72,114,310);solid(S,x+6,286,60,22)});
@@ -1021,6 +1031,137 @@ function playTowerCv(){return cache(230,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.
  addBot(S,'k:'+K[33],botPath([[420,560],[660,560],[660,600],[420,600]],30));
  staff(S,'toys',430,520,'🧸 키즈 선생님',{free:1});staff(S,'barista',985,614,'☕ 라운지 직원');staff(S,'clerk',685,814,'🎟️ 입장 안내');
  S.spawn=[602,262]})();
+/* 4F 워터파크 */
+function slideTowerCv(){return cache(260,240,g=>{ // 파도풀로 내려가는 워터 슬라이드 (완만한 S자 물길)
+ g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(64,232,58,6,0,0,7);g.fill();
+ // 기둥 · 계단
+ g.fillStyle='#339af0';[14,100].forEach(x=>{g.fillRect(x,44,8,188);g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x+1,44,2,188);g.fillStyle='#339af0'});
+ g.strokeStyle='#1c7ed6';g.lineWidth=3;g.beginPath();g.moveTo(22,70);g.lineTo(100,120);g.moveTo(22,120);g.lineTo(100,70);g.moveTo(22,160);g.lineTo(100,200);g.moveTo(22,200);g.lineTo(100,160);g.stroke();
+ g.fillStyle='#fff';for(let i=0;i<9;i++){rr(g,26+i*8,214-i*19,22,5,2);g.fill()}
+ g.strokeStyle='#e7f5ff';g.lineWidth=2.4;g.beginPath();g.moveTo(28,210);g.lineTo(96,52);g.stroke();
+ // 꼭대기 · 차양
+ g.fillStyle='#74c0fc';rr(g,6,40,110,12,5);g.fill();g.fillStyle='rgba(0,0,0,.1)';g.fillRect(6,48,110,4);
+ g.strokeStyle='#fff';g.lineWidth=2;for(let x=12;x<116;x+=10){g.beginPath();g.moveTo(x,40);g.lineTo(x,28);g.stroke()}g.beginPath();g.moveTo(8,28);g.lineTo(116,28);g.stroke();
+ [0,1,2,3,4,5].forEach(i=>{g.fillStyle=i%2?'#fff':'#ff6b6b';g.beginPath();g.moveTo(2+i*20,14);g.lineTo(22+i*20,14);g.lineTo(18+i*20,2);g.lineTo(8+i*20,2);g.closePath();g.fill()});
+ g.fillStyle='#ff6b6b';g.fillRect(60,-2,2,6);
+ // 받침 기둥
+ g.strokeStyle='#4dabf7';g.lineWidth=5;g.lineCap='round';[[176,64,200],[230,104,192],[150,128,206],[140,176,209]].forEach(([x,y,b])=>{g.beginPath();g.moveTo(x,y+8);g.lineTo(x,b);g.stroke()});
+ // 물길: 꼭대기에서 오른쪽으로 내려가 크게 돌고, 다시 왼쪽 아래로 파도풀에 착수
+ const path=()=>{g.beginPath();g.moveTo(104,46);g.bezierCurveTo(160,48,226,62,236,98);g.bezierCurveTo(244,130,176,124,148,140);g.bezierCurveTo(118,158,140,192,184,214)};
+ g.lineJoin='round';g.lineCap='round';
+ g.strokeStyle='#f08c00';g.lineWidth=24;path();g.stroke();
+ g.strokeStyle='#ffd43b';g.lineWidth=19;path();g.stroke();
+ g.strokeStyle='#fff3bf';g.lineWidth=11;path();g.stroke();
+ g.strokeStyle='#74c0fc';g.lineWidth=5;g.setLineDash([10,7]);path();g.stroke();g.setLineDash([]);
+ g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.6;path();g.stroke();
+ // 착수 물보라
+ g.fillStyle='rgba(255,255,255,.85)';[[190,222,5],[200,216,3.6],[180,226,3.4],[206,226,2.6],[194,210,2.4]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+ g.fillStyle='#fff';rr(g,6,60,110,18,9);g.fill();txt(g,'🌀 워터 슬라이드',61,73,10,'#1c7ed6',900)})}
+const MUSHFT=cache(110,120,g=>{ // 유아풀 버섯 분수
+ g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(55,112,44,8,0,0,7);g.fill();
+ g.fillStyle='#fff4e6';rr(g,47,48,16,66,6);g.fill();g.fillStyle='rgba(0,0,0,.06)';g.fillRect(57,50,5,62);
+ g.strokeStyle='rgba(165,216,255,.9)';g.lineWidth=2;for(let i=0;i<9;i++){const x=12+i*10.7;g.beginPath();g.moveTo(x,44);g.quadraticCurveTo(x+(x<55?-4:4),80,x+(x<55?-6:6),110);g.stroke()}
+ g.fillStyle='#ff6b6b';g.beginPath();g.moveTo(4,46);g.quadraticCurveTo(8,6,55,4);g.quadraticCurveTo(102,6,106,46);g.quadraticCurveTo(55,56,4,46);g.fill();
+ g.fillStyle='#fff';[[30,26,7],[58,16,6],[82,30,7],[46,38,4.5],[72,42,4],[18,40,3.6],[94,42,3.4]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+ g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(36,16,14,5,-.3,0,7);g.fill()});
+const GUARDCH=cache(60,110,g=>{ // 안전요원 의자
+ g.fillStyle='rgba(0,0,0,.14)';g.beginPath();g.ellipse(30,106,24,4,0,0,7);g.fill();
+ g.strokeStyle='#f1f3f5';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(10,104);g.lineTo(18,40);g.moveTo(50,104);g.lineTo(42,40);g.stroke();
+ g.strokeStyle='#ced4da';g.lineWidth=3;[60,76,92].forEach(y=>{g.beginPath();g.moveTo(14,y);g.lineTo(46,y);g.stroke()});
+ g.fillStyle='#fa5252';rr(g,12,30,36,12,3);g.fill();g.fillStyle='#fff';rr(g,14,8,32,24,4);g.fill();g.fillStyle='#fa5252';g.fillRect(14,14,32,6);
+ g.strokeStyle='#ff8787';g.lineWidth=5;g.beginPath();g.arc(50,70,8,0,7);g.stroke();g.strokeStyle='#fff';g.lineWidth=5;g.setLineDash([6,6]);g.beginPath();g.arc(50,70,8,0,7);g.stroke();g.setLineDash([])});
+function loungerCv(col){return cache(110,110,g=>{ // 선베드 + 파라솔
+ g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(40,104,34,5,0,0,7);g.fill();
+ g.fillStyle='#fff';rr(g,8,86,62,8,3);g.fill();g.fillStyle=col;rr(g,12,82,54,7,3);g.fill();
+ g.fillStyle='#fff';g.save();g.translate(14,84);g.rotate(-.55);rr(g,-2,-20,12,22,3);g.fill();g.fillStyle=col;rr(g,0,-18,8,18,3);g.fill();g.restore();
+ g.fillStyle='#dee2e6';g.fillRect(12,94,3,10);g.fillRect(62,94,3,10);
+ g.fillStyle='#fff';rr(g,34,80,26,6,3);g.fill();g.fillStyle='rgba(0,0,0,.06)';g.fillRect(34,84,26,2);
+ g.strokeStyle='#868e96';g.lineWidth=2.4;g.beginPath();g.moveTo(70,104);g.lineTo(70,22);g.stroke();
+ [0,1,2,3,4,5].forEach(i=>{g.fillStyle=i%2?'#fff':col;g.beginPath();g.moveTo(70,10);g.lineTo(34+i*12,30);g.lineTo(46+i*12,30);g.closePath();g.fill()});
+ g.fillStyle='rgba(0,0,0,.08)';g.beginPath();g.moveTo(34,30);g.quadraticCurveTo(70,36,106,30);g.lineTo(106,32);g.quadraticCurveTo(70,38,34,32);g.fill();
+ g.fillStyle=col;g.beginPath();g.arc(70,9,2.4,0,7);g.fill()})}
+const TOWELSH=cache(110,80,g=>{g.fillStyle='rgba(0,0,0,.12)';g.fillRect(4,74,102,6);g.fillStyle='#e9d8b8';rr(g,2,8,106,68,5);g.fill();g.fillStyle='#d4bf96';[30,52].forEach(y=>g.fillRect(6,y,98,3));
+ const C=['#ff8787','#74c0fc','#ffd43b','#69db7c','#f783ac','#fff'];for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=10+c*16,y=14+r*22;g.fillStyle=C[(r*2+c)%6];g.beginPath();g.arc(x+6,y+8,7,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=1;g.beginPath();g.arc(x+6,y+8,3.4,0,7);g.stroke()}
+ g.fillStyle='#fff';rr(g,20,0,70,14,7);g.fill();txt(g,'🧺 수건',55,11,8,'#8a6a4a',800)});
+const PALMPOT=cache(70,120,g=>{g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(35,116,22,4,0,0,7);g.fill();g.fillStyle='#e8d5b9';g.beginPath();g.moveTo(18,94);g.lineTo(52,94);g.lineTo(47,116);g.lineTo(23,116);g.closePath();g.fill();g.fillStyle='#d9c3a0';g.fillRect(17,92,36,5);
+ g.strokeStyle='#a0714f';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(35,94);g.quadraticCurveTo(40,60,33,34);g.stroke();
+ [[-30,-2],[-22,-16],[0,-22],[22,-16],[30,0],[-14,10],[14,10]].forEach(([dx,dy])=>{g.strokeStyle='#37b24d';g.lineWidth=6;g.beginPath();g.moveTo(33,34);g.quadraticCurveTo(33+dx*.5,34+dy-10,33+dx,40+dy);g.stroke()});
+ g.fillStyle='#8a5a2a';g.beginPath();g.arc(30,38,3,0,7);g.arc(37,39,3,0,7);g.fill()});
+function swimDraw(id,x,y,t,flip,mode){const im=IMG[id]&&IMG[id].fr;if(!im||!im.complete)return;const s=SC*.58,w=64*s,h=72*s;const deep=mode==='s'?.2:.5,bob=Math.sin(t*2.2+x*.05)*1.6*s;
+ g.save();g.beginPath();g.rect(x-w,y-h*1.4,w*2,h*1.4);g.clip();g.translate(x,y+h*deep+bob);if(flip)g.scale(-1,1);g.drawImage(im,-w/2,-h*.922,w,h);g.restore();
+ if(mode==='u'){g.lineWidth=6*s;g.strokeStyle='#ff6b6b';g.beginPath();g.ellipse(x,y-2*s,17*s,6*s,0,0,7);g.stroke();g.strokeStyle='#fff';g.setLineDash([7*s,7*s]);g.beginPath();g.ellipse(x,y-2*s,17*s,6*s,0,0,7);g.stroke();g.setLineDash([])}
+ g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.4*s;const p=(t*.8+x*.01)%1;g.beginPath();g.ellipse(x,y,(12+p*10)*s,(3.6+p*3)*s,0,0,7);g.stroke()}
+(()=>{const S=scene('wpark',{name:'루미 워터파크',ic:'🏊',kind:'cafe',meet:true,W:1100,H:900,wallH:170,title:'🏊 루미나 4층 · 워터파크',cap:12,moods:['🏊','💦','😎','🥰'],food:['🍹','🍦','🌭'],menu:[['🍹','망고 스무디','시원한 열대 과일',5500],['🍦','소프트 아이스크림','바닐라 · 딸기',3500],['🌭','핫도그','수영하고 출출할 때',4500],['🍟','감자튀김','바삭바삭 한 봉지',4000]]});
+ const WP={x:300,y:450,rx:245,ry:108},KP={x:860,y:430,rx:160,ry:64},SP={x:940,y:660,rx:82,ry:36};
+ groundOf(S,1.5,g=>{g.fillStyle='#eef6f6';g.fillRect(0,170,S.W,S.H-170);for(let y=170;y<S.H;y+=36)for(let x=0;x<S.W;x+=36){g.fillStyle=(((x/36|0)+((y-170)/36|0))%2)?'#e6f2f3':'#f1f8f8';g.fillRect(x,y,36,36)}
+  g.strokeStyle='rgba(120,170,180,.18)';g.lineWidth=1;for(let y=170;y<S.H;y+=36){g.beginPath();g.moveTo(0,y);g.lineTo(S.W,y);g.stroke()}for(let x=0;x<S.W;x+=36){g.beginPath();g.moveTo(x,170);g.lineTo(x,S.H);g.stroke()}
+  backWall(g,S.W,170,'#dff3fb',g=>{const sk=g.createLinearGradient(0,0,0,160);sk.addColorStop(0,'#74c7f5');sk.addColorStop(1,'#d7f2ff');g.fillStyle=sk;g.fillRect(0,0,S.W,160);
+   g.fillStyle='#ffe066';g.beginPath();g.arc(930,46,20,0,7);g.fill();g.fillStyle='rgba(255,224,102,.25)';g.beginPath();g.arc(930,46,32,0,7);g.fill();
+   [[120,40],[420,30],[760,52],[1020,30]].forEach(([x,y])=>{g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.arc(x,y,11,0,7);g.arc(x+13,y-6,14,0,7);g.arc(x+28,y,11,0,7);g.fill()});
+   g.fillStyle='#2f9e44';g.globalAlpha=.35;[[60,160,60],[250,160,46],[700,160,54],[1050,160,62]].forEach(([x,b,t])=>{g.fillRect(x-2,b-t,4,t);[-1,1].forEach(d=>{g.beginPath();g.ellipse(x+d*12,b-t,16,5,d*.5,0,7);g.fill()});g.beginPath();g.ellipse(x,b-t-4,6,12,0,0,7);g.fill()});g.globalAlpha=1;
+   g.fillStyle='#fff';for(let x=0;x<=S.W;x+=110)g.fillRect(x-3,0,6,160);g.fillRect(0,78,S.W,4);g.fillStyle='rgba(255,255,255,.22)';for(let x=10;x<S.W;x+=110){g.beginPath();g.moveTo(x+16,0);g.lineTo(x+40,0);g.lineTo(x+14,78);g.lineTo(x,78);g.closePath();g.fill()}
+   g.fillStyle='#fff';rr(g,220,94,240,52,26);g.fill();g.strokeStyle='#74c0fc';g.lineWidth=2;rr(g,220,94,240,52,26);g.stroke();txt(g,'LUMI WATERPARK',340,120,18,'#1c7ed6',900);txt(g,'🌊 4F · 파도풀 · 슬라이드 · 스파',340,138,9,'#4dabf7',800);
+   g.fillStyle='#4dabf7';g.fillRect(0,162,S.W,8)});
+  sideWallDraw(g,S.W,S.H,'#cdeaf3');elevDraw(g,560,70,'4F');
+  // 파도풀
+  const pool=(P,deep,shal,edge)=>{g.fillStyle='rgba(0,0,0,.08)';g.beginPath();g.ellipse(P.x,P.y+6,P.rx+16,P.ry+10,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(P.x,P.y,P.rx+14,P.ry+9,0,0,7);g.fill();
+   g.fillStyle=edge;g.beginPath();g.ellipse(P.x,P.y,P.rx+4,P.ry+3,0,0,7);g.fill();
+   const gr=g.createLinearGradient(0,P.y-P.ry,0,P.y+P.ry);gr.addColorStop(0,deep);gr.addColorStop(1,shal);g.fillStyle=gr;g.beginPath();g.ellipse(P.x,P.y+2,P.rx,P.ry,0,0,7);g.fill();
+   g.save();g.beginPath();g.ellipse(P.x,P.y+2,P.rx,P.ry,0,0,7);g.clip();g.fillStyle='rgba(0,0,0,.07)';g.beginPath();g.ellipse(P.x,P.y-P.ry+4,P.rx,14,0,0,7);g.fill();
+    g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=1.2;for(let i=0;i<70;i++){const a=(i*137.5)%360*Math.PI/180,r=Math.sqrt((i*.6180339)%1);const cx=P.x+Math.cos(a)*P.rx*.9*r,cy=P.y+Math.sin(a)*P.ry*.85*r;g.beginPath();g.moveTo(cx-7,cy);g.quadraticCurveTo(cx-3,cy-3,cx,cy);g.quadraticCurveTo(cx+4,cy+3,cx+8,cy);g.stroke()}g.restore()};
+  pool(WP,'#1c8fd6','#63d2f7','#a5e3f5');
+  g.save();g.beginPath();g.ellipse(WP.x,WP.y+2,WP.rx,WP.ry,0,0,7);g.clip();const sand=g.createLinearGradient(0,WP.y+40,0,WP.y+WP.ry);sand.addColorStop(0,'rgba(255,236,190,0)');sand.addColorStop(1,'rgba(255,236,190,.55)');g.fillStyle=sand;g.fillRect(WP.x-WP.rx,WP.y+40,WP.rx*2,WP.ry);g.restore();
+  g.fillStyle='#1c7ed6';g.font='800 9px '+FONT;g.textAlign='center';g.fillText('1.4m',WP.x-120,WP.y-WP.ry-1);g.fillText('1.4m',WP.x+120,WP.y-WP.ry-1);g.fillText('0.6m',WP.x,WP.y+WP.ry+8);
+  g.strokeStyle='#ced4da';g.lineWidth=3;[WP.x+WP.rx-34,WP.x+WP.rx-20].forEach(x=>{g.beginPath();g.moveTo(x,WP.y-46);g.quadraticCurveTo(x+4,WP.y-60,x+10,WP.y-56);g.moveTo(x,WP.y-46);g.lineTo(x,WP.y-18);g.stroke()});g.lineWidth=2;[WP.y-40,WP.y-32,WP.y-24].forEach(y=>{g.beginPath();g.moveTo(WP.x+WP.rx-34,y);g.lineTo(WP.x+WP.rx-20,y);g.stroke()});
+  // 유아풀 · 스파
+  pool(KP,'#5fd0f2','#a8ecfb','#d0f4fb');
+  [[760,420],[945,452],[820,466]].forEach(([x,y],i)=>{g.fillStyle='#ffd43b';g.beginPath();g.ellipse(x,y,8,5,0,0,7);g.fill();g.beginPath();g.arc(x+5,y-5,4,0,7);g.fill();g.fillStyle='#f76707';g.beginPath();g.moveTo(x+8.5,y-5.5);g.lineTo(x+12,y-4.6);g.lineTo(x+8.5,y-3.8);g.fill();g.fillStyle='#222';g.beginPath();g.arc(x+6,y-6,.9,0,7);g.fill()});
+  g.fillStyle='rgba(0,0,0,.08)';g.beginPath();g.ellipse(SP.x,SP.y+6,SP.rx+18,SP.ry+11,0,0,7);g.fill();g.fillStyle='#b08968';g.beginPath();g.ellipse(SP.x,SP.y,SP.rx+14,SP.ry+9,0,0,7);g.fill();g.strokeStyle='#ddb892';g.lineWidth=1;for(let a=0;a<6.28;a+=.26){g.beginPath();g.moveTo(SP.x+Math.cos(a)*(SP.rx+1),SP.y+Math.sin(a)*(SP.ry+1));g.lineTo(SP.x+Math.cos(a)*(SP.rx+14),SP.y+Math.sin(a)*(SP.ry+9));g.stroke()}
+  const sg=g.createLinearGradient(0,SP.y-SP.ry,0,SP.y+SP.ry);sg.addColorStop(0,'#38b2c8');sg.addColorStop(1,'#8be0ec');g.fillStyle=sg;g.beginPath();g.ellipse(SP.x,SP.y+1,SP.rx,SP.ry,0,0,7);g.fill();
+  // 표지
+  signPill(g,300,300,'🌊 파도풀','#1c7ed6');signPill(g,860,296,'💦 유아풀 · 버섯 분수','#15aabf');signPill(g,940,590,'♨️ 스파','#a0714f');signPill(g,250,612,'🏖️ 선베드','#f08c00');signPill(g,650,574,'🍹 스낵바','#0ca678');
+  doorMat(g,550,S.H-14,'출입구')});
+ sideWalls(S,170);solid(S,552,62,104,108);act(S,{x:602,y:234,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
+ S.ell=[[WP.x,WP.y,WP.rx-6,WP.ry-6],[KP.x,KP.y,KP.rx-8,KP.ry-6],[SP.x,SP.y,SP.rx-4,SP.ry-4]];
+ // 슬라이드 · 안전요원
+ prop(S,slideTowerCv(),16,150,260,240,386);solid(S,26,364,102,24);
+ prop(S,GUARDCH,548,372,60,110,480);solid(S,556,462,44,14);staff(S,'guard',628,478,'🛟 안전요원');
+ prop(S,MUSHFT,KP.x-55,KP.y-100,110,120,KP.y+20);
+ // 선베드
+ [['#ff8787',40,630],['#4dabf7',140,646],['#ffd43b',240,630],['#69db7c',340,646],['#f783ac',60,744],['#4dabf7',180,760],['#ffa94d',300,744]].forEach(([c,x,y])=>{prop(S,loungerCv(c),x,y,110,110,y+104);seat(S,x+34,y+94,-14)});
+ S.seatAct={label:'🍹 주문',fn:()=>order(S)};
+ // 스낵바
+ prop(S,counterCv(170,'#0ca678','#e6fcf5'),566,600,170,70,670);solid(S,566,612,170,56);prop(S,cache(130,28,g=>{g.fillStyle='#fff';rr(g,2,2,126,22,8);g.fill();txt(g,'🍹 스낵바',65,18,11,'#0ca678')}),586,578,130,28,671);
+ staff(S,'vendor',651,614,'🍹 스낵바 직원');act(S,{x:651,y:700,r:46,label:'🍹 스낵바에서 주문',fn:()=>order(S)});
+ trayStation(S,748,628,794,646);
+ tableSet(S,560,780,'#fff',true,'#63e6be');tableSet(S,700,800,'#fff',true,'#ffd43b');
+ // 수건 · 화분
+ prop(S,TOWELSH,380,810,110,80,888);solid(S,382,866,106,20);act(S,{x:435,y:880,r:40,label:'🧺 수건 받기',fn:()=>{toast('🧺 보송보송한 수건을 받았어요');say(ME,'😊 감사합니다!',2)}});
+ [[1010,190],[1010,770],[460,190]].forEach(([x,y])=>{prop(S,PALMPOT,x,y,70,120,y+116);solid(S,x+20,y+100,30,16)});
+ // 놀거리
+ act(S,{x:300,y:584,r:70,label:'🌊 파도풀에서 수영하기',fn:()=>{toast('🌊 파도가 출렁! 시원하게 한 바퀴 헤엄쳤어요');say(ME,'🏊 풍덩!',2.2)}});
+ act(S,{x:100,y:408,r:46,label:'🌀 워터 슬라이드 타기',fn:()=>{toast('🌀 빙글빙글 내려가 파도풀로 풍덩! 🌊');say(ME,'😆 꺄아~!',2.4)}});
+ act(S,{x:860,y:520,r:60,label:'💦 유아풀에서 물놀이',fn:()=>{toast('💦 버섯 분수 아래서 물벼락! 아이들이 까르르');say(ME,'💦 시원해!',2.2)}});
+ act(S,{x:940,y:720,r:50,label:'♨️ 스파에서 몸 녹이기',fn:()=>{toast('♨️ 보글보글 따뜻해요… 피로가 싹 풀려요');say(ME,'😌 아~ 좋다',2.4)}});
+ // 움직이는 물결 · 튜브 · 분수 물방울 · 스파 거품
+ S.fxFloor=(g2,t)=>{const E=(P,f)=>{const [sx,sy]=w2s(P.x,P.y+2);g2.save();g2.beginPath();g2.ellipse(sx,sy,P.rx*SC,P.ry*SC,0,0,7);g2.clip();f(sx,sy);g2.restore()};
+  E(WP,(sx,sy)=>{for(let k=0;k<4;k++){const ph=((t*.12+k/4)%1);const yy=sy-WP.ry*SC+ph*WP.ry*2*SC;g2.strokeStyle=`rgba(255,255,255,${.5*Math.sin(ph*Math.PI)})`;g2.lineWidth=2.2*SC;g2.beginPath();for(let x=-WP.rx;x<=WP.rx;x+=12){const X=sx+x*SC,Y=yy+Math.sin(x*.05+t*2+k)*3*SC;x===-WP.rx?g2.moveTo(X,Y):g2.lineTo(X,Y)}g2.stroke()}
+   [[-150,-30,'#ff6b6b'],[70,20,'#ffd43b'],[150,-50,'#69db7c']].forEach(([dx,dy,c],i)=>{const x=sx+(dx+Math.sin(t*.4+i*2)*18)*SC,y=sy+(dy+Math.sin(t*1.3+i)*3)*SC;g2.lineWidth=6*SC;g2.strokeStyle=c;g2.beginPath();g2.ellipse(x,y,13*SC,5*SC,0,0,7);g2.stroke();g2.strokeStyle='rgba(255,255,255,.55)';g2.lineWidth=1.6*SC;g2.beginPath();g2.ellipse(x-3*SC,y-2*SC,6*SC,1.6*SC,0,Math.PI,0);g2.stroke()})});
+  E(KP,(sx,sy)=>{for(let k=0;k<3;k++){const ph=((t*.4+k/3)%1);g2.strokeStyle=`rgba(255,255,255,${.55*(1-ph)})`;g2.lineWidth=1.6*SC;g2.beginPath();g2.ellipse(sx,sy-12*SC,(40+ph*90)*SC,(12+ph*30)*SC,0,0,7);g2.stroke()}});
+  {const [fx,fy]=w2s(KP.x,KP.y-58);g2.fillStyle='rgba(208,240,255,.9)';for(let i=0;i<16;i++){const a=i/16*Math.PI*2,ph=((t*.9+i*.37)%1);const x=fx+Math.cos(a)*(44+ph*14)*SC,y=fy+(ph*ph*60-4)*SC+Math.sin(a)*8*SC;g2.beginPath();g2.arc(x,y,1.8*SC,0,7);g2.fill()}}
+  E(SP,(sx,sy)=>{g2.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<22;i++){const a=i*2.4,r=((i*.37)%1),ph=((t*.8+i*.13)%1);const x=sx+Math.cos(a)*SP.rx*.8*r*SC,y=sy+Math.sin(a)*SP.ry*.7*r*SC-ph*6*SC;g2.globalAlpha=1-ph;g2.beginPath();g2.arc(x,y,(1.4+ph*2)*SC,0,7);g2.fill()}g2.globalAlpha=1});
+  {const [x,y]=w2s(SP.x,SP.y-20);for(let i=0;i<3;i++){const ph=((t*.25+i/3)%1);g2.fillStyle=`rgba(255,255,255,${.25*(1-ph)})`;g2.beginPath();g2.ellipse(x+(i-1)*24*SC+Math.sin(t+i)*4*SC,y-ph*40*SC,(10+ph*8)*SC,(6+ph*5)*SC,0,0,7);g2.fill()}}};
+ // 수영하는 사람들 · 슬라이드 타는 아이
+ const K=CH.map(c=>c.id);
+ addBot(S,'w:'+K[2],t=>{const a=t*.25;return [WP.x+Math.cos(a)*150,WP.y+Math.sin(a)*56,Math.sin(a)>0?-1:1,0]});
+ addBot(S,'u:'+K[9],t=>{const a=-t*.18+1.5;return [WP.x+Math.cos(a)*90,WP.y+Math.sin(a)*34,Math.sin(a)>0?1:-1,0]});
+ addBot(S,'w:'+K[15],t=>[WP.x-60+Math.sin(t*.5)*40,WP.y+40,Math.cos(t*.5)>0?1:-1,0]);
+ addBot(S,'u:'+K[21],t=>[WP.x+120+Math.sin(t*.3)*20,WP.y-20+Math.cos(t*.3)*10,-1,0]);
+ addBot(S,'s:'+K[6],t=>{const a=t*.6;return [KP.x+Math.cos(a)*100,KP.y+14+Math.sin(a)*30,Math.sin(a)>0?-1:1,0]});
+ addBot(S,'s:'+K[12],t=>[KP.x-70+Math.sin(t*1.4)*6,KP.y+24,1,0]);addBot(S,'s:'+K[18],t=>[KP.x+80,KP.y+20+Math.sin(t*1.8)*3,-1,0]);
+ addBot(S,'w:'+K[26],t=>[SP.x-34,SP.y+6,1,0]);addBot(S,'w:'+K[29],t=>[SP.x+30,SP.y+2,-1,0]);
+ {const sp=[[120,196],[163,200],[203,209],[235,225],[252,248],[246,266],[222,275],[191,281],[164,290],[151,306],[154,326],[172,346],[200,364]];addBot(S,'k:'+K[32%K.length],t=>{const c=(t*.16)%1;if(c<.35)return [60+c*100,196,1,Math.abs(Math.sin(t*6))*2];const k=Math.min(1,(c-.35)/.35)*(sp.length-1),i=Math.floor(k),f=k-i,a=sp[i],b=sp[Math.min(i+1,sp.length-1)];if(c<.7)return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,b[0]>=a[0]?1:-1,0];return [-999,-999,1,0]})}
+ S.spawn=[602,262]})();
 /* B2·B3 주차장 */
 function carCv(col){return cache(76,52,g=>{g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(38,48,34,4,0,0,7);g.fill();g.fillStyle=col;rr(g,6,14,64,30,9);g.fill();g.fillStyle='rgba(255,255,255,.18)';rr(g,10,16,56,6,3);g.fill();
  g.fillStyle='#2b3440';rr(g,14,4,48,16,6);g.fill();g.fillStyle='#8fb3cc';rr(g,17,6,42,11,4);g.fill();g.fillStyle='#fff8d6';g.beginPath();g.ellipse(16,32,5,3.4,0,0,7);g.ellipse(60,32,5,3.4,0,0,7);g.fill();
@@ -1028,12 +1169,12 @@ function carCv(col){return cache(76,52,g=>{g.fillStyle='rgba(0,0,0,.2)';g.beginP
 function makePark(id,fl){const S=scene(id,{name:'루미나 주차장 '+fl,ic:'🅿️',kind:'park',W:900,H:620,wallH:130,title:'🅿️ 루미나 '+fl+' 주차장',cap:6,noChat:true});
  groundOf(S,1.4,g=>{g.fillStyle='#8e9398';g.fillRect(0,0,S.W,S.H);for(let i=0;i<600;i++){g.fillStyle=i%2?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)';g.fillRect((i*137)%S.W,130+(i*71)%(S.H-130),3,2)}
   backWall(g,S.W,130,'#cfd3d6',g=>{g.fillStyle='#ffd43b';g.fillRect(0,110,S.W,10);for(let x=0;x<S.W;x+=40){g.fillStyle='#212529';g.beginPath();g.moveTo(x,110);g.lineTo(x+20,110);g.lineTo(x+10,120);g.lineTo(x-10,120);g.closePath();g.fill()}
-   g.fillStyle='#1f6feb';rr(g,40,22,96,70,8);g.fill();txt(g,'P',88,72,46,'#fff',900);txt(g,fl,88,88,11,'#dbe8ff',800);signPill(g,250,44,'🚪 EXIT 출구 →','#0e8a4a');signPill(g,680,44,'🛗 엘리베이터 · 1F 정문 · 3F 키즈카페','#1f2a3a')});
+   g.fillStyle='#1f6feb';rr(g,40,22,96,70,8);g.fill();txt(g,'P',88,72,46,'#fff',900);txt(g,fl,88,88,11,'#dbe8ff',800);signPill(g,250,44,'🚪 EXIT 출구 →','#0e8a4a');signPill(g,680,44,'🛗 엘리베이터 · 1F 정문 · 3F 키즈카페 · 4F 워터파크','#1f2a3a')});
   elevDraw(g,420,36,fl);
   g.strokeStyle='#f1f3f5';g.lineWidth=3;for(let x=40;x<S.W-40;x+=96){g.beginPath();g.moveTo(x,170);g.lineTo(x,270);g.moveTo(x,470);g.lineTo(x,580);g.stroke()}
   g.fillStyle='#ffd43b';for(let x=60;x<S.W;x+=70)g.fillRect(x,368,36,4);txt(g,'➡ EXIT',760,400,16,'rgba(255,255,255,.8)',900);txt(g,'⬅ 천천히',150,400,14,'rgba(255,255,255,.7)',900);
   [[230,300],[620,300],[230,450],[620,450]].forEach(([x,y])=>{g.fillStyle='#b9bec3';g.fillRect(x-14,y-60,28,60);g.fillStyle='#ffd43b';g.fillRect(x-14,y-26,28,8);txt(g,fl,x,y-36,11,'#1f6feb',900)})});
- sideWalls(S,130);solid(S,412,28,104,150);act(S,{x:462,y:200,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
+ sideWalls(S,130);solid(S,412,28,104,102);act(S,{x:462,y:200,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
  const CC=['#e03131','#1c7ed6','#f8f9fa','#212529','#868e96','#f08c00','#2f9e44','#ae3ec9'];
  for(let i=0;i<8;i++){const x=40+i*96+10;if(i===4)continue;prop(S,carCv(CC[(i*3+fl.length)%8]),x,176,76,52,228);solid(S,x+4,188,68,36)}
  for(let i=0;i<8;i++){const x=40+i*96+10;if(i===2||i===6)continue;prop(S,carCv(CC[(i*5+1)%8]),x,520,76,52,572);solid(S,x+4,532,68,36)}
@@ -1041,7 +1182,7 @@ function makePark(id,fl){const S=scene(id,{name:'루미나 주차장 '+fl,ic:'�
  act(S,{x:300,y:360,r:70,label:'🚗 내 차 찾기',fn:()=>{toast('🚗 삑삑! '+fl+' 기둥 근처에 세워 둔 차를 찾았어요');say(ME,'🔑 찾았다!',2.2)}});
  S.spawn=[462,226]}
 makePark('p2','B2');makePark('p3','B3');
-function robotAsk(){sheet(`<h2>🤖 안내 로봇 루미<button class="x" data-close>✕</button></h2><div class="sub">안녕하세요! 무엇이든 물어보세요. 😊</div><div class="menu">${[['🧸','키즈카페는 어디예요?','3층이에요! 엘리베이터를 타고 3F를 누르세요. 볼풀·미끄럼틀·트램펄린이 있어요.'],['🚻','화장실은요?','층마다 비상구 EXIT 옆에 있어요. 1층은 왼쪽 벽이에요.'],['🍜','배고파요','지하 1층 푸드코트로 가세요. 다 드신 식판은 퇴식구에 놓아 주세요.'],['🅿️','주차장은?','B2·B3가 주차장이에요. 엘리베이터로 바로 가요.'],['🎁','오늘의 추천은?','2층 포토 스튜디오에서 꽃 화관 쓰고 새해 사진 어때요? 1층 ROSÉE 립스틱도 인기예요!']].map(([ic,q,a],i)=>`<button data-q="${i}"><i>${ic}</i><span><b>${q}</b><small>눌러서 물어보기</small></span></button>`).join('')}</div>`);
+function robotAsk(){sheet(`<h2>🤖 안내 로봇 루미<button class="x" data-close>✕</button></h2><div class="sub">안녕하세요! 무엇이든 물어보세요. 😊</div><div class="menu">${[['🧸','키즈카페는 어디예요?','3층이에요! 엘리베이터를 타고 3F를 누르세요. 볼풀·미끄럼틀·트램펄린이 있어요.'],['🏊','수영장도 있어요?','4층 워터파크예요! 파도풀·워터 슬라이드·유아풀·스파가 있어요. 엘리베이터에서 4F를 누르세요.'],['🚻','화장실은요?','층마다 비상구 EXIT 옆에 있어요. 1층은 왼쪽 벽이에요.'],['🍜','배고파요','지하 1층 푸드코트로 가세요. 다 드신 식판은 퇴식구에 놓아 주세요.'],['🅿️','주차장은?','B2·B3가 주차장이에요. 엘리베이터로 바로 가요.'],['🎁','오늘의 추천은?','2층 포토 스튜디오에서 꽃 화관 쓰고 새해 사진 어때요? 1층 ROSÉE 립스틱도 인기예요!']].map(([ic,q,a],i)=>`<button data-q="${i}"><i>${ic}</i><span><b>${q}</b><small>눌러서 물어보기</small></span></button>`).join('')}</div>`);
  const A=['3층이에요! 엘리베이터를 타고 3F를 누르세요 🧸','층마다 비상구 EXIT 옆에 있어요 🚻','지하 1층 푸드코트로 가세요 🍜 다 드신 식판은 퇴식구에!','B2·B3가 주차장이에요 🅿️ 엘리베이터로 바로 가요','2층 포토 스튜디오에서 새해 사진 어때요? 📸'];
  $('panel').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{closeSheet();toast('🤖 루미: '+A[+b.dataset.q])})}
 
@@ -1719,7 +1860,7 @@ function frameBody(now){const dt=Math.min(.05,(now-T0)/1000);T0=now;clock+=dt;fp
    if(p.sipT>0){if(p.tray&&p.seat&&p.seat.tbl){const tb=p.seat.tbl,fx=p.seat.x+(tb[0]-p.seat.x)*.42,fy=tb[1]-3;L.push({y:tb[1]+15,f:()=>{const [a,b]=w2s(fx,fy);foodDraw(a,b,'',1,1)}})}}else if(p.seat&&p.seat.tbl){const tb=p.seat.tbl,fx=p.seat.x+(tb[0]-p.seat.x)*.42,fy=tb[1]-3;L.push({y:tb[1]+15,f:()=>{const [a,b]=w2s(fx,fy);foodDraw(a,b,FD,1,p.tray)}})}
    else L.push({y:p.y+.01,f:()=>{const bob=Math.abs(Math.sin(p.ph))*2.4*p.walk;p.tray?foodDraw(sx,sy-26*SC-bob*SC,FD,0,1):foodDraw(sx+(p.dir<0&&p.walk>.2&&p.side?-19:19)*SC,sy-24*SC-bob*SC,FD,0)}})}});
  (S.dyn||[]).forEach(d=>{const [sx,sy]=w2s(d.x,d.y);if(sx<-140||sx>W+140||sy<-320||sy>H+160)return;L.push({y:d.base,f:()=>d.f(sx,sy)})});
- (S.bots||[]).forEach(bt=>{const r=bt.pos(clock);const [sx,sy]=w2s(r[0],r[1]);if(sx<-80||sx>W+80||sy<-40||sy>H+120)return;L.push({y:r[1],f:()=>bt.kind[0]==='k'?kidDraw(bt.kind.slice(2),sx,sy,clock,r[3]||0,r[2]<0):robotDraw(bt.kind,sx,sy,clock)})});
+ (S.bots||[]).forEach(bt=>{const r=bt.pos(clock);const [sx,sy]=w2s(r[0],r[1]);if(sx<-80||sx>W+80||sy<-40||sy>H+120)return;L.push({y:r[1],f:()=>bt.kind[0]==='k'?kidDraw(bt.kind.slice(2),sx,sy,clock,r[3]||0,r[2]<0):'wus'.includes(bt.kind[0])&&bt.kind[1]===':'?swimDraw(bt.kind.slice(2),sx,sy,clock,r[2]<0,bt.kind[0]):robotDraw(bt.kind,sx,sy,clock)})});
  L.sort((a,b)=>a.y-b.y);L.forEach(o=>{try{o.f()}catch(e){FERR(e)}});
  if(S.fxTop)S.fxTop(g,clock);
  if(S.kind!=='out'&&S.vg){g.fillStyle=S.vg;g.fillRect(0,0,W,H)}
@@ -1751,8 +1892,8 @@ function goScene(to,x,y,ok){if(busy)return;if(ME&&ME.tray&&ME.food&&to!==ME.sc&&
   if(to==='hall'){camFocus={x:T.W/2,y:680,t:1.8};cam.x=T.W/2;cam.y=680}
   setTimeout(()=>{$('fade').classList.remove('on');busy=false;if(to==='hall')setTimeout(()=>toast('🎶 새해 음악회가 한창이에요 · 빈자리에 앉아 보세요'),400);const f=PPL.filter(p=>p.follow).length;if(f)toast(`🚶 친구 ${f}명과 함께 ${T.name}에 왔어요`);loveEnter(to);if(T.staff)setTimeout(()=>staffSay(T.staff[0],pick(['어서 오세요! 😊','반가워요, 어서 오세요!','안녕하세요! 편하게 보세요 🙂'])),500)},120)},300)}
 function usePortal(o){goScene(o.to,o.tx,o.ty)}
-function fitTtl(){const e=$('ttl');if(!e)return;e.style.fontSize='';let f=16;const mn=LG==='ko'?12.5:11;while(f>mn&&e.scrollWidth>e.clientWidth+1){f-=.5;e.style.fontSize=f+'px'}}
-function updTop(){const S=CUR();const te=$('ttl');const tt=TR(S.title);if(te.textContent!==tt||!te.dataset.f){te.textContent=tt;te.dataset.f=1;fitTtl()}else if(te.scrollWidth>te.clientWidth+1&&parseFloat(te.style.fontSize||16)>(LG==='ko'?12.5:11))fitTtl();$('here').textContent=scenePop(S.id)}
+function fitTtl(){const e=$('ttl');if(!e)return;const ov=()=>{if(e.scrollWidth>e.clientWidth)return true;const r=document.createRange();r.selectNodeContents(e);const cs=getComputedStyle(e);return r.getBoundingClientRect().width>e.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+.01};const run=()=>{e.style.fontSize='';let f=16;const mn=LG==='ko'?12.5:10;while(f>mn&&ov()){f-=.5;e.style.fontSize=f+'px'}};run();if(ov()){const m=e.textContent.match(/^(\S+\s)(\S+)\s(\S.* · .+)$/);if(m){e.textContent=m[1]+m[3];run()}else{const m2=e.textContent.match(/^(\S+\s)([^\d\s]+)(\d+\S*\s?[・·].+)$/);if(m2){e.textContent=m2[1]+m2[3];run()}}}}
+function updTop(){const S=CUR();const te=$('ttl');const tt=TR(S.title);if(te.dataset.t!==tt||!te.dataset.f){te.dataset.t=tt;te.textContent=tt;te.dataset.f=1;fitTtl()}else if(te.scrollWidth>te.clientWidth&&parseFloat(te.style.fontSize||16)>(LG==='ko'?12.5:10))fitTtl();$('here').textContent=scenePop(S.id)}
 setInterval(()=>{if(ME)updTop()},1000);addEventListener('resize',()=>setTimeout(fitTtl,50));
 
 /* ───────── 주문 · 구경 · 먹기 ───────── */
@@ -1850,7 +1991,7 @@ function openFriends(){const list=[...FR].map(id=>PPL.find(p=>p.c.id===id)).filt
  $('panel').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{closeSheet();visit(PPL.find(p=>p.c.id===b.dataset.v))});
  $('panel').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{closeSheet();callFriend(PPL.find(p=>p.c.id===b.dataset.c))});
  $('panel').querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{closeSheet();const p=MP.P.get(b.dataset.rc);if(p)mpCall(p)})}
-const PL_LIST=[['plaza','광화문광장','🏛️'],['hall','세종문화회관 대극장','🎭'],['book','책방 오늘','📚'],['cafe','달빛 로스터리','☕'],['rest','소담 한식당','🍚'],['cvs','편의점 루미24','🏪'],['palace','경복궁 근정전','🏯'],['flower','꽃다방 플라워','💐'],['optical','맑은안경','👓'],['d1','루미나 백화점 1층','🛍️'],['d2','백화점 2층 패션','👗'],['boutique','LUMI 부티크 (2층)','👗'],['shoes','스텝 슈즈 (2층)','👟'],['toys','토이 아일랜드 (2층)','🧸'],['b1','백화점 B1 푸드코트','🍜'],['kids','백화점 3층 키즈카페','🧸'],['p2','백화점 B2 주차장','🅿️'],['cafe2','구름 커피','☕'],['chick','바삭바삭 치킨','🍗'],['karaoke','노래방 별빛','🎤'],['bakery','밀담 베이커리','🥐'],['arc','광화문 지하상가','🚇']];
+const PL_LIST=[['plaza','광화문광장','🏛️'],['hall','세종문화회관 대극장','🎭'],['book','책방 오늘','📚'],['cafe','달빛 로스터리','☕'],['rest','소담 한식당','🍚'],['cvs','편의점 루미24','🏪'],['palace','경복궁 근정전','🏯'],['flower','꽃다방 플라워','💐'],['optical','맑은안경','👓'],['d1','루미나 백화점 1층','🛍️'],['d2','백화점 2층 패션','👗'],['boutique','LUMI 부티크 (2층)','👗'],['shoes','스텝 슈즈 (2층)','👟'],['toys','토이 아일랜드 (2층)','🧸'],['b1','백화점 B1 푸드코트','🍜'],['kids','백화점 3층 키즈카페','🧸'],['wpark','백화점 4층 워터파크','🏊'],['p2','백화점 B2 주차장','🅿️'],['cafe2','구름 커피','☕'],['chick','바삭바삭 치킨','🍗'],['karaoke','노래방 별빛','🎤'],['bakery','밀담 베이커리','🥐'],['arc','광화문 지하상가','🚇']];
 function openPlaces(){sheet(`<h2>📍 갈 수 있는 곳<button class="x" data-close>✕</button></h2><div class="sub">누르면 바로 가요. 같이 다니는 친구도 함께 와요. 🤝 표시가 있는 곳에서 친구 신청을 할 수 있어요.</div>`+PL_LIST.map(([id,n,ic])=>`<div class="row"><div class="ic">${ic}</div><div class="t"><b>${n}${ME.sc===id?' · 지금 여기':''}</b><small>${SCN[id].meet?'🤝 친구 만들기 · ':''}${scenePop(id)}명 있어요${[...FR].some(f=>{const p=PPL.find(q=>q.c.id===f);return p&&p.sc===id})?' · 💗 친구 있음':''}</small></div><button class="go" data-g="${id}">가기</button></div>`).join(''));
  $('panel').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeSheet();if(b.dataset.g!==ME.sc)goScene(b.dataset.g)})}
 $('bF').onclick=openFriends;$('tk').onclick=()=>tokShop();$('mn').onclick=()=>moneyInfo();$('bBag').onclick=()=>openBag();$('bP').onclick=openPlaces;$('bMe').onclick=()=>openMe();
@@ -1980,12 +2121,12 @@ function elevDraw(g,x,y,fl){const w=84,h=92;g.fillStyle='#8c939b';g.fillRect(x-4
 function exitDraw(g,x,y){const w=54,h=92;g.fillStyle='#6d747c';g.fillRect(x-3,y-3,w+6,h+3);g.fillStyle='#dfe3e6';g.fillRect(x,y,w,h);g.fillStyle='#c4cad0';g.fillRect(x+4,y+4,w-8,h-4);g.fillStyle='#8a9198';g.fillRect(x+w-12,y+h/2,6,3);
  signPill(g,x+w/2,y-24,'🏃 비상구 EXIT','#0e8a4a');
  signPill(g,x+w/2,y+20,'🚻 화장실','#3d5a80','#fff',8.5)}
-function dirBoard(g,x,y){const w=214,h=88;g.fillStyle='rgba(60,40,80,.12)';rr(g,x+1.5,y+2.5,w,h,4);g.fill();g.fillStyle='#fbf8f3';rr(g,x,y,w,h,4);g.fill();g.strokeStyle='#cdbb98';g.lineWidth=1;rr(g,x+3,y+3,w-6,h-6,3);g.stroke();
+function dirBoard(g,x,y){const w=214,h=100;g.fillStyle='rgba(60,40,80,.12)';rr(g,x+1.5,y+2.5,w,h,4);g.fill();g.fillStyle='#fbf8f3';rr(g,x,y,w,h,4);g.fill();g.strokeStyle='#cdbb98';g.lineWidth=1;rr(g,x+3,y+3,w-6,h-6,3);g.stroke();
  g.save();g.font='italic 600 9px '+FONT_SERIF;g.fillStyle='#8a7350';g.textAlign='center';g.fillText('Floor Guide',x+w/2,y+13);g.restore();g.fillStyle='#cdbb98';g.fillRect(x+w/2-34,y+15.5,68,.7);
- [['3F','키즈카페 · 놀이터 · 부모 라운지'],['2F','패션 · 신발 · 장난감 · 포토 스튜디오'],['1F','화장품 · 향수 · 시계 · 가방 · 루미 카페'],['B1','푸드코트 · 퇴식구 · 지하상가 연결'],['B2·B3','주차장']].forEach(([f,s],i0)=>{const i=i0===2?1:i0===1?-1:2;const yy=y+20+i0*12.6;if(i===1){g.fillStyle='#efe6f7';g.fillRect(x+6,yy-1,w-12,12)}g.fillStyle='#e6dccb';g.fillRect(x+8,yy+11.4,w-16,.6);txt(g,f,x+23,yy+8.4,7.4,i===1?'#5b3a7a':'#3a3346',900);txt(g,s,x+44,yy+8.4,6.8,i===1?'#5b3a7a':'#5c566a',700,'left')});
+ [['4F','워터파크 · 파도풀 · 슬라이드 · 스파'],['3F','키즈카페 · 놀이터 · 부모 라운지'],['2F','패션 · 신발 · 장난감 · 포토 스튜디오'],['1F','화장품 · 향수 · 시계 · 가방 · 루미 카페'],['B1','푸드코트 · 퇴식구 · 지하상가 연결'],['B2·B3','주차장']].forEach(([f,s],i0)=>{const i=f==='1F'?1:2;const yy=y+20+i0*12.6;if(i===1){g.fillStyle='#efe6f7';g.fillRect(x+6,yy-1,w-12,12)}g.fillStyle='#e6dccb';g.fillRect(x+8,yy+11.4,w-16,.6);txt(g,f,x+23,yy+8.4,7.4,i===1?'#5b3a7a':'#3a3346',900);txt(g,s,x+44,yy+8.4,6.8,i===1?'#5b3a7a':'#5c566a',700,'left')});
  txt(g,'● 지금 계신 곳 · 1F',x+w-9,y+h-5.5,6,'#7b5cff',800,'right')}
-const ELEV={kids:[602,234],d2:[600,210],d1:[600,210],b1:[760,288],p2:[462,198],p3:[462,198]};
-function elevator(){const here=ME.sc;const F=[['kids','3F','키즈카페 · 놀이터'],['d2','2F','패션 · 신발 · 장난감 · 포토'],['d1','1F','화장품 · 향수 · 시계 · 가방'],['b1','B1','푸드코트 · 지하상가'],['p2','B2','주차장'],['p3','B3','주차장']];
+const ELEV={wpark:[602,234],kids:[602,234],d2:[600,210],d1:[600,210],b1:[760,288],p2:[462,198],p3:[462,198]};
+function elevator(){const here=ME.sc;const F=[['wpark','4F','워터파크 · 수영장'],['kids','3F','키즈카페 · 놀이터'],['d2','2F','패션 · 신발 · 장난감 · 포토'],['d1','1F','화장품 · 향수 · 시계 · 가방'],['b1','B1','푸드코트 · 지하상가'],['p2','B2','주차장'],['p3','B3','주차장']];
  sheet(`<h2>🛗 엘리베이터<button class="x" data-close>✕</button></h2><div class="sub">가고 싶은 층을 눌러요.</div><div class="menu">${F.map(([id,f,s])=>`<button data-el="${id}" ${id===here?'disabled style="opacity:.55"':''}><i style="font-style:normal;font-weight:900">${f}</i><span><b>${f}${id===here?' · 지금 여기':''}</b><small>${s}</small></span></button>`).join('')}</div>`);
  $('panel').querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{const id=b.dataset.el;if(id===here)return;closeSheet();toast('🛗 띵동! '+F.find(f=>f[0]===id)[1]+' 문이 열려요');const p=ELEV[id];goScene(id,p[0],p[1]+26)})}
 
@@ -2080,7 +2221,7 @@ function block(p){p.blocked=true;p.follow=false;if(p.seat)standUp(p);FR.delete(p
 let pickId=CH[hashN(String(Date.now()))%CH.length].id;
 function drawPick(){$('pickg').innerHTML=CH.map(c=>`<button data-p="${c.id}" class="${c.id===pickId?'on':''}"><img src="${c.fr}" alt=""><span>${c.f} ${esc(c.n)}</span></button>`).join('');$('pickg').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickId=b.dataset.p;drawPick()})}
 drawPick();
-const START=[['plaza',7],['palace',4],['optical',1],['hall',3],['book',2],['cafe',2],['flower',2],['bakery',2],['karaoke',2],['rest',2],['b1',3],['boutique',1],['shoes',1],['toys',1],['d1',2],['chick',2],['cafe2',1],['cvs',1],['d2',1],['arc',1],['kids',3],['p2',1]];
+const START=[['plaza',7],['palace',4],['optical',1],['hall',3],['book',2],['cafe',2],['flower',2],['bakery',2],['karaoke',2],['rest',2],['b1',3],['boutique',1],['shoes',1],['toys',1],['d1',2],['chick',2],['cafe2',1],['cvs',1],['d2',1],['arc',1],['kids',3],['wpark',2],['p2',1]];
 $('enter').onclick=()=>{if($('enter').tagName==='A')return;
  $('intro').style.display='none';
  if(!PPL.length){let k=0;START.forEach(([id,n])=>{for(let i=0;i<n&&k<CH.length;i++,k++){const S=SCN[id];const [x,y]=freeSpot(S);const p=mk(CH[k],id,x,y);PPL.push(p);if(S.kind!=='out'&&Math.random()<.6){const fs=S.seats.filter(s=>!s.by);if(fs.length){sitDown(p,pick(fs));p.wait=rnd(6,20)}}}});while(k<CH.length){const [x,y]=freeSpot(P);PPL.push(mk(CH[k++],'plaza',x,y))}
@@ -2095,7 +2236,7 @@ const GUIDE=`<div class="gd">
  <div class="gs"><i>🏛️</i><div><b>광장 둘러보기</b><small>화면을 끌면 걸어요. 광화문·경복궁·종로 거리·백화점·지하상가·카페·책방·노래방·꽃집까지 들어갈 수 있어요. 📍 「장소」로 바로 이동도 돼요.</small></div></div>
  <div class="gs"><i>🤝</i><div><b>친구 사귀기</b><small><b>친구는 🟢 실제로 접속한 사람끼리만</b> 맺어요. 접속자 목록에서 <b>👋 만나기</b>를 누르면 그 사람 옆으로 가고, <b>🤝 친구 신청</b>을 바로 보낼 수 있어요(상대가 수락·거절). 🤖 AI 주민과는 인사만 나눠요.</small></div></div>
  <div class="gs"><i>🎁</i><div><b>친구 혜택</b><small>실제 친구 3명 💎10 · 5명 💎20 · 10명 💎50 (한 번씩). 친구 집 놀러 가기·방명록, 📣 부르기로 친구를 내 옆에 불러요. 같이 사진도 찍어요.</small></div></div>
- <div class="gs"><i>🛍️</i><div><b>쇼핑</b><small>루미나 백화점 B1 푸드코트 · 1F 화장품·향수·시계·가방 · 2F 패션·신발·포토 스튜디오 · 3F 키즈카페 · B2·B3 주차장. 지하상가·안경점도 있어요. 입어 보고 마음에 들면 사요.</small></div></div>
+ <div class="gs"><i>🛍️</i><div><b>쇼핑</b><small>루미나 백화점 B1 푸드코트 · 1F 화장품·향수·시계·가방 · 2F 패션·신발·포토 스튜디오 · 3F 키즈카페 · 4F 워터파크 · B2·B3 주차장. 지하상가·안경점도 있어요. 입어 보고 마음에 들면 사요.</small></div></div>
  <div class="gs"><i>💎</i><div><b>토큰 · 결제</b><small>옷·액세서리·소품은 <b>내 게임 토큰</b>으로 사요. 산 옷은 <b>MAKE LIFE 옷장</b>에 바로 들어가요. 백화점에선 LUMINA 카드로 결제하고 LUMI 포인트 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤 <b>게임 토큰 상점</b>에서 평소처럼 충전해요.</small></div></div>
  <div class="gs"><i>💰</i><div><b>돈</b><small>카페·식당·노점 음식, 한복 대여, 꽃다발은 게임 통장의 돈으로 내요.</small></div></div>
  <div class="gs"><i>🧺</i><div><b>보관함 · 수집 마일리지</b><small>산 물건은 손에 들고 다니다 「보관함에 넣기」. 입지 않아도 모은 종류 수로 5·10·20·30·50종마다 💎 선물.</small></div></div>
@@ -2113,7 +2254,11 @@ const MLQ=/[?&]ml=1/.test(location.search)&&window.parent!==window;
 // 정식 주소에서 게임 밖으로 바로 열면: 연습 모드(가짜 토큰·결제 흉내) 대신 게임에서 들어오라고 안내
 if(!MLQ&&/(^|\.)makelife\.onrender\.com$/.test(location.hostname)){try{document.title='MAKE LIFE · 만남의 광장';const it=document.querySelector('#intro .in');it.innerHTML='<div class="k">MAKE LIFE · 만남의 광장</div><h1>광장은 게임 안에서 열려요</h1><p>MAKE LIFE 게임의 🏛️ 만남의 광장 버튼으로 들어와 주세요. 내 캐릭터·돈·토큰·옷장이 그대로 이어져요.</p><a class="btn" id="enter" href="/" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:18px;flex:none;height:52px;min-height:0">🎮 MAKE LIFE 열기</a>';it.style.cssText+=';display:flex;flex-direction:column;justify-content:center;min-height:78vh;text-align:center';const pr=$('proto');if(pr)pr.style.display='none'}catch(e){}}
 function mlPost(m){try{window.parent.postMessage(Object.assign({plz:1},m),'*')}catch(e){}}
-function wonKR(n){n=Math.round(n);const neg=n<0;n=Math.abs(n);if(n<10000)return (neg?'-':'')+n.toLocaleString()+'원';const U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];let s='',r=n;let parts=0;for(const [v,u] of U){if(r>=v&&parts<2){const q=Math.floor(r/v);s+=(s?' ':'')+q.toLocaleString()+u;r-=q*v;parts++}else if(parts)parts=2}return (neg?'-':'')+s+' 원'}
+function wonX(n){n=Math.floor(n);const neg=n<0;n=Math.abs(n);let s=null;const CJ={ja:[['兆',1e12],['億',1e8],['万',1e4]],zh:[['兆',1e12],['亿',1e8],['万',1e4]],tw:[['兆',1e12],['億',1e8],['萬',1e4]]}[LG];
+ if(CJ){for(const [u,v] of CJ)if(n>=v){const q=n/v;s=(q>=100?Math.floor(q).toLocaleString('en'):(+q.toFixed(q>=10?1:2)).toString())+u;break}if(!s)s=n.toLocaleString('en');s=LG==='ja'?s+'ウォン':'₩'+s}
+ else{const L={de:'de-DE',fr:'fr-FR',es:'es-ES',it:'it-IT',pt:'pt-BR',ru:'ru-RU',pl:'pl-PL',nl:'nl-NL',el:'el-GR',tr:'tr-TR',id:'id-ID',vi:'vi-VN'}[LG]||'en';if(n>=1e4)for(const [u,v] of [['T',1e12],['B',1e9],['M',1e6],['K',1e3]])if(n>=v){const q=n/v;s=(q>=100?Math.floor(q).toLocaleString(L):(+q.toFixed(q>=10?1:2)).toLocaleString(L,{maximumFractionDigits:2}))+u;break}if(!s)s=n.toLocaleString(L);s='₩'+s}
+ return (neg?'-':'')+s}
+function wonKR(n){if(LG!=='ko')return wonX(n);n=Math.round(n);const neg=n<0;n=Math.abs(n);if(n<10000)return (neg?'-':'')+n.toLocaleString()+'원';const U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];let s='',r=n;let parts=0;for(const [v,u] of U){if(r>=v&&parts<2){const q=Math.floor(r/v);s+=(s?' ':'')+q.toLocaleString()+u;r-=q*v;parts++}else if(parts)parts=2}return (neg?'-':'')+s+' 원'}
 /* 광장 이름표 국기 = 실제 사는 나라(기기 지역 설정), 없으면 게임 언어로 */
 function myFlag(gl){const RG={ko:'KR',ja:'JP',zh:'CN',tw:'TW',ru:'RU',fr:'FR',de:'DE',it:'IT',ar:'AE',es:'ES',pt:'BR',id:'ID',vi:'VN',th:'TH',tr:'TR',hi:'IN',pl:'PL',ms:'MY',nl:'NL',el:'GR',en:'US'};let r=null;try{const L=(navigator.languages&&navigator.languages[0])||navigator.language||'';const m=L.match(/^([a-z]{2,3})(?:-[A-Za-z]{4})?-([A-Z]{2})\b/);if(m)r=m[2];else{const l=L.slice(0,2).toLowerCase();r=RG[l]||null}}catch(e){}if(!r)r=RG[gl||LG]||null;if(!r||!/^[A-Z]{2}$/.test(r))return null;return String.fromCodePoint(...[...r].map(ch=>127397+ch.charCodeAt(0)))}
 function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz||{};['goods','got'].forEach(k=>{MLZ[k]=MLZ[k]||{}});MLZ.lp=MLZ.lp||0;MLZ.bags=MLZ.bags||[];MLZ.fr=MLZ.fr||[];MLZ.rf=MLZ.rf||{};
