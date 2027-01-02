@@ -908,7 +908,7 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
  groundOf(S,1.6,g=>{floorPat(g,S.W,S.H,'marble');backWall(g,S.W,140,'#f3eaf7',g=>{txt(g,'LUMINA · 1F 화장품 · 향수 · 시계 · 가방',400,40,12,'#5b3a7a');g.fillStyle='#5b3a7a';g.fillRect(0,124,S.W,8)});sideWallDraw(g,S.W,S.H,'#e6dcef');
   drawEsc(g,720,60,120,150,'⬆️ 2층 패션');drawStairs(g,60,60,120,150,'down','⬇️ B1 푸드코트');doorMat(g,450,S.H-14,'정문');signPill(g,780,40,'⬆️ 에스컬레이터 · 2F','#2b2340');signPill(g,120,40,'⬇️ 계단 · B1 푸드코트','#2b2340');elevDraw(g,558,48,'1F');exitDraw(g,200,48);dirBoard(g,282,50);
   g.fillStyle='#e3d6ee';g.beginPath();g.ellipse(450,420,120,50,0,0,7);g.fill()});
- sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,60,60,120,132);solid(S,550,40,104,150);act(S,{x:600,y:212,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:392,y:200,r:42,label:'🗺️ 층별 안내 보기',fn:()=>toast('🗺️ 2F 패션·신발·장난감·포토 · 1F 화장품·향수·시계·가방 · B1 푸드코트')});act(S,{x:227,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});addBot(S,'guide',()=>[300,570,1]);solid(S,290,562,20,12);act(S,{x:300,y:600,r:46,label:'🤖 안내 로봇 루미에게 묻기',fn:()=>robotAsk()});addBot(S,'clean',botPath([[130,470],[330,470],[330,590],[130,590]],22));
+ sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,60,60,120,132);solid(S,550,40,104,100);act(S,{x:600,y:212,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:392,y:200,r:42,label:'🗺️ 층별 안내 보기',fn:()=>toast('🗺️ 2F 패션·신발·장난감·포토 · 1F 화장품·향수·시계·가방 · B1 푸드코트')});act(S,{x:227,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});addBot(S,'guide',()=>[300,570,1]);solid(S,290,562,20,12);act(S,{x:300,y:600,r:46,label:'🤖 안내 로봇 루미에게 묻기',fn:()=>robotAsk()});addBot(S,'clean',botPath([[130,470],[330,470],[330,590],[130,590]],22));
  [['cos','💄','ROSÉE 화장품',220,300,()=>goodsShop('💄 ROSÉE · 화장품','발라 보고 마음에 들면 사요.',['co_lip','co_cushion','co_cream','co_nail'])],['pf','🌸','AURA 향수',600,300,()=>goodsShop('🌸 AURA · 향수','시향해 보고 골라요.',['pf_cherry','pf_citrus','pf_night','pf_diff'])],['jw','⌚','TEMPO 시계·주얼리',220,540,()=>shop(['wrist','ring','neck','ear'],'⌚ TEMPO · 시계·주얼리')],['bag','👜','MAISON LUMI 가방',600,540,()=>shop(['hand'],'👜 MAISON LUMI · 가방')]].forEach(([k,ic,n,x,y,fn])=>{prop(S,deptCounterCv(k),x-85,y-122,170,122,y);solid(S,x-85,y-56,170,52);
   act(S,{x,y:y+26,label:ic+' '+n+' 둘러보기',fn})});
  prop(S,NYT,405,300,90,150,446);solid(S,420,420,60,26);
@@ -926,7 +926,7 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
   drawEsc(g,720,60,120,150,'⬇️ 1층으로');signPill(g,780,40,'⬇️ 에스컬레이터 · 1F','#8a4a2a');elevDraw(g,558,48,'2F');exitDraw(g,420,48);signPill(g,600,6,'⬆️ 3F 키즈카페 · 4F 워터파크는 엘리베이터로','#ff7a59');
   photoBoothDraw(g);
   g.fillStyle='#e9d7c2';g.fillRect(0,440,S.W,30)});
- sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,550,40,104,150);act(S,{x:600,y:212,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:447,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});
+ sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,550,40,104,100);act(S,{x:600,y:212,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:447,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});
  addBot(S,'clean',botPath([[90,560],[460,560],[460,640],[90,640]],20));solid(S,56,0,270,200);act(S,{x:190,y:228,r:64,label:'📸 포토 스튜디오 (소품 쓰고 찍기)',fn:()=>photoStudio()});prop(S,RINGL,330,112,44,130,242);solid(S,342,232,20,10);prop(S,PROPTBL,10,186,90,60,244);solid(S,16,222,78,20);
  [['boutique','LUMI 부티크','👗','#b0476a',['👗','👚','👜'],60],['shoes','스텝 슈즈','👟','#3d5a80',['👟','👠','🥾'],340],['toys','토이 아일랜드','🧸','#e09f3e',['🧸','🚂','🤖'],620]].forEach(([id,n,ic,c,gd,x])=>{
   prop(S,shopFrontCv(220,n,ic,c,gd),x,270,220,160,430);solid(S,x,300,220,126);portal(S,{x:x+110,y:452,to:id,label:ic+' '+n+' 들어가기',kind:'door'});S.taps.push({x,y:270,w:220,h:160,go:[x+110,454]})});
@@ -990,7 +990,7 @@ function playTowerCv(){return cache(330,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.
   // 존 표지
   signPill(g,350,196,'🧗 정글짐 · 볼풀','#4dabf7');signPill(g,615,386,'🤸 트램펄린','#37b24d');signPill(g,880,196,'🎮 게임 존','#7950f2');signPill(g,210,566,'👶 영유아존 · 흔들말','#f59f00');signPill(g,880,566,'☕ 부모 라운지','#f76707');
   doorMat(g,550,S.H-14,'출입구')});
- sideWalls(S,170);solid(S,552,62,104,150);act(S,{x:602,y:234,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
+ sideWalls(S,170);solid(S,552,62,104,108);act(S,{x:602,y:234,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
  S.ell=[[270,435,144,58],[545,465,54,22],[685,465,54,22]];
  // 정글짐
  prop(S,playTowerCv(),40,170,330,230,392);solid(S,48,370,196,22);
@@ -1121,7 +1121,7 @@ function swimDraw(id,x,y,t,flip,mode){const im=IMG[id]&&IMG[id].fr;if(!im||!im.c
   // 표지
   signPill(g,300,300,'🌊 파도풀','#1c7ed6');signPill(g,860,296,'💦 유아풀 · 버섯 분수','#15aabf');signPill(g,940,590,'♨️ 스파','#a0714f');signPill(g,250,612,'🏖️ 선베드','#f08c00');signPill(g,650,574,'🍹 스낵바','#0ca678');
   doorMat(g,550,S.H-14,'출입구')});
- sideWalls(S,170);solid(S,552,62,104,150);act(S,{x:602,y:234,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
+ sideWalls(S,170);solid(S,552,62,104,108);act(S,{x:602,y:234,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
  S.ell=[[WP.x,WP.y,WP.rx-6,WP.ry-6],[KP.x,KP.y,KP.rx-8,KP.ry-6],[SP.x,SP.y,SP.rx-4,SP.ry-4]];
  // 슬라이드 · 안전요원
  prop(S,slideTowerCv(),16,150,260,240,386);solid(S,26,364,102,24);
@@ -1174,7 +1174,7 @@ function makePark(id,fl){const S=scene(id,{name:'루미나 주차장 '+fl,ic:'�
   g.strokeStyle='#f1f3f5';g.lineWidth=3;for(let x=40;x<S.W-40;x+=96){g.beginPath();g.moveTo(x,170);g.lineTo(x,270);g.moveTo(x,470);g.lineTo(x,580);g.stroke()}
   g.fillStyle='#ffd43b';for(let x=60;x<S.W;x+=70)g.fillRect(x,368,36,4);txt(g,'➡ EXIT',760,400,16,'rgba(255,255,255,.8)',900);txt(g,'⬅ 천천히',150,400,14,'rgba(255,255,255,.7)',900);
   [[230,300],[620,300],[230,450],[620,450]].forEach(([x,y])=>{g.fillStyle='#b9bec3';g.fillRect(x-14,y-60,28,60);g.fillStyle='#ffd43b';g.fillRect(x-14,y-26,28,8);txt(g,fl,x,y-36,11,'#1f6feb',900)})});
- sideWalls(S,130);solid(S,412,28,104,150);act(S,{x:462,y:200,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
+ sideWalls(S,130);solid(S,412,28,104,102);act(S,{x:462,y:200,r:40,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
  const CC=['#e03131','#1c7ed6','#f8f9fa','#212529','#868e96','#f08c00','#2f9e44','#ae3ec9'];
  for(let i=0;i<8;i++){const x=40+i*96+10;if(i===4)continue;prop(S,carCv(CC[(i*3+fl.length)%8]),x,176,76,52,228);solid(S,x+4,188,68,36)}
  for(let i=0;i<8;i++){const x=40+i*96+10;if(i===2||i===6)continue;prop(S,carCv(CC[(i*5+1)%8]),x,520,76,52,572);solid(S,x+4,532,68,36)}
