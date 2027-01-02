@@ -28,7 +28,7 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 #dock button:active{background:#f1ebff}
 #dock .n{position:absolute;top:2px;right:6px;background:var(--pink);color:#fff;border-radius:99px;font-size:10px;min-width:17px;height:17px;line-height:17px;padding:0 4px}
 #acts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:3;flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw}
-#acts .spd{display:flex;align-items:center;gap:5px;background:#fff;border-radius:99px;padding:6px 8px 6px 12px;box-shadow:0 8px 24px #0002;animation:pop .25s}#acts .spd span{font-weight:800;font-size:13px;color:#5a4d7a;margin-right:2px}#acts .spd i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:#f1edff;color:#7b5cff;cursor:pointer}#acts .spd i.on{background:linear-gradient(135deg,#ff922b,#f03e3e);color:#fff;transform:scale(1.08)}#acts button{background:var(--lav);color:#fff;font-weight:800;font-size:14.5px;padding:12px 15px;border-radius:99px;box-shadow:0 8px 24px #7b5cff66;white-space:nowrap;animation:pop .25s}
+#panel .fgl{display:flex;flex-direction:column;gap:7px}#panel .fg{display:flex;gap:11px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid #ece6f6;border-radius:16px;padding:11px 12px;cursor:pointer}#panel .fg.on{background:linear-gradient(135deg,#f4efff,#fff7ea);border-color:#cdbdf5}#panel .fg i{flex:none;font-style:normal;font-weight:900;min-width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#2d2440;color:#e7c987;font-size:15px}#panel .fg.on i{background:#e7c987;color:#2d2440}#panel .fg span{display:flex;flex-direction:column;gap:3px;min-width:0}#panel .fg b{font-size:14.5px;color:#2b2340}#panel .fg em{font-style:normal;font-size:11px;background:#7b5cff;color:#fff;border-radius:99px;padding:1px 7px;margin-left:4px;vertical-align:2px}#panel .fg small{font-size:12px;color:#5c566a;line-height:1.45}#panel .fg u{text-decoration:none;font-size:11px;color:#9a8fb0}#acts .spd{display:flex;align-items:center;gap:5px;background:#fff;border-radius:99px;padding:6px 8px 6px 12px;box-shadow:0 8px 24px #0002;animation:pop .25s}#acts .spd span{font-weight:800;font-size:13px;color:#5a4d7a;margin-right:2px}#acts .spd i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:#f1edff;color:#7b5cff;cursor:pointer}#acts .spd i.on{background:linear-gradient(135deg,#ff922b,#f03e3e);color:#fff;transform:scale(1.08)}#acts button{background:var(--lav);color:#fff;font-weight:800;font-size:14.5px;padding:12px 15px;border-radius:99px;box-shadow:0 8px 24px #7b5cff66;white-space:nowrap;animation:pop .25s}
 #acts button.b2{background:#fff;color:var(--ink);box-shadow:0 6px 18px #2b234033}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
 #tryBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom));display:none;align-items:center;gap:6px;background:#fffffff5;border-radius:99px;padding:6px 6px 6px 14px;box-shadow:0 8px 24px #2b234033;z-index:4;font-size:13px;font-weight:700;white-space:nowrap}
@@ -909,13 +909,13 @@ makeRest('chick','바삭바삭 치킨','🍗','#fff1dc','#c8102e',[['🍗','후�
  groundOf(S,1.6,g=>{floorPat(g,S.W,S.H,'marble');backWall(g,S.W,140,'#f3eaf7',g=>{txt(g,'LUMINA · 1F 화장품 · 향수 · 시계 · 가방',400,40,12,'#5b3a7a');g.fillStyle='#5b3a7a';g.fillRect(0,124,S.W,8)});sideWallDraw(g,S.W,S.H,'#e6dcef');
   drawEsc(g,720,60,120,150,'⬆️ 2층 패션');drawStairs(g,60,60,120,150,'down','⬇️ B1 푸드코트');doorMat(g,450,S.H-14,'정문');signPill(g,780,40,'⬆️ 에스컬레이터 · 2F','#2b2340');signPill(g,120,40,'⬇️ 계단 · B1 푸드코트','#2b2340');elevDraw(g,558,48,'1F');exitDraw(g,200,48);dirBoard(g,282,50);
   g.fillStyle='#e3d6ee';g.beginPath();g.ellipse(450,420,120,50,0,0,7);g.fill()});
- sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,60,60,120,132);solid(S,550,40,104,100);act(S,{x:600,y:178,r:62,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:392,y:200,r:42,label:'🗺️ 층별 안내 보기',fn:()=>toast('🗺️ 2F 패션·신발·장난감·포토 · 1F 화장품·향수·시계·가방 · B1 푸드코트')});act(S,{x:227,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});addBot(S,'guide',()=>[300,570,1]);solid(S,290,562,20,12);act(S,{x:300,y:600,r:46,label:'🤖 안내 로봇 루미에게 묻기',fn:()=>robotAsk()});addBot(S,'clean',botPath([[130,470],[330,470],[330,590],[130,590]],22));
+ sideWalls(S,140);solid(S,0,0,S.W,60);solid(S,720,60,120,132);solid(S,60,60,120,132);solid(S,550,40,104,100);act(S,{x:600,y:178,r:62,label:'🛗 엘리베이터 타기',fn:()=>elevator()});act(S,{x:392,y:200,r:52,label:'🗺️ 층별 안내 보기',fn:()=>floorGuide()});act(S,{x:227,y:196,r:34,label:'🚻 화장실 다녀오기',fn:()=>{toast('🚻 화장실에 다녀왔어요');say(ME,'🧼 손 씻고 왔어요',2.4)}});addBot(S,'guide',()=>[300,570,1]);solid(S,290,562,20,12);act(S,{x:300,y:600,r:46,label:'🤖 안내 로봇 루미에게 묻기',fn:()=>robotAsk()});addBot(S,'clean',botPath([[130,470],[330,470],[330,590],[130,590]],22));
  [['cos','💄','ROSÉE 화장품',220,300,()=>goodsShop('💄 ROSÉE · 화장품','발라 보고 마음에 들면 사요.',['co_lip','co_cushion','co_cream','co_nail'])],['pf','🌸','AURA 향수',600,300,()=>goodsShop('🌸 AURA · 향수','시향해 보고 골라요.',['pf_cherry','pf_citrus','pf_night','pf_diff'])],['jw','⌚','TEMPO 시계·주얼리',220,540,()=>shop(['wrist','ring','neck','ear'],'⌚ TEMPO · 시계·주얼리')],['bag','👜','MAISON LUMI 가방',600,540,()=>shop(['hand'],'👜 MAISON LUMI · 가방')]].forEach(([k,ic,n,x,y,fn])=>{prop(S,deptCounterCv(k),x-85,y-122,170,122,y);solid(S,x-85,y-56,170,52);
   act(S,{x,y:y+26,label:ic+' '+n+' 둘러보기',fn})});
  prop(S,NYT,405,300,90,150,446);solid(S,420,420,60,26);
  benchSeats(S,370,500,140,3,'#5b3a7a',true);benchSeats(S,330,650,100,2,'#8a6aa8');benchSeats(S,470,650,100,2,'#8a6aa8');
  tableSet(S,90,650,'#fff',true,'#5b3a7a');tableSet(S,200,650,'#fff',true,'#5b3a7a');
- prop(S,counterCv(150,'#5b3a7a','#f3e3c8'),700,560,150,70,630);solid(S,700,572,150,56);prop(S,cache(120,30,g=>{g.fillStyle='#fff';rr(g,2,2,116,24,8);g.fill();txt(g,'☕ 루미 카페',60,19,12.5,'#5b3a7a')}),715,536,120,30,631);
+ prop(S,counterCv(150,'#5b3a7a','#f3e3c8'),700,560,150,70,630);solid(S,700,572,150,56);prop(S,shopSignCv(120,30,'☕ 루미 카페','#5b3a7a',12.5),715,536,120,30,631);
  const LC={ic:'☕',name:'루미 카페',kind:'cafe',get staff(){return SCN.d1.staff}};act(S,{x:775,y:660,r:50,label:'☕ 루미 카페 주문',fn:()=>order(LC)});
  S.moods=['🛍️','💄','✨','😊'];S.seatAct={label:'☕ 쉬기',fn:()=>{say(ME,'☕ 잠깐 쉬어요',2.6)}};
  portal(S,{x:780,y:220,to:'d2',tx:780,ty:240,label:'⬆️ 2층으로 올라가기',kind:'up'});
@@ -1010,12 +1010,12 @@ function playTowerCv(){return cache(330,230,g=>{g.fillStyle='rgba(0,0,0,.12)';g.
  // 소꿉놀이
  prop(S,PLAYHOUSE,440,570,210,160,726);solid(S,452,690,186,34);act(S,{x:545,y:752,r:50,label:'🏠 소꿉놀이 같이 하기',fn:()=>{toast('🏠 아이가 만든 요리를 맛봤어요 🍳 "맛있어요!"');say(ME,'😋 냠냠!',2.2)}});
  // 부모 라운지
- prop(S,counterCv(150,'#f76707','#fff4e6'),910,600,150,70,670);solid(S,910,612,150,56);prop(S,cache(120,28,g=>{g.fillStyle='#fff';rr(g,2,2,116,22,8);g.fill();txt(g,'☕ 라운지 카페',60,18,11,'#f76707')}),925,578,120,28,671);
+ prop(S,counterCv(150,'#f76707','#fff4e6'),910,600,150,70,670);solid(S,910,612,150,56);prop(S,shopSignCv(120,28,'☕ 라운지 카페','#f76707',11),925,578,120,28,671);
  trayStation(S,884,772,930,790);act(S,{x:985,y:700,r:46,label:'☕ 라운지에서 주문',fn:()=>order(S)});S.seatAct={label:'☕ 주문',fn:()=>order(S)};
  tableSet(S,740,650,'#fff',true,'#ffa8a8');tableSet(S,850,720,'#fff',true,'#74c0fc');
  prop(S,RCHAIR,720,722,54,60,752);seat(S,747,764,-14);prop(S,RCHAIR,980,722,54,60,752);seat(S,1007,764,-14);
  // 입구
- prop(S,SHOELOCK,370,790,130,74,862);solid(S,372,840,126,20);prop(S,counterCv(130,'#ffa8a8','#fff'),620,800,130,70,868);solid(S,620,812,130,52);prop(S,cache(110,26,g=>{g.fillStyle='#fff';rr(g,2,2,106,20,8);g.fill();txt(g,'🎟️ 입장 접수',55,16,10,'#e64980')}),630,780,110,26,869);
+ prop(S,SHOELOCK,370,790,130,74,862);solid(S,372,840,126,20);prop(S,counterCv(130,'#ffa8a8','#fff'),620,800,130,70,868);solid(S,620,812,130,52);prop(S,shopSignCv(110,26,'🎟️ 입장 접수','#e64980',10),630,780,110,26,869);
  act(S,{x:685,y:860,r:36,label:'🎟️ 입장 안내 듣기',fn:()=>toast('🎟️ 아이 1명 · 2시간 자유 이용 · 보호자 라운지 음료 할인')});
  // 로봇 · 아이들
  addBot(S,'dance',()=>[470,320,1]);solid(S,460,312,20,12);act(S,{x:470,y:350,r:40,label:'🤖 댄스 로봇이랑 춤추기',fn:()=>{say(ME,'🕺 같이 춰요!',2.6);toast('🤖 로봇: 신나는 음악 시작! 🎵')}});
@@ -1142,7 +1142,7 @@ function swimDraw(id,x,y,t,flip,mode){const im=IMG[id]&&IMG[id].fr;if(!im||!im.c
  [['#ff8787',40,630],['#4dabf7',140,646],['#ffd43b',240,630],['#69db7c',340,646],['#f783ac',60,744],['#4dabf7',180,760],['#ffa94d',300,744]].forEach(([c,x,y])=>{prop(S,loungerCv(c),x,y,110,110,y+104);seat(S,x+34,y+94,-14);S.seats[S.seats.length-1].lie=1});
  S.seatAct={label:'🍹 주문',fn:()=>order(S)};
  // 스낵바
- prop(S,counterCv(170,'#0ca678','#e6fcf5'),520,600,170,70,670);solid(S,520,612,170,56);prop(S,cache(130,28,g=>{g.fillStyle='#fff';rr(g,2,2,126,22,8);g.fill();txt(g,'🍹 스낵바',65,18,11,'#0ca678')}),540,578,130,28,671);
+ prop(S,counterCv(170,'#0ca678','#e6fcf5'),520,600,170,70,670);solid(S,520,612,170,56);prop(S,shopSignCv(130,28,'🍹 스낵바','#0ca678',11),540,578,130,28,671);
  staff(S,'vendor',605,614,'🍹 스낵바 직원');act(S,{x:605,y:700,r:46,label:'🍹 스낵바에서 주문',fn:()=>order(S)});
  trayStation(S,756,628,804,742);
  tableSet(S,560,780,'#fff',true,'#63e6be');tableSet(S,700,800,'#fff',true,'#ffd43b');
@@ -2284,21 +2284,52 @@ function reactWear(s){say(ME,s[2]+' 어때?',3);const f=PPL.filter(p=>p.sc===ME.
 function showTry(){const b=$('tryBar');if((!TRY||W8.rent)&&W8.hold&&GD[W8.hold]){const g=GD[W8.hold];b.style.display='flex';b.innerHTML=`<span>${g[0]} ${g[1]} 들고 있어요</span><button id="hbGive">💝 선물</button><button id="hbStow" class="b2">🧺 보관함에 넣기</button>`;$('hbGive').onclick=giveMenu;$('hbStow').onclick=stowHeld;return}if(!TRY||W8.rent){b.style.display='none';return}const s=ITEM(TRY.id);b.style.display='flex';b.innerHTML=`<span>${s[2]} ${s[3]} 입어 보는 중</span><button id="tbBuy">💎${s[4]} 사기</button><button id="tbOff" class="b2">벗기</button>`;$('tbBuy').onclick=()=>buy(s[0]);$('tbOff').onclick=()=>{TRY=null;showTry()}}
 
 /* ───────── 아울렛 안내 표지: 엘리베이터 · 에스컬레이터 · 비상구 · 화장실 · 층별 안내 ───────── */
-function signPill(g,x,y,t,bg,fg,sz){g.font='800 '+(sz||10)+'px '+FONT;const w=g.measureText(t).width+16;g.fillStyle='rgba(0,0,0,.18)';rr(g,x-w/2+1,y+2,w,18,4);g.fill();g.fillStyle=bg||'#1f2a3a';rr(g,x-w/2,y,w,18,4);g.fill();txt(g,t,x,y+13,sz||10,fg||'#fff',800)}
-function elevDraw(g,x,y,fl){const w=84,h=92;g.fillStyle='#8c939b';g.fillRect(x-4,y-4,w+8,h+4);g.fillStyle='#c9ced4';g.fillRect(x,y,w,h);
- g.fillStyle='#b7bdc4';g.fillRect(x+4,y+14,w/2-5,h-14);g.fillRect(x+w/2+1,y+14,w/2-5,h-14);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(x+8,y+16,3,h-18);g.fillRect(x+w/2+5,y+16,3,h-18);g.fillStyle='#8c939b';g.fillRect(x+w/2-1,y+14,2,h-14);
- g.fillStyle='#111';rr(g,x+w/2-18,y+1,36,11,2);g.fill();txt(g,'▲ '+fl,x+w/2,y+10,8,'#ff9f43',800);
- g.fillStyle='#a9afb6';rr(g,x+w+6,y+40,9,18,2);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+w+10.5,y+45,2,0,7);g.arc(x+w+10.5,y+53,2,0,7);g.fill();
- signPill(g,x+w/2,y-24,'🛗 엘리베이터','#1f2a3a')}
+function signPill(g,x,y,t,bg,fg,sz){sz=sz||10;g.font='800 '+sz+'px '+FONT;const w=Math.ceil(g.measureText(t).width)+22,h=Math.round(sz*1.9),r=h/2,c=bg||'#1f2a3a';
+ g.save();g.fillStyle='rgba(15,10,30,.22)';rr(g,x-w/2+.5,y+2.2,w,h,r);g.fill();
+ const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,shade(c,.18));gr.addColorStop(1,shade(c,-.12));g.fillStyle=gr;rr(g,x-w/2,y,w,h,r);g.fill();
+ g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1;rr(g,x-w/2+.5,y+.5,w-1,h-1,r-.5);g.stroke();
+ g.fillStyle='rgba(255,255,255,.13)';rr(g,x-w/2+3,y+1.5,w-6,h*.42,r*.8);g.fill();g.restore();
+ txt(g,t,x,y+h/2+sz*.36,sz,fg||'#fff',800)}
+function shade(c,k){let m=/^#?([0-9a-f]{6})$/i.exec(c);if(!m){m=/^#?([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(c);if(!m)return c;c='#'+m[1]+m[1]+m[2]+m[2]+m[3]+m[3];m=/^#([0-9a-f]{6})$/i.exec(c)}const n=parseInt(m[1],16);let r=n>>16,g2=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k>0?v+(255-v)*k:v*(1+k))));return `rgb(${f(r)},${f(g2)},${f(b)})`}
+/* 가게 이름표: 흰 카드 + 색 띠 + 그림자 (스낵바·카페 등) */
+function shopSignCv(w,h,t,col,sz){return cache(w,h,g=>{const r=Math.min(10,h/2-2);g.fillStyle='rgba(20,10,40,.16)';rr(g,3,4,w-6,h-6,r);g.fill();g.fillStyle='#fff';rr(g,2,2,w-4,h-6,r);g.fill();g.save();rr(g,2,2,w-4,h-6,r);g.clip();g.fillStyle=col;g.fillRect(2,2,6,h-6);g.fillStyle=col;g.globalAlpha=.08;g.fillRect(2,2,w-4,h-6);g.restore();g.strokeStyle=col;g.globalAlpha=.35;g.lineWidth=1;rr(g,2.5,2.5,w-5,h-7,r);g.stroke();g.globalAlpha=1;txt(g,t,w/2+3,(h-6)/2+2+(sz||12)*.38,sz||12,col,900)})}
+function elevDraw(g,x,y,fl){const w=84,h=92;
+ g.fillStyle='rgba(0,0,0,.14)';g.fillRect(x-7,y-6,w+14,h+6);
+ let gr=g.createLinearGradient(x-5,0,x+w+5,0);gr.addColorStop(0,'#7d858e');gr.addColorStop(.5,'#a7aeb6');gr.addColorStop(1,'#7d858e');g.fillStyle=gr;g.fillRect(x-5,y-5,w+10,h+5);
+ g.fillStyle='#5f666e';g.fillRect(x-1,y+13,w+2,h-13);
+ [[x+1,w/2-2],[x+w/2+1,w/2-2]].forEach(([dx,dw],i)=>{const d=g.createLinearGradient(dx,0,dx+dw,0);d.addColorStop(0,i?'#c9ced3':'#dfe3e7');d.addColorStop(.5,'#eef1f3');d.addColorStop(1,i?'#dfe3e7':'#c9ced3');g.fillStyle=d;g.fillRect(dx,y+14,dw,h-14);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(dx+4,y+16,1.5,h-18);g.fillStyle='rgba(0,0,0,.06)';for(let k=0;k<6;k++)g.fillRect(dx,y+20+k*12,dw,.6)});
+ g.fillStyle='#4a5158';g.fillRect(x+w/2-.6,y+14,1.2,h-14);
+ g.fillStyle='#14161a';rr(g,x+w/2-20,y+1,40,11,3);g.fill();g.strokeStyle='#3a3f45';g.lineWidth=.8;rr(g,x+w/2-20,y+1,40,11,3);g.stroke();
+ txt(g,'▲',x+w/2-12,y+9.6,6.5,'#ff9f43',900);txt(g,fl,x+w/2+4,y+10,8.5,'#ffb347',900);
+ g.fillStyle='#8e959c';rr(g,x+w+7,y+36,11,24,3);g.fill();g.fillStyle='#c3c8cd';rr(g,x+w+8,y+37,9,22,2.5);g.fill();
+ [[y+43,'#ffb347'],[y+53,'#f1f3f5']].forEach(([cy,c])=>{g.fillStyle='#6c737a';g.beginPath();g.arc(x+w+12.5,cy,3,0,7);g.fill();g.fillStyle=c;g.beginPath();g.arc(x+w+12.5,cy,2.2,0,7);g.fill()});
+ txt(g,'▲',x+w+12.5,y+44.6,3.6,'#7a4a00',900);txt(g,'▼',x+w+12.5,y+54.4,3.6,'#555',900);
+ signPill(g,x+w/2,y-25,'🛗 엘리베이터','#1f2a3a')}
 function exitDraw(g,x,y){const w=54,h=92;g.fillStyle='#6d747c';g.fillRect(x-3,y-3,w+6,h+3);g.fillStyle='#dfe3e6';g.fillRect(x,y,w,h);g.fillStyle='#c4cad0';g.fillRect(x+4,y+4,w-8,h-4);g.fillStyle='#8a9198';g.fillRect(x+w-12,y+h/2,6,3);
  signPill(g,x+w/2,y-24,'🏃 비상구 EXIT','#0e8a4a');
  signPill(g,x+w/2,y+20,'🚻 화장실','#3d5a80','#fff',8.5)}
-function dirBoard(g,x,y){const w=214,h=102;g.fillStyle='rgba(60,40,80,.12)';rr(g,x+1.5,y+2.5,w,h,4);g.fill();g.fillStyle='#fbf8f3';rr(g,x,y,w,h,4);g.fill();g.strokeStyle='#cdbb98';g.lineWidth=1;rr(g,x+3,y+3,w-6,h-6,3);g.stroke();
- g.save();g.font='italic 600 9px '+FONT_SERIF;g.fillStyle='#8a7350';g.textAlign='center';g.fillText('Floor Guide',x+w/2,y+13);g.restore();g.fillStyle='#cdbb98';g.fillRect(x+w/2-34,y+15.5,68,.7);
- [['5F','헬스장 · 런닝머신 · 웨이트 · 복싱'],['4F','워터파크 · 파도풀 · 슬라이드 · 스파'],['3F','키즈카페 · 놀이터 · 부모 라운지'],['2F','패션 · 신발 · 장난감 · 포토 스튜디오'],['1F','화장품 · 향수 · 시계 · 가방 · 루미 카페'],['B1','푸드코트 · 퇴식구 · 지하상가 연결'],['B2·B3','주차장']].forEach(([f,s],i0)=>{const i=f==='1F'?1:2;const yy=y+19+i0*11.2;if(i===1){g.fillStyle='#efe6f7';g.fillRect(x+6,yy-1,w-12,12)}g.fillStyle='#e6dccb';g.fillRect(x+8,yy+11.4,w-16,.6);txt(g,f,x+23,yy+8.4,7.4,i===1?'#5b3a7a':'#3a3346',900);txt(g,s,x+44,yy+8.4,6.8,i===1?'#5b3a7a':'#5c566a',700,'left')});
- txt(g,'● 지금 계신 곳 · 1F',x+w-9,y+h-5.5,6,'#7b5cff',800,'right')}
+function dirBoard(g,x,y,cur){cur=cur||'1F';const w=214,h=102;g.fillStyle='rgba(40,20,60,.16)';rr(g,x+1.5,y+3,w,h,6);g.fill();
+ const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#2d2440');gr.addColorStop(1,'#1f1930');g.fillStyle=gr;rr(g,x,y,w,h,6);g.fill();g.strokeStyle='#c9a45a';g.lineWidth=1;rr(g,x+2.5,y+2.5,w-5,h-5,4.5);g.stroke();
+ g.save();g.font='italic 700 8.5px '+FONT_SERIF;g.fillStyle='#e7c987';g.textAlign='center';g.fillText('LUMINA · Floor Guide',x+w/2,y+12.5);g.restore();
+ FLOORS_().forEach(([id,f,s,ic],i0)=>{const on=f===cur,yy=y+16+i0*10.6;if(on){g.fillStyle='rgba(231,201,135,.2)';rr(g,x+6,yy,w-12,10,3);g.fill()}
+  g.fillStyle=on?'#e7c987':'#3f3558';rr(g,x+9,yy+1.2,22,7.8,2);g.fill();txt(g,f,x+20,yy+7.5,6.2,on?'#2d2440':'#e9e3f5',900);
+  txt(g,ic+' '+s,x+36,yy+7.6,6.3,on?'#ffe7b0':'#d8d0ea',700,'left')});
+ txt(g,'● 지금 계신 곳 · '+cur,x+w-9,y+h-4.5,5.8,'#e7c987',800,'right')}
+function FLOORS_(){return [['gym','5F','피트니스 · 러닝 · 웨이트 · 복싱 · 요가','🏋️'],['wpark','4F','워터파크 · 파도풀 · 슬라이드 · 스파','🌊'],['kids','3F','키즈카페 · 볼풀 · 트램펄린 · 라운지','🧸'],['d2','2F','부티크 · 신발 · 장난감 · 포토 스튜디오','👗'],['d1','1F','화장품 · 향수 · 시계 · 가방 · 루미 카페','💄'],['b1','B1','푸드코트 · 라멘 · 버거 · 분식 · 빙수','🍜'],['p2','B2','주차장 · 유모차 대여','🅿️'],['p3','B3','주차장','🅿️']]}
 const ELEV={gym:[602,234],wpark:[602,234],kids:[602,234],d2:[600,210],d1:[600,210],b1:[760,212],p2:[462,198],p3:[462,198]};
-function elevator(){const here=ME.sc;const F=[['gym','5F','헬스장 · 피트니스'],['wpark','4F','워터파크 · 수영장'],['kids','3F','키즈카페 · 놀이터'],['d2','2F','패션 · 신발 · 장난감 · 포토'],['d1','1F','화장품 · 향수 · 시계 · 가방'],['b1','B1','푸드코트 · 지하상가'],['p2','B2','주차장'],['p3','B3','주차장']];
+
+const FLOORD={gym:{n:'LUMI 피트니스',d:'러닝머신(1~5단) · 실내 자전거 · 아령 · 벤치프레스 · 스쿼트 · 철봉 · 복싱 · 요가 · 정수기 · 샤워실',t:'🕘 06:00 – 23:00'},
+ wpark:{n:'LUMI 워터파크',d:'파도풀 · 워터 슬라이드 · 유아풀 버섯 분수 · 스파 · 선베드 · 스낵바 · 수건 대여',t:'🕘 09:00 – 21:00'},
+ kids:{n:'LUMI 키즈카페',d:'정글짐 · 볼풀 · 미끄럼틀 · 트램펄린 · 영유아존 흔들말 · 소꿉놀이 · 에어하키 · 부모 라운지',t:'🕘 10:00 – 20:00'},
+ d2:{n:'패션관',d:'👗 LUMI 부티크 · 👟 스텝 슈즈 · 🧸 토이 아일랜드 · 📸 포토 스튜디오 · 휴게 의자',t:'🕘 10:30 – 21:00'},
+ d1:{n:'뷰티 · 잡화관',d:'💄 ROSÉE 화장품 · 🌸 AURA 향수 · ⌚ TEMPO 시계·주얼리 · 👜 MAISON LUMI 가방 · ☕ 루미 카페 · 🤖 안내 로봇 · 🚻 화장실',t:'🕘 10:30 – 21:00'},
+ b1:{n:'푸드코트',d:'🍜 라멘 · 🍔 버거 · 🍢 분식 · 🍧 빙수 · 🍽️ 퇴식구 · 🚇 광화문 지하상가 연결',t:'🕘 10:30 – 21:30'},
+ p2:{n:'주차장',d:'🅿️ 일반 주차 · 👶 유모차 대여 · 🛗 엘리베이터 바로 연결',t:'🕘 24시간'},
+ p3:{n:'주차장',d:'🅿️ 일반 주차 · 🛗 엘리베이터 바로 연결',t:'🕘 24시간'}};
+function floorGuide(){const here=ME.sc;
+ sheet(`<h2>🗺️ 루미나 층별 안내<button class="x" data-close>✕</button></h2><div class="sub">층을 누르면 엘리베이터로 바로 가요.</div><div class="fgl">${FLOORS_().map(([id,f,s,ic])=>{const D=FLOORD[id]||{};const on=id===here;return `<button class="fg${on?' on':''}" data-fg="${id}" ${on?'disabled':''}><i>${f}</i><span><b>${ic} ${D.n||s}${on?' <em>지금 여기</em>':''}</b><small>${D.d||s}</small><u>${D.t||''}</u></span></button>`}).join('')}</div><div class="sub" style="margin-top:8px">🚻 화장실 1F·2F·5F · 🛗 엘리베이터 전 층 · 🅿️ 주차 B2·B3</div>`);
+ $('panel').querySelectorAll('[data-fg]').forEach(b=>b.onclick=()=>{const id=b.dataset.fg;if(id===here)return;closeSheet();const F=FLOORS_().find(f=>f[0]===id);toast('🛗 띵동! '+F[1]+' 문이 열려요');const p=ELEV[id];goScene(id,p[0],p[1]+26)})}
+function elevator(){const here=ME.sc;const F=FLOORS_();
  sheet(`<h2>🛗 엘리베이터<button class="x" data-close>✕</button></h2><div class="sub">가고 싶은 층을 눌러요.</div><div class="menu">${F.map(([id,f,s])=>`<button data-el="${id}" ${id===here?'disabled style="opacity:.55"':''}><i style="font-style:normal;font-weight:900">${f}</i><span><b>${f}${id===here?' · 지금 여기':''}</b><small>${s}</small></span></button>`).join('')}</div>`);
  $('panel').querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{const id=b.dataset.el;if(id===here)return;closeSheet();toast('🛗 띵동! '+F.find(f=>f[0]===id)[1]+' 문이 열려요');const p=ELEV[id];goScene(id,p[0],p[1]+26)})}
 
