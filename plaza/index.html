@@ -2233,10 +2233,10 @@ setInterval(()=>{if(Math.random()<.5)incoming()},28000);
 function toggleFollow(p){if(p.follow){p.follow=false;p.tx=null;p.wait=rnd(1,3);toast(`${p.c.n} 님이 이제 따라오지 않아요`)}else{if(PPL.filter(q=>q.follow).length>=4){toast('같이 다니기는 4명까지 돼요');return}p.follow=true;p.meet=null;p.go=null;p.wantSeat=null;say(p,'🚶 같이 가요!',2.4)}updFol()}
 function callFriend(p){if(p.sc!==ME.sc){moveTo(p,ME.sc,ME.x+40,ME.y+60)}p.follow=true;p.meet=null;say(p,'🏃 왔어요!',2.6);toast(`📣 ${p.c.n} 님이 달려왔어요`);updFol()}
 function updFol(){const f=PPL.filter(p=>p.follow);const e=$('fol');if(!f.length){e.style.display='none';return}e.style.display='flex';e.innerHTML=f.map(p=>`<img src="${p.c.fr}" alt="">`).join('')+`<span>같이 다니는 중 ${f.length}</span>`}
-function frSeen(){if(MLZ){if(!Array.isArray(MLZ.frs))MLZ.frs=[...FR];return MLZ.frs}try{const s=localStorage.getItem('plz_frs');if(s)return JSON.parse(s)}catch(x){}const a=[...FR];try{localStorage.setItem('plz_frs',JSON.stringify(a))}catch(x){}return a}
-function frAdd(id){const a=frSeen().slice();if(!a.includes(id))a.push(id);if(MLZ){MLZ.frs=a.slice(-200);mlSync()}else try{localStorage.setItem('plz_frs',JSON.stringify(a.slice(-200)))}catch(x){}updFr()}
-function frMark(){const a=[...FR].slice(-200);if(MLZ){MLZ.frs=a;mlSync()}else try{localStorage.setItem('plz_frs',JSON.stringify(a))}catch(x){}updFr()}
-function updFr(){const n=FR.size;$('fc').textContent='🤝 '+n;const sn=new Set(frSeen()),nw=[...FR].filter(id=>!sn.has(id)).length,e=$('fn');e.textContent=nw;e.style.display=nw?'':'none';rewardFriends()}
+const FRNEW=new Set(); // 이번 접속 중에 새로 생긴 친구만 (다음 접속엔 숫자 없음)
+function frAdd(id){updFr()}
+function frMark(){FRNEW.clear();updFr()}
+function updFr(){const n=FR.size;$('fc').textContent='🤝 '+n;const nw=[...FRNEW].filter(id=>FR.has(id)).length,e=$('fn');e.textContent=nw;e.style.display=nw?'':'none';rewardFriends()}
 function openFriends(){setTimeout(frMark,0);const list=[...FR].map(id=>PPL.find(p=>p.c.id===id)).filter(Boolean);const off=Object.entries((MLZ&&MLZ.rf)||{}).filter(([id])=>!list.some(p=>p.c.id===id));
  sheet(`<h2>🤝 내 친구 ${list.length}명<button class="x" data-close>✕</button></h2><div class="sub">다른 곳에 있는 친구는 「부르기」로 내 옆으로 불러요.</div>`+(list.length?list.map(p=>p.real?`<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>🟢 ${p.c.f} ${esc(p.c.n)}</b><small>실제 플레이어 · 지금 ${esc(placeOf(p))}</small></div>${p.sc!==ME.sc?`<button class="go l" data-rc="${p.rid}">📣 부르기</button>`:''}<button class="go" data-v="${p.c.id}">🏠 집</button></div>`:`<div class="row"><img src="${p.c.fr}" alt=""><div class="t"><b>${p.c.f} ${esc(p.c.n)}</b><small>${p.follow?'🚶 같이 다니는 중':esc(placeOf(p))}</small></div>${p.follow?'':`<button class="go l" data-c="${p.c.id}">📣 부르기</button>`}<button class="go" data-v="${p.c.id}">🏠 집</button></div>`).join(''):`<div class="empty">아직 친구가 없어요.<br>사람을 눌러 친구 신청을 해 보세요.</div>`)+off.map(([id,r])=>`<div class="row"><div class="ic">⚪</div><div class="t"><b>${esc(r.f||'')} ${esc(r.n||'')}</b><small>실제 플레이어 · 지금은 광장에 없어요</small></div></div>`).join(''));
  $('panel').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{closeSheet();visit(PPL.find(p=>p.c.id===b.dataset.v))});
@@ -2548,7 +2548,7 @@ function wonX(n){n=Math.floor(n);const neg=n<0;n=Math.abs(n);let s=null;const CJ
 function wonKR(n){if(LG!=='ko')return wonX(n);n=Math.round(n);const neg=n<0;n=Math.abs(n);if(n<10000)return (neg?'-':'')+n.toLocaleString()+'원';const U=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];let s='',r=n;let parts=0;for(const [v,u] of U){if(r>=v&&parts<2){const q=Math.floor(r/v);s+=(s?' ':'')+q.toLocaleString()+u;r-=q*v;parts++}else if(parts)parts=2}return (neg?'-':'')+s+' 원'}
 /* 광장 이름표 국기 = 실제 사는 나라(기기 지역 설정), 없으면 게임 언어로 */
 function myFlag(gl){const RG={ko:'KR',ja:'JP',zh:'CN',tw:'TW',ru:'RU',fr:'FR',de:'DE',it:'IT',ar:'AE',es:'ES',pt:'BR',id:'ID',vi:'VN',th:'TH',tr:'TR',hi:'IN',pl:'PL',ms:'MY',nl:'NL',el:'GR',en:'US'};let r=null;try{const L=(navigator.languages&&navigator.languages[0])||navigator.language||'';const m=L.match(/^([a-z]{2,3})(?:-[A-Za-z]{4})?-([A-Z]{2})\b/);if(m)r=m[2];else{const l=L.slice(0,2).toLowerCase();r=RG[l]||null}}catch(e){}if(!r)r=RG[gl||LG]||null;if(!r||!/^[A-Z]{2}$/.test(r))return null;return String.fromCodePoint(...[...r].map(ch=>127397+ch.charCodeAt(0)))}
-function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz||{};['goods','got'].forEach(k=>{MLZ[k]=MLZ[k]||{}});MLZ.lp=MLZ.lp||0;MLZ.bags=MLZ.bags||[];MLZ.fr=MLZ.fr||[];MLZ.rf=MLZ.rf||{};
+function mlInit(d){if(ML)return;ML={};MLS.money=d.money;MLS.tok=d.tok;MLZ=d.plz||{};if(!MLZ.gbs)MLZ.gbs=Date.now();['goods','got'].forEach(k=>{MLZ[k]=MLZ[k]||{}});MLZ.lp=MLZ.lp||0;MLZ.bags=MLZ.bags||[];MLZ.fr=MLZ.fr||[];MLZ.rf=MLZ.rf||{};
  Object.defineProperty(W8,'money',{get:()=>MLS.money,set:v=>{const dm=v-MLS.money;MLS.money=v;if(dm)mlPost({t:'d',dm})}});
  Object.defineProperty(W8,'tok',{get:()=>MLS.tok,set:v=>{const dt=v-MLS.tok;MLS.tok=v;if(dt)mlPost({t:'d',dt})}});
  ['goods','lp','bags','hold','got'].forEach(k=>Object.defineProperty(W8,k,{get:()=>MLZ[k],set:v=>{MLZ[k]=v}}));
@@ -2606,12 +2606,12 @@ function gbKeep(e){if(!e.srv)return;let R={};try{R=MLZ?(MLZ.gbr=MLZ.gbr||{}):JSO
 function gbRe(e){let R={};try{R=MLZ?(MLZ.gbr||{}):JSON.parse(localStorage.getItem('plz_gbr')||'{}')}catch(x){}const r=R[e.id];if(r){e.reply=r.r;e.rt=r.t}return e}
 function gbSrv(m){const L=(m.t==='gbn'?[m.e]:(Array.isArray(m.list)?m.list:[])).filter(e=>e&&e.f);
  if(m.of===MP.pid){if(m.t==='gbl'){for(let i=MYGB.length-1;i>=0;i--)if(MYGB[i].srv)MYGB.splice(i,1)}const have=new Set(MYGB.map(x=>x.id));const add=L.filter(e=>!have.has('s'+e.t+e.f)).map(gbEnt);MYGB.unshift(...add);MYGB.sort((a,b)=>b.t-a.t);
-  const s=gbSeen();unread=MYGB.filter(x=>x.srv&&x.t>s).length;updGn();
-  if(m.t==='gbn'&&add[0])toast(`📒 ${add[0].who.n} 님이 내 방명록에 남겼어요: ${add[0].txt}`);else if(m.t==='gbl'&&unread)setTimeout(()=>toast(`📒 새 방명록 ${unread}개 · 아래 「나」에서 볼 수 있어요`),2500);return}
+  const s=gbSeen();unread=MYGB.filter(x=>x.srv&&x.t>s&&!x.reply).length;updGn();
+  if(m.t==='gbn'&&add[0])toast(`📒 ${add[0].who.n} 님이 내 방명록에 남겼어요: ${add[0].txt}`);return}
  const id='u_'+m.of,list=GB[id]||(GB[id]=[]);const mine=list.filter(x=>!x.srv&&Date.now()-x.t<15000);list.length=0;list.push(...L.map(gbEnt));mine.forEach(x=>{if(!list.some(y=>y.who.id===ME.c.id&&Math.abs(y.t-x.t)<15000))list.unshift(x)});if(VDRAW&&VDRAW.id===id&&$('visit').classList.contains('on'))try{VDRAW.f()}catch(x){}}
 function mpCall(p){mpSend({t:'call',to:p.rid});toast(`📣 ${p.c.n} 님을 불렀어요`)}
 function mpSt(p,m){p.food=m.food||null;p.tray=!!m.tray;p.eaten=!!m.eaten;p.foodT=null;if(m.sip)p.sipT=1.4;p.hold=m.hold||null;p.bags=Array.isArray(m.bags)?m.bags.slice(0,3):[]}
-function mpFriend(p){FR.add(p.c.id);if(MLZ){MLZ.rf=MLZ.rf||{};MLZ.rf[p.c.id]={n:p.c.n,f:p.c.f}}updFr()}
+function mpFriend(p){if(!FR.has(p.c.id))FRNEW.add(p.c.id);FR.add(p.c.id);if(MLZ){MLZ.rf=MLZ.rf||{};MLZ.rf[p.c.id]={n:p.c.n,f:p.c.f}}updFr()}
 const MPQ=[];let MPBusy=false;
 function mpNext(){if(MPBusy||!MPQ.length)return;if($('sheet').classList.contains('on')){setTimeout(mpNext,1500);return}MPBusy=true;const [k,p]=MPQ.shift();
  const done=()=>{MPBusy=false;closeSheet();setTimeout(mpNext,400)};
