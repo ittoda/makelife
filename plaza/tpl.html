@@ -1184,7 +1184,7 @@ function gymStart(m){if(!ME)return;if(ME.gym)gymEnd(false);standUp(ME);ME.tx=nul
  if(m.k==='water'){say(ME,'💧 물 한 잔!',1.6);return}
  toast(m.k==='run'?'🏃 런닝머신 시작! 아래 1~5로 속도를 바꿔요 · 그만하려면 ⏹️':`${K.ic} ${K.n} 시작! 그만하려면 아래 ⏹️ 버튼이나 화면 아무 곳을 눌러요`);say(ME,K.ic+' 가 보자!',2)}
 function runSpd(v){const G=ME&&ME.gym;if(!G||G.k!=='run')return;G.spd=Math.max(1,Math.min(5,v));G.nx=.4;say(ME,['','🚶 천천히 걸어요','🏃 가볍게 달려요','🏃 힘차게!','🏃‍♂️💨 헉헉 빠르다!','🚀💦 으아아 너무 빨라!!'][G.spd],2);actKey='#'}
-function gymEnd(show){const G=ME&&ME.gym;if(!G)return;ME.gym=null;ME.gdy=0;ME.grot=0;ME.gsy=1;if(G.k==='water'){ME.side=false;ME.walk=0;actKey='#';if(show&&G.t>3){toast('💧 시원한 물 한 잔 꿀꺽! 수분 충전 완료');say(ME,'😮‍💨 살 것 같다!',2.2)}return}if(G.st&&ME.seat===G.st)standUp(ME);ME.walk=0;ME.side=false;
+function gymEnd(show){const G=ME&&ME.gym;if(!G)return;ME.gym=null;ME.gymSd=false;ME.gdy=0;ME.grot=0;ME.gsy=1;if(G.k==='water'){ME.side=false;ME.walk=0;actKey='#';if(show&&G.t>3){toast('💧 시원한 물 한 잔 꿀꺽! 수분 충전 완료');say(ME,'😮‍💨 살 것 같다!',2.2)}return}if(G.st&&ME.seat===G.st)standUp(ME);ME.walk=0;ME.side=false;
  if(show&&G.t>3){const K=GYMK[G.k],kc=Math.round(G.kcal),L=gymLog();L.kcal+=kc;L.n++;let s='';
   if(G.k==='run'||G.k==='bike'){const km=G.k==='run'?G.km:G.t*.0069;L.km=(L.km||0)+km;s=`${km.toFixed(2)}km`}else if(G.k==='yoga')s=`${Math.round(G.t)}초`;else{L.reps+=G.n;s=`${G.n}회`}
   gymSave(L);toast(`✅ ${K.n} 끝! ${s} · 🔥 ${kc}kcal`);say(ME,'😤 개운하다!',2.4)}
@@ -1193,8 +1193,8 @@ function gymTick(dt){const G=ME&&ME.gym;if(!G)return false;
  if(ME.sc!==G.sc||ME.tx!=null||Math.hypot(JOY.x,JOY.y)>.3||(G.st&&ME.seat!==G.st)){gymEnd(true);return false}
  const K=GYMK[G.k];G.t+=dt;G.kcal+=dt*K.kc;
  if(!G.st){ME.x=G.x;ME.y=G.y}
- const lift=K.rep?(1-Math.cos(G.t/K.rep*Math.PI*2))/2:0;ME.grot=0;ME.gsy=1;ME.gdy=0;
- if(G.k==='run'){const v=RUNV[G.spd];G.km+=dt*v/3600;G.kcal+=dt*K.kc*(v/10-1);ME.side=true;ME.dir=1;ME.walk=1;ME.ph=(ME.ph||0)+dt*(2.6+v*.95)}
+ const lift=K.rep?(1-Math.cos(G.t/K.rep*Math.PI*2))/2:0;ME.grot=0;ME.gsy=1;ME.gdy=0;ME.gymSd=G.k==='run'||G.k==='box'||G.k==='bike'||(G.k==='water'&&G.t<1.9);
+ if(G.k==='run'){const v=RUNV[G.spd];G.km+=dt*v/3600;G.kcal+=dt*K.kc*(v/10-1);ME.side=true;ME.dir=1;ME.walk=0;G.rp=(G.rp||0)+dt*(3.2+v*.62);ME.gdy=-Math.abs(Math.sin(G.rp))*(v>6?2.6:1.2)}
  else if(G.k==='bike'){ME.x=G.x-3;ME.y=G.y;ME.side=true;ME.dir=1;ME.walk=0;ME.gdy=-25}
  else if(G.k==='bench'){ME.x=G.x+40;ME.y=G.y+9;ME.side=false;ME.walk=0;ME.gdy=-18;ME.grot=-Math.PI/2}
  else if(G.k==='water'){const d=G.m;ME.x=d.x;ME.y=d.y;ME.walk=0;if(G.t<1.9){ME.side=true;ME.dir=1}else ME.side=false}
@@ -1224,13 +1224,21 @@ function glove(x,y){const s=SC;g.fillStyle='#8f1d1d';g.beginPath();g.arc(x*s,y*s
 
 /* 실내 자전거: 옆으로 앉아 두 다리로 페달을 돌려요 (뒤쪽 다리 먼저, 앞쪽 다리 나중) */
 const PANTC=new WeakMap();
-function pantCol(im){if(!im)return '#3b4252';let c=PANTC.get(im);if(c)return c;c='#3b4252';try{const cv=document.createElement('canvas');cv.width=40;cv.height=45;const x=cv.getContext('2d');x.drawImage(im,0,0,40,45);for(const[a,b]of[[20,37],[19,36],[21,38],[20,35]]){const d=x.getImageData(a,b,1,1).data;if(d[3]>200){c=`rgb(${d[0]},${d[1]},${d[2]})`;break}}}catch(e){}PANTC.set(im,c);return c}
+function pantCol(im){if(!im)return '#2b2f3a';let c=PANTC.get(im);if(c)return c;c='#2b2f3a';try{const cv=document.createElement('canvas');cv.width=180;cv.height=im.naturalHeight?Math.round(180*im.naturalHeight/im.naturalWidth):202;const x=cv.getContext('2d');x.drawImage(im,0,0,cv.width,cv.height);const H=cv.height,K2=H/180*64/83.4*(H>215?1:83.4/72),yOf=u=>Math.round((u+(H>215?77.8:66.4))/(H>215?83.4:72)*H);for(const[uy,ux]of[[-5,-4.5],[-4,4.5],[-6,-4],[-3,-5]]){const d=x.getImageData(Math.round(90+ux*180/64),yOf(uy),1,1).data;if(d[3]>200){c=`rgb(${d[0]},${d[1]},${d[2]})`;break}}}catch(e){}PANTC.set(im,c);return c}
 function bikeLegs(im,near){const G=ME.gym,s=SC,a=G.t*8.5+(near?0:Math.PI),pc=pantCol(im),hipx=0,hipy=-10,cx=13,cy=11,r=6,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r,L1=13.5,L2=13.5;
  const dx=px-hipx,dy=py-hipy,d=Math.min(L1+L2-.01,Math.hypot(dx,dy)),ang=Math.atan2(dy,dx),k=Math.acos((L1*L1+d*d-L2*L2)/(2*L1*d)),kx=hipx+Math.cos(ang-k)*L1,ky=hipy+Math.sin(ang-k)*L1;
  g.save();if(!near)g.globalAlpha=.78;const col=near?pc:'rgba(0,0,0,.35)';limb(hipx,hipy,kx,ky,6.2,pc);limb(kx,ky,px,py,5.4,pc);if(!near){g.globalAlpha=.35;limb(hipx,hipy,kx,ky,6.2,'#000');limb(kx,ky,px,py,5.4,'#000');g.globalAlpha=.78}
  g.fillStyle='#212529';rr(g,(px-3.5)*s,(py-2)*s,8*s,4*s,1.8*s);g.fill();g.fillStyle='#868e96';g.fillRect((px-3)*s,(py+2)*s,7*s,1.4*s);
  if(near){g.strokeStyle='#495057';g.lineWidth=1.8*s;g.lineCap='round';g.beginPath();g.moveTo(cx*s,cy*s);g.lineTo(px*s,(py+1)*s);g.stroke();g.fillStyle='#ff922b';g.beginPath();g.arc(cx*s,cy*s,2.6*s,0,7);g.fill()}
  g.restore()}
+
+/* 런닝머신: 옆모습으로 다리를 번갈아 차고 팔을 앞뒤로 흔들며 달려요 */
+function runLimbs(im,near){const G=ME.gym,s=SC,v=RUNV[G.spd],ph=(G.rp||0)+(near?0:Math.PI),amp=.35+v*.035,pc=pantCol(im),ac=armCol(im),sk=skinCol(im);
+ const th=Math.sin(ph)*amp*1.6,kn=Math.max(0,-Math.cos(ph))*(0.6+v*.06)+.15,hipx=0,hipy=-10,L1=6,L2=6,kx=hipx+Math.sin(th)*L1,ky=hipy+Math.cos(th)*L1,fx=kx+Math.sin(th-kn)*L2,fy=ky+Math.cos(th-kn)*L2;
+ g.save();if(!near)g.globalAlpha=.8;limb(hipx,hipy,kx,ky,6.2,pc);limb(kx,ky,fx,fy,5.6,pc);if(!near){g.globalAlpha=.3;limb(hipx,hipy,kx,ky,6.2,'#000');limb(kx,ky,fx,fy,5.6,'#000');g.globalAlpha=.8}
+ g.fillStyle='#1b1d24';g.beginPath();g.ellipse((fx+1.6)*s,(fy+.6)*s,3.8*s,2.1*s,0,0,7);g.fill();g.restore();
+ const at=-Math.sin(ph)*amp*1.7,sx0=near?3:-3,sy0=-29.5,ex=sx0+Math.sin(at)*9,ey=sy0+Math.cos(at)*9,hx=ex+Math.sin(at+1.5)*8,hy=ey+Math.cos(at+1.5)*8;
+ g.save();if(!near)g.globalAlpha=.8;limb(sx0,sy0,ex,ey,6.2,ac);limb(ex,ey,hx,hy,5.6,ac);hand(hx,hy,3.1,sk);if(!near){g.globalAlpha=.3;limb(sx0,sy0,ex,ey,6.2,'#000');g.globalAlpha=.8}g.restore()}
 function gymBody(im,side,pre){const G=ME.gym,K=GYMK[G.k],T=G.t,lift=K.rep?(1-Math.cos(T/K.rep*Math.PI*2))/2:0,ac=armCol(im),sk=skinCol(im),s=SC,SY=-29.5,SX=13.9;
  const arm=(x1,y1,xe,ye,x2,y2,hr)=>{limb(x1,y1,xe,ye,6.2,ac);limb(xe,ye,x2,y2,5.6,ac);hand(x2,y2,hr||3.3,sk)};
  if(G.k==='curl'){[-1,1].forEach(d=>{const a=d<0?lift:(1-Math.cos(T/K.rep*Math.PI*2+Math.PI))/2,th=a*2.5,ex=d*15,ey=-20.5,hx=ex+d*Math.sin(th)*1.5,hy=ey+9*Math.cos(th);arm(d*SX,SY,ex,ey,hx,hy);g.save();g.translate(hx*s,hy*s);dbell(0,0,s*1.2,'#343a40');g.restore()})}
@@ -1252,7 +1260,9 @@ function skinCol(im){if(!im)return SKIN;let c=SKINC.get(im);if(c)return c;c=SKIN
 function dbell(x,y,s,c){g.fillStyle='#868e96';g.fillRect(x-5*s,y-1*s,10*s,2*s);g.fillStyle=c||'#343a40';rr(g,x-8*s,y-3.5*s,3.4*s,7*s,1*s);g.fill();rr(g,x+4.6*s,y-3.5*s,3.4*s,7*s,1*s);g.fill()}
 function bbar(x,y,w,s){g.fillStyle='#ced4da';g.fillRect(x-w/2*s,y-1.2*s,w*s,2.4*s);g.fillStyle='#212529';[-1,1].forEach(d=>{rr(g,x+d*(w/2-6)*s-(d>0?0:4*s),y-8*s,4*s,16*s,1.2*s);g.fill()});g.fillStyle='#e03131';[-1,1].forEach(d=>{rr(g,x+d*(w/2-11)*s-(d>0?0:3.4*s),y-6*s,3.4*s,12*s,1*s);g.fill()})}
 function gymOver(sx,sy){const G=ME&&ME.gym;if(!G)return;const K=GYMK[G.k],s=SC,lift=K.rep?(1-Math.cos(G.t/K.rep*Math.PI*2))/2:0;const y0=sy+(ME.gdy||0)*s;
- if(G.k==='bench'){const P=sy-18*s,shx=sx-29.5*s,up=(8+lift*15)*s,ac=armCol(frameImg(ME,'fr'));g.lineCap='round';[[-3,.75],[3,1]].forEach(([dy,al])=>{g.globalAlpha=al;const bx=shx+(dy>0?2:-2)*s,by=P-up+dy*s;g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=6.6*s;g.beginPath();g.moveTo(shx,P+dy*s);g.lineTo(bx-2*s,P-up*.5+dy*s);g.lineTo(bx,by);g.stroke();g.strokeStyle=ac;g.lineWidth=5*s;g.beginPath();g.moveTo(shx,P+dy*s);g.lineTo(bx-2*s,P-up*.5+dy*s);g.lineTo(bx,by);g.stroke();g.globalAlpha=1});bbar(shx,P-up-2*s,56,s*.9);g.fillStyle=SKIN;[-3,3].forEach(dy=>{g.beginPath();g.arc(shx,P-up+dy*s,2.4*s,0,7);g.fill()})}
+ if(G.k==='bench'){const P=sy-18*s,shx=sx-30*s,up=(9+lift*13)*s,im=frameImg(ME,'fr'),ac=armCol(im),sk=skinCol(im);g.lineCap='round';
+  const top=P-up-8*s;[[-2.2,.55],[2.2,1]].forEach(([o,al])=>{g.globalAlpha=al;const x0=shx+o*s,el=P-up*.45-6*s;g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=7*s;g.beginPath();g.moveTo(x0,P-2*s);g.lineTo(x0-2.5*s,el);g.lineTo(x0,top+3*s);g.stroke();g.strokeStyle=ac;g.lineWidth=5.8*s;g.beginPath();g.moveTo(x0,P-2*s);g.lineTo(x0-2.5*s,el);g.lineTo(x0,top+3*s);g.stroke();g.fillStyle=sk;g.beginPath();g.arc(x0,top+2*s,2.8*s,0,7);g.fill()});g.globalAlpha=1;
+  g.fillStyle='#ced4da';g.fillRect(shx-1.6*s,top-5*s,3.2*s,10*s);[[13,'#212529'],[10.5,'#343a40'],[7,'#e03131'],[3,'#adb5bd']].forEach(([r,c])=>{g.fillStyle=c;g.beginPath();g.arc(shx,top,r*s,0,7);g.fill()});g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.arc(shx-3*s,top-4*s,3.5*s,0,7);g.fill()}
 
  else if(G.k==='water'&&G.t<1.9){const tx=sx+26*s,ty=sy-31*s,f=Math.min(1,G.t/1.6);g.strokeStyle='rgba(77,171,247,.85)';g.lineWidth=1.8*s;g.setLineDash([3*s,2*s]);g.lineDashOffset=-G.t*30;g.beginPath();g.moveTo(tx,ty);g.lineTo(tx,ty+11*s-f*4*s);g.stroke();g.setLineDash([]);g.fillStyle='rgba(215,236,255,.95)';g.strokeStyle='#9fb6c9';g.lineWidth=.8*s;g.beginPath();g.moveTo(tx-4*s,ty+8*s);g.lineTo(tx+4*s,ty+8*s);g.lineTo(tx+3*s,ty+19*s);g.lineTo(tx-3*s,ty+19*s);g.closePath();g.fill();g.stroke();g.fillStyle='#4dabf7';g.fillRect(tx-3.2*s,ty+(19-10*f)*s,6.4*s,10*f*s);limb2(0,0,0,0,0,0,'rgba(0,0,0,0)')}
  else if(G.k==='box'&&G.hit>0&&false){g.font='900 '+Math.round(11*s)+'px '+FONT;g.textAlign='center';g.lineWidth=3*s;g.strokeStyle='#fff';g.fillStyle='#e03131';g.strokeText('퍽!',sx-30*s,sy-44*s);g.fillText('퍽!',sx-30*s,sy-44*s)}}
@@ -1934,6 +1944,7 @@ function loadAnim(id){if(ANIM[id])return;ANIM[id]={};fetch('assets/anim/'+id+'.j
 const DRINK=/☕|🥛|🍵|🥤|🧃/;
 function poseOf(p){const f=Math.floor(p.ph/(Math.PI/2))%4;const sip=p.sipT>0;
  if(p.seat)return p.seat.lie?'fr':sip?'sdr':'sit';
+ if(p===ME&&ME.gymSd)return 'sd';
  if(p.walk>.2)return p.side?['sw0','sd','sw2','sd'][f]:['fr','fw1','fr','fw3'][f];
  return sip?'dr':'fr'}
 function frameImg(p,ps){const id=p.c.id;if(ps==='fr')return IMG[id].fr;if(ps==='sd')return IMG[id].sd;const a=ANIM[id]&&ANIM[id][ps];if(a&&a.complete&&a.naturalWidth)return a;return null}
@@ -1957,12 +1968,14 @@ function drawPerson(p,x,y){if(p.gdy)y+=p.gdy*SC;const LIE=p.seat&&p.seat.lie;if(
    const legKey=ps==='dr'?'fr':ps==='sdr'?'sit':ps;
    OVL.forEach(s=>{const id=e[s];if(!id||!W[id])return;if((s==='wrist'||s==='ring')&&(ps==='dr'||ps==='sdr'))return;if(s==='feet'){const im=pick2(W[id],[legKey]);if(im)L.push(im);return}
     const im=pick2(W[id],[side?'sd':'fr']);if(im)L.push([im,seated?7*72/90:0])})}}
- const GB=p===ME&&ME.gym&&ME.gym.sc===ME.sc?ME.gym.k:'';const MASK=GB&&GB!=='run'&&!(GB==='water'&&ME.gym.t<1.9);if(GB==='squat')try{gymBody(b0,side,1)}catch(e){}
+ const GB=p===ME&&ME.gym&&ME.gym.sc===ME.sc?ME.gym.k:'';const MASK=GB&&!(GB==='water'&&ME.gym.t<1.9);if(GB==='squat')try{gymBody(b0,side,1)}catch(e){}
  if(b0&&b0.complete){const k=b0.naturalWidth?Math.max(1,Math.min(1.3,b0.naturalHeight*180/(b0.naturalWidth*202))):1,u=SC;
   if(GB==='bike')try{bikeLegs(b0,0)}catch(e){}
-  if(MASK){g.save();g.beginPath();g.rect(-w,-h*1.8,w*2,h*1.8-31.5*u);g.rect(-10.6*u,-31.6*u,21.2*u,31.6*u);if(GB!=='bike')g.rect(-w,-10.4*u,w*2,w);g.clip();g.drawImage(b0,-w/2,-h*.922-h*(k-1),w,h*k);g.restore()}
+  if(GB==='run')try{runLimbs(b0,0)}catch(e){}
+  if(MASK){g.save();g.beginPath();g.rect(-w,-h*1.8,w*2,h*1.8-31.5*u);g.rect(-10.6*u,-31.6*u,21.2*u,31.6*u);if(GB!=='bike'&&GB!=='run')g.rect(-w,-10.4*u,w*2,w);g.clip();g.drawImage(b0,-w/2,-h*.922-h*(k-1),w,h*k);g.restore()}
   else g.drawImage(b0,-w/2,-h*.922-h*(k-1),w,h*k);
-  if(GB==='bike')try{bikeLegs(b0,1)}catch(e){}}
+  if(GB==='bike')try{bikeLegs(b0,1)}catch(e){}
+  if(GB==='run')try{runLimbs(b0,1)}catch(e){}}
  L.forEach(o=>{const im=o.length?o[0]:o,dy=o.length?o[1]*SC:0;g.drawImage(im,-w/2,-h*.922+dy,w,h)});
  if(GB)try{gymBody(b0,side,0)}catch(e){}
  if(HOLD&&GD[HOLD]&&!p.food){const hx=(seated?16:side?7:20)*SC,hy=(seated?-22:-29)*SC,big=/^(bq_|fl_)/.test(HOLD);g.save();if(side&&p.dir<0)g.scale(-1,1);g.font=Math.round((big?22:17)*SC)+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(GD[HOLD][0],side&&p.dir<0?-hx:hx,hy);g.restore()}
