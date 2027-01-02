@@ -7,15 +7,15 @@
 편의점 루미24|LUMI24 Convenience Store
 꽃다방 플라워|Kkotdabang Flowers
 맑은안경|Clear Optical
-루미나 백화점|LUMINA Department Store
+루미나 아울렛|LUMINA Outlet
 구름 커피|Cloud Coffee
 바삭바삭 치킨|Crispy Chicken
 노래방 별빛|Starlight Karaoke
 밀담 베이커리|Mildam Bakery
 경복궁|Gyeongbokgung Palace
-루미나 백화점 1층|LUMINA Dept. Store 1F
+루미나 아울렛 1층|LUMINA Outlet 1F
 루미 카페|LUMI Café
-루미나 백화점 2층|LUMINA Dept. Store 2F
+루미나 아울렛 2층|LUMINA Outlet 2F
 루미 키즈카페|LUMI Kids Café
 루미나 주차장|LUMINA Parking
 루미나 푸드코트|LUMINA Food Court
@@ -29,7 +29,7 @@ LUMI 부티크|LUMI Boutique
 🇰🇷 서울 · 광화문광장|🇰🇷 Gwanghwamun Plaza
 서울|Seoul
 🏪 편의점 루미24|🏪 LUMI24 Convenience Store
-루미나 백화점 · 1층|LUMINA · 1F Main
+루미나 아울렛 · 1층|LUMINA · 1F Main
 루미나 2층 · 패션관|LUMINA 2F · Fashion
 루미나 3층 · 키즈카페|LUMINA 3F · Kids Café
 루미나 B1 · 푸드코트|LUMINA B1 · Food Court
@@ -39,13 +39,13 @@ LUMI 부티크|LUMI Boutique
 2층 · 스텝 슈즈|2F · Step Shoes
 2층 · 토이 아일랜드|2F · Toy Island
 경복궁 근정전|Gyeongbokgung · Geunjeongjeon
-백화점 2층 패션|Dept. Store 2F Fashion
+아울렛 2층 패션|Outlet 2F Fashion
 LUMI 부티크 (2층)|LUMI Boutique (2F)
 스텝 슈즈 (2층)|Step Shoes (2F)
 토이 아일랜드 (2층)|Toy Island (2F)
-백화점 B1 푸드코트|Dept. Store B1 Food Court
-백화점 3층 키즈카페|Dept. Store 3F Kids Café
-백화점 B2 주차장|Dept. Store B2 Parking
+아울렛 B1 푸드코트|Outlet B1 Food Court
+아울렛 3층 키즈카페|Outlet 3F Kids Café
+아울렛 B2 주차장|Outlet B2 Parking
 주문하기|Order
 밖으로 나가기|Go outside
 주문|Order
@@ -82,7 +82,7 @@ LUMI 부티크 (2층)|LUMI Boutique (2F)
 식판 반납하기|Return the tray
 지하상가로 가기|To the underground mall
 광장 거리로 올라가기|Up to the plaza street
-백화점 지하로 가기|To the dept. store basement
+아울렛 지하로 가기|To the outlet basement
 책 고르기|Pick a book
 책방 고양이 쓰다듬기|Pet the bookshop cat
 책 읽기|Read a book
@@ -515,12 +515,12 @@ LUMI 포인트 {}P 적립|{}P LUMI Points earned
 # 시작 화면·나·옷장·집 구경
 MAKE LIFE · 만남의 광장 시제품|MAKE LIFE · Meeting Plaza (Preview)
 누구로 광장에 나갈까요?|Who will you be in the plaza?
-광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 🟢 실제로 접속한 사람에게 인사하고, 인사를 받아주면 친구 신청을 해요(수락·거절). 🤖 AI 주민과는 인사만 나눠요, 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 백화점에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.|Stroll the plaza and pop into cafés, the bookshop, florist, karaoke, theater and department store. Say hi to 🟢 real players — if they greet you back, you can send a friend request (they can accept or decline). 🤖 AI residents only exchange greetings, and you can sit side by side on a bench to chat. Friends can walk around together, tour each other's homes and sign guestbooks. At the department store, try on clothes, shoes and accessories and buy them with tokens.
+광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·아울렛 가게에 들어가 보세요. 🟢 실제로 접속한 사람에게 인사하고, 인사를 받아주면 친구 신청을 해요(수락·거절). 🤖 AI 주민과는 인사만 나눠요, 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 아울렛에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.|Stroll the plaza and pop into cafés, the bookshop, florist, karaoke, theater and outlet. Say hi to 🟢 real players — if they greet you back, you can send a friend request (they can accept or decline). 🤖 AI residents only exchange greetings, and you can sit side by side on a bench to chat. Friends can walk around together, tour each other's homes and sign guestbooks. At the outlet, try on clothes, shoes and accessories and buy them with tokens.
 🟢 여기|🟢 Here
 전체|All
 명 접속| online
 내 옷장|My Wardrobe
-아직 산 옷이 없어요. 백화점 2층 LUMI 부티크·스텝 슈즈, 1층 시계·주얼리·가방에서 입어 보고 살 수 있어요.|No clothes yet. Try on and buy at LUMI Boutique and Step Shoes (2F), or Watches, Jewelry and Bags (1F).
+아직 산 옷이 없어요. 아울렛 2층 LUMI 부티크·스텝 슈즈, 1층 시계·주얼리·가방에서 입어 보고 살 수 있어요.|No clothes yet. Try on and buy at LUMI Boutique and Step Shoes (2F), or Watches, Jewelry and Bags (1F).
 성인 인증|Adult verification
 (시제품: 켜면 인증했다고 가정)|(Preview: turning this on counts as verified)
 꺼짐|Off
@@ -663,9 +663,9 @@ PARFUM · 향수|PARFUM · Perfume
 ⬆️ 1층으로|⬆️ To 1F
 ⬆️ 1F 정문 · 에스컬레이터 →|⬆️ 1F Entrance · Escalator →
 🍽️ 다 드신 식판은 오른쪽 퇴식구로 →|🍽️ Please return trays to the right →
-← 루미나 백화점 B1          광화문역 · 광장 출구 →|← LUMINA Dept. Store B1          Gwanghwamun Stn. · Plaza Exit →
+← 루미나 아울렛 B1          광화문역 · 광장 출구 →|← LUMINA Outlet B1          Gwanghwamun Stn. · Plaza Exit →
 ⬆️ 광장으로|⬆️ To the Plaza
-← 🛍️ 백화점 B1|← 🛍️ Dept. Store B1
+← 🛍️ 아울렛 B1|← 🛍️ Outlet B1
 소설|Fiction
 에세이|Essays
 여행|Travel
@@ -751,7 +751,7 @@ TEMPO · 시계·주얼리|TEMPO · Watches · Jewelry
 나도 갖고 싶어|I want one too
 좋아!|Nice!
 찰떡이에요|Perfect fit
-「같이 다니기」를 누르면 나를 따라와요. 카페·식당·백화점에 같이 갈 수 있어요.|Tap “Walk together” and they'll follow you to cafés, restaurants and the department store.
+「같이 다니기」를 누르면 나를 따라와요. 카페·식당·아울렛에 같이 갈 수 있어요.|Tap “Walk together” and they'll follow you to cafés, restaurants and the outlet.
 가까이에 친구가 없어요 · 친구 옆에서 선물할 수 있어요|No friend nearby · Stand next to a friend to give a gift
 감사합니다! 또 오세요 😊|Thank you! Come again 😊
 같이 공연을 봤어요|Watched a show together
@@ -1008,7 +1008,7 @@ AURA · 향수|AURA · Perfume
 나와 결혼해 줄래요?|Will you marry me?
 네!! 좋아요 💗|Yes!! I will 💗
 무릎을 꿇고…|Kneeling down…
-반지가 필요해요 · 백화점 1층 「시계·주얼리」에서 살 수 있어요|You need a ring · Buy one at Watches & Jewelry on 1F
+반지가 필요해요 · 아울렛 1층 「시계·주얼리」에서 살 수 있어요|You need a ring · Buy one at Watches & Jewelry on 1F
 부부예요|Married
 지하상가 · 액세서리|Underground Mall · Accessories
 토큰 금고|Token Vault
@@ -1125,7 +1125,7 @@ AURA · 향수|AURA · Perfume
 인사를 나눴어요!|You said hi!
 시계탑 보기|Check the clock tower
 
-광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·백화점 가게에 들어가 보세요. 🟢 실제로 접속한 사람에게는 바로 친구 신청을 할 수 있어요(수락·거절). 🤖 AI 주민과는 인사만 나눠요, 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 백화점에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.|Stroll the plaza and pop into cafés, the bookshop, florist, karaoke, theater and department store. You can send 🟢 real players a friend request right away (they can accept or decline). 🤖 AI residents only exchange greetings, and you can sit side by side on a bench to chat. Friends can walk around together, tour each other's homes and sign guestbooks. At the department store, try on clothes, shoes and accessories and buy them with tokens.
+광장을 걸어 다니다 카페·책방·꽃집·노래방·공연장·아울렛 가게에 들어가 보세요. 🟢 실제로 접속한 사람에게는 바로 친구 신청을 할 수 있어요(수락·거절). 🤖 AI 주민과는 인사만 나눠요, 의자에 나란히 앉아 말을 걸 수도 있어요. 친구가 되면 같이 다니고, 서로 집을 구경하며 방명록을 남겨요. 아울렛에선 옷·신발·액세서리를 입어 보고 토큰으로 살 수 있어요.|Stroll the plaza and pop into cafés, the bookshop, florist, karaoke, theater and outlet. You can send 🟢 real players a friend request right away (they can accept or decline). 🤖 AI residents only exchange greetings, and you can sit side by side on a bench to chat. Friends can walk around together, tour each other's homes and sign guestbooks. At the outlet, try on clothes, shoes and accessories and buy them with tokens.
 🟢 실제 플레이어예요. 「친구 신청」을 누르면 상대 화면에 바로 수락 창이 떠요.|🟢 This is a real player. Tap “Friend request” and an accept prompt appears on their screen right away.
 접속자 목록에서|In the player list, tap
 를 누르면 그 사람 옆으로 가고,|to go right next to them, and you can send a
@@ -1178,13 +1178,12 @@ MAKE LIFE 게임 통장과 같은 돈이에요. 음식·한복 대여·꽃다발
 나의 소장품|My items
 눌러서 입고 벗어요. MAKE LIFE 옷장과 같아요.|Tap to put on or take off. It's the same as your MAKE LIFE wardrobe.
 아직 소장품이 없어요.|No items yet.
-백화점 2층 부티크·신발, 1층 시계·주얼리·가방, 광장 안경점에서 써 보고 살 수 있어요.|Try things on and buy them at the boutique and shoe shop (department store 2F), watches, jewelry and bags (1F), or the optical shop on the plaza.
+아울렛 2층 부티크·신발, 1층 시계·주얼리·가방, 광장 안경점에서 써 보고 살 수 있어요.|Try things on and buy them at the boutique and shoe shop (outlet 2F), watches, jewelry and bags (1F), or the optical shop on the plaza.
 수집 마일리지|Collection miles
 {}종 모았어요|{} kinds collected
 {}종이 되면 💎 {} 선물 (앞으로 {}종)|Reach {} kinds for a 💎 {} gift ({} to go)
 # v0.32.2 · 남은 시트·토스트·안내
 만남의 광장. 화면을 끌면 걷고, 사람을 누르면 친구 신청을 할 수 있어요.|Meeting Plaza. Drag the screen to walk, tap a person to send a friend request.
-아이가 만든 요리를 맛봤어요 🍳 "맛있어요!"|You tasted the dish your child made 🍳 "Delicious!"
 들고 있어요|Holding
 ✅ 들고 있어요|✅ Holding
 가볍게 시작하기|A light start
@@ -1204,9 +1203,7 @@ MAKE LIFE 게임 통장과 같은 돈이에요. 음식·한복 대여·꽃다발
 MAKE LIFE 게임의 🏛️ 만남의 광장 버튼으로 들어와 주세요. 내 캐릭터·돈·토큰·옷장이 그대로 이어져요.|Please enter through the 🏛️ Meeting Plaza button in the MAKE LIFE game. Your character, money, tokens and wardrobe carry over.
 MAKE LIFE 옷장|MAKE LIFE wardrobe
 MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한복을 빌리고, 꽃을 살 때 써요.|Money you earned working in MAKE LIFE. Use it for food and drinks, hanbok rental and flowers in the plaza.
-내가 이겼어요!|I won!
 💗 친구 있음|💗 Friend here
-강녕전 · 왕이 잠자던 곳이라 지붕 한가운데 용마루가 없어요|Gangnyeongjeon · The king slept here, so the roof has no central ridge
 👓 맑은안경 · 안경 · 선글라스 · 시력 검사|👓 Clear Optics · Glasses · Sunglasses · Eye test
 • 대화는 정해진 문구로만 해요. 연락처·사진은 주고받을 수 없어요.|• Chat uses set phrases only. Contacts and photos can't be exchanged.
 • 불편하면 언제든 「헤어지기」, 「신고·차단」을 할 수 있어요.|• If you feel uncomfortable, you can use "Break up" or "Report · Block" at any time.
@@ -1232,7 +1229,7 @@ MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한�
 누구에게 줄까요?|Who is it for?
 눌러서 물어보기|Tap to ask
 답글|Reply
-루미나 백화점 B1 푸드코트 · 1F 화장품·향수·시계·가방 · 2F 패션·신발·포토 스튜디오 · 3F 키즈카페 · 4F 워터파크 · B2·B3 주차장. 지하상가·안경점도 있어요. 입어 보고 마음에 들면 사요.|LUMINA Department Store: B1 food court · 1F cosmetics, perfume, watches, bags · 2F fashion, shoes, photo studio · 3F kids café · 4F water park · B2–B3 parking. There’s also an underground arcade and an optician. Try things on and buy what you like.
+루미나 아울렛 B1 푸드코트 · 1F 화장품·향수·시계·가방 · 2F 패션·신발·포토 스튜디오 · 3F 키즈카페 · 4F 워터파크 · 5F 헬스장 · B2·B3 주차장. 지하상가·안경점도 있어요. 입어 보고 마음에 들면 사요.|LUMINA Outlet: B1 food court · 1F cosmetics, perfume, watches, bags · 2F fashion, shoes, photo studio · 3F kids café · 4F water park · 5F gym · B2–B3 parking. There’s also an underground arcade and an optician. Try things on and buy what you like.
 맺어요. 접속자 목록에서| In the online list, tap
 산 물건은 손에 들고 다니다 「보관함에 넣기」. 입지 않아도 모은 종류 수로 5·10·20·30·50종마다 💎 선물.|Carry what you buy, then "Put in storage". Even unworn, every 5·10·20·30·50 kinds collected earns a 💎 gift.
 서로 배우자로 들어가요.|as each other's spouse.
@@ -1245,7 +1242,7 @@ MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한�
 실제 플레이어 · 지금 {}|Real players · now {}
 안녕하세요! 무엇이든 물어보세요. 😊|Hello! Ask me anything. 😊
 알겠어요|Got it
-에 바로 들어가요. 백화점에선 LUMINA 카드로 결제하고 LUMI 포인트 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤| right away. In the department store you pay with the LUMINA card and earn 5% LUMI points. If you're short of tokens, after a confirmation you top up at the
+에 바로 들어가요. 아울렛에선 LUMINA 카드로 결제하고 LUMI 포인트 5%가 쌓여요. 토큰이 모자라면 확인 창을 보여 준 뒤| right away. At the outlet you pay with the LUMINA card and earn 5% LUMI points. If you're short of tokens, after a confirmation you top up at the
 에서 평소처럼 충전해요.| as usual.
 여기 같이 있어요|Here with you
 옷·액세서리·소품은|Clothes, accessories and props are bought with
@@ -1267,11 +1264,8 @@ MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한�
 호감 {}/100 · 데이트 장소 {}곳|Affection {}/100 · {} date spots
 · 프러포즈: 호감 60 + 데이트 3곳 + 반지| · Proposal: affection 60 + 3 date spots + a ring
 {} 게임 · 점수 {}점! {}|{} game · {} points! {}
-신기록!|New record!
-잘했어요|Well done
 {}점! {}|{} points! {}
 가수 해도 되겠어요|You could be a singer
-멋진 무대였어요|What a great stage
 다 먹었다! {}은 {}에|All gone! {} {}
 {} · 방 {}개|{} · {} rooms
 {} · 방 {}개{}|{} · {} rooms{}
@@ -1313,15 +1307,15 @@ MAKE LIFE에서 일해서 번 돈이에요. 광장에서 먹고 마시고, 한�
 보관함에 넣기|Put in storage
 보관함 물건 {}개|Stored items: {}
 같이 온 친구 {}명 것도 내가 살게요|I'll treat the {} friends with me too
-화면을 끌면 걸어요. 광화문·경복궁·종로 거리·백화점·지하상가·카페·책방·노래방·꽃집까지 들어갈 수 있어요. 📍 「장소」로 바로 이동도 돼요.|Drag the screen to walk. You can go into Gwanghwamun, Gyeongbokgung, Jongno Street, the department store, the underground arcade, cafés, the bookshop, karaoke and the flower shop. 📍 "Places" takes you straight there.
+화면을 끌면 걸어요. 광화문·경복궁·종로 거리·아울렛·지하상가·카페·책방·노래방·꽃집까지 들어갈 수 있어요. 📍 「장소」로 바로 이동도 돼요.|Drag the screen to walk. You can go into Gwanghwamun, Gyeongbokgung, Jongno Street, the outlet, the underground arcade, cafés, the bookshop, karaoke and the flower shop. 📍 "Places" takes you straight there.
 MAKE LIFE 열기|Open MAKE LIFE
 호감 {}/100 · 데이트 장소 {}곳{}|Affection {}/100 · {} date spots{}
 {} {}에서|at {} {}
 {}개 · ✅ 들고 있어요|{} · ✅ Holding
 {}개 · 눌러서 꺼내 들기|{} · Tap to take out
-눌러서 꺼내 들기|Tap to take out
 📒 새 방명록 {}개 · 아래 「나」에서 볼 수 있어요|📒 {} new guestbook notes · See them in "Me" below
 {} 들고 있어요|Holding {}
 {} · {}개|{} · {}
 맑은|CLEAR
 ⚠️ 화면 오류(캡처해서 보내 주세요):|⚠️ Screen error (please send a screenshot):
+
