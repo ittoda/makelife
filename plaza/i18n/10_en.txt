@@ -1319,3 +1319,5 @@ MAKE LIFE 열기|Open MAKE LIFE
 맑은|CLEAR
 ⚠️ 화면 오류(캡처해서 보내 주세요):|⚠️ Screen error (please send a screenshot):
 
+
+속도|Speed
