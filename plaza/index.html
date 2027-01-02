@@ -1331,7 +1331,7 @@ const WATERCV=cache(36,70,g=>{g.fillStyle='rgba(0,0,0,.14)';g.beginPath();g.elli
   signPill(g,310,412,'🏃 유산소 존 · 런닝머신 · 실내 자전거','#1971c2');signPill(g,860,200,'🏋️ 웨이트 존','#e8590c');signPill(g,170,572,'🥊 복싱 존','#c92a2a');signPill(g,450,566,'🧘 요가 · 스트레칭','#7048e8');
   doorMat(g,550,S.H-14,'출입구')});
  sideWalls(S,170);solid(S,552,62,104,108);act(S,{x:602,y:200,r:62,label:'🛗 엘리베이터 타기',fn:()=>elevator()});
- const M=[];const add=(k,x,y,r)=>{const m={k,x,y};M.push(m);const K=GYMK[k];act(S,{x,y:y+6,r:r||30,label:`${K.ic} ${K.a}`,fn:()=>gymStart(m)})};
+ solid(S,356,806,150,40);const M=[];const add=(k,x,y,r)=>{const m={k,x,y};M.push(m);const K=GYMK[k];act(S,{x,y:y+6,r:r||30,label:`${K.ic} ${K.a}`,fn:()=>gymStart(m)})};
  TM.forEach(([x,y])=>{prop(S,TMILL,x+34,y-62,40,70,y-1);solid(S,x+40,y-6,20,10);add('run',x-6,y)});
  BK.forEach(([x,y])=>{prop(S,BIKECV,x-34,y-50,60,56,y-1);add('bike',x,y)});
  prop(S,DBRACK,680,186,220,90,262);solid(S,684,240,212,22);add('curl',720,310);add('curl',790,310);add('curl',860,310);
